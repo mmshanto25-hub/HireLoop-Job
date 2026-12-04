@@ -35,6 +35,18 @@ export const APPLICATION_STATUSES = [
 ] as const;
 export type ApplicationStatus = (typeof APPLICATION_STATUSES)[number];
 
+export const APPLICATION_STATUS_TRANSITIONS: Record<
+  ApplicationStatus,
+  readonly ApplicationStatus[]
+> = {
+  applied: ["under_review", "rejected"],
+  under_review: ["shortlisted", "rejected"],
+  shortlisted: ["offered", "rejected", "under_review"],
+  offered: ["rejected"],
+  rejected: ["under_review"],
+  withdrawn: [],
+};
+
 export const NOTIFICATION_TYPES = [
   "application_submitted",
   "application_status_changed",

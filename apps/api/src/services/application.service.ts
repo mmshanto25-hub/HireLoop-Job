@@ -6,6 +6,7 @@ import {
   SeekerProfileModel,
 } from "../models/index.js";
 import {
+  APPLICATION_STATUS_TRANSITIONS,
   FREE_SEEKER_MONTHLY_APPLICATION_LIMIT,
   type ApplicationStatus,
   type ApplicationStats,
@@ -20,15 +21,6 @@ import type { NotificationService } from "./notification.service.js";
 import type { EmailSender } from "./email.service.js";
 import { sendEmailSafely } from "./email.service.js";
 import type { Logger } from "../utils/logger.js";
-
-const VALID_TRANSITIONS: Record<ApplicationStatus, ApplicationStatus[]> = {
-  applied: ["under_review", "rejected", "withdrawn"],
-  under_review: ["shortlisted", "rejected"],
-  shortlisted: ["offered", "rejected", "under_review"],
-  offered: ["rejected"],
-  rejected: ["under_review"], // Allow re-evaluating if needed
-  withdrawn: [],
-};
 
 export class ApplicationService {
   constructor(
@@ -345,7 +337,7 @@ export class ApplicationService {
 
     // Validate status transition if status changed
     if (currentStatus !== targetStatus) {
-      const allowed = VALID_TRANSITIONS[currentStatus] ?? [];
+      const allowed = APPLICATION_STATUS_TRANSITIONS[currentStatus];
       if (!allowed.includes(targetStatus)) {
         throw AppError.badRequest(
           `Invalid status transition from "${currentStatus}" to "${targetStatus}".`,

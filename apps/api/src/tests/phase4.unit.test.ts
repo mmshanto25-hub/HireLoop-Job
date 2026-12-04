@@ -3,6 +3,7 @@ import {
   createApplicationSchema,
   updateApplicationStatusSchema,
   applicationQuerySchema,
+  APPLICATION_STATUS_TRANSITIONS,
   APPLICATION_STATUSES,
   NOTIFICATION_TYPES,
   FREE_SEEKER_MONTHLY_APPLICATION_LIMIT,
@@ -68,6 +69,14 @@ describe("Phase 4: Application Validation Schemas", () => {
 });
 
 describe("Phase 4: Recruiter Status Update & Interview Scheduling", () => {
+  it("only exposes recruiter transitions accepted by the update schema", () => {
+    for (const allowedStatuses of Object.values(APPLICATION_STATUS_TRANSITIONS)) {
+      for (const status of allowedStatuses) {
+        expect(updateApplicationStatusSchema.safeParse({ status }).success).toBe(true);
+      }
+    }
+  });
+
   it("validates permitted recruiter status transitions", () => {
     const validStatuses = ["under_review", "shortlisted", "offered", "rejected"] as const;
     for (const status of validStatuses) {

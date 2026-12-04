@@ -184,7 +184,10 @@ async function getCloudinaryResume(resumeUrl: string): Promise<Buffer> {
       redirect: "error",
       signal: AbortSignal.timeout(15_000),
     });
-  } catch {
+  } catch (error) {
+    console.warn("Cloudinary resume fetch failed", {
+      errorName: error instanceof Error ? error.name : "UnknownError",
+    });
     throw AppError.serviceUnavailable("Resume storage is temporarily unavailable");
   }
 
@@ -192,6 +195,15 @@ async function getCloudinaryResume(resumeUrl: string): Promise<Buffer> {
     throw AppError.notFound("Resume file not found");
   }
   if (!response.ok || !response.body) {
+    console.warn("Cloudinary resume delivery was rejected", {
+      upstreamStatus: response.status,
+      responseHasBody: Boolean(response.body),
+    });
+    if (response.status === 401 || response.status === 403) {
+      throw AppError.serviceUnavailable(
+        `Cloudinary denied resume delivery (HTTP ${response.status}). For PDF resumes, enable "Allow delivery of PDF and ZIP files" in the Cloudinary Product Environment Security settings and verify the asset's delivery access.`,
+      );
+    }
     throw AppError.serviceUnavailable("Resume storage is temporarily unavailable");
   }
 
@@ -218,6 +230,9 @@ async function getCloudinaryResume(resumeUrl: string): Promise<Buffer> {
     }
   } catch (error) {
     if (error instanceof AppError) throw error;
+    console.warn("Cloudinary resume stream failed", {
+      errorName: error instanceof Error ? error.name : "UnknownError",
+    });
     throw AppError.serviceUnavailable("Resume storage is temporarily unavailable");
   } finally {
     reader.releaseLock();

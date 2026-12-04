@@ -27,7 +27,7 @@ export const resumeCloudinaryStorage = new CloudinaryStorage({
   cloudinary,
   params: {
     folder: "hireloop/resumes",
-    resource_type: "auto",
+    resource_type: "raw",
     allowed_formats: ["pdf", "doc", "docx"],
   } as any,
 });

@@ -188,11 +188,13 @@ describe("Phase 3: Job Schemas", () => {
   it("parses and coerces jobSearchSchema query params with defaults", () => {
     const parsed = jobSearchSchema.parse({
       q: "react",
+      companyId: "comp-123",
       category: "Engineering",
       isRemote: "true",
       salaryMin: "90000",
     });
     expect(parsed.q).toBe("react");
+    expect(parsed.companyId).toBe("comp-123");
     expect(parsed.category).toBe("Engineering");
     expect(parsed.isRemote).toBe(true);
     expect(parsed.salaryMin).toBe(90000);

@@ -216,6 +216,9 @@ export async function searchJobs(input: JobSearchInput): Promise<{
     status: "active",
   };
 
+  if (input.companyId) {
+    filter["companyId"] = input.companyId;
+  }
   if (input.category) {
     filter["category"] = input.category;
   }

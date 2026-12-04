@@ -1,12 +1,14 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import crypto from "node:crypto";
+import { cloudinary } from "../config/cloudinary.js";
 import { AppError } from "../utils/AppError.js";
 import { RESUME_MAX_BYTES } from "@hireloop/shared";
 
 const UPLOADS_ROOT = path.resolve(process.cwd(), "uploads");
 const PUBLIC_DIR = path.join(UPLOADS_ROOT, "public");
 const PRIVATE_DIR = path.join(UPLOADS_ROOT, "private");
+const MAX_CLOUDINARY_RESUME_BYTES = 10 * 1024 * 1024;
 
 // Ensure upload directories exist at module load
 async function ensureDirs() {
@@ -139,6 +141,10 @@ export async function storePrivateResume(
  * Reads a private document by object key.
  */
 export async function getPrivateResumeStream(objectKey: string): Promise<Buffer> {
+  if (/^https:\/\//i.test(objectKey)) {
+    return getCloudinaryResume(objectKey);
+  }
+
   // Prevent path traversal
   const safeKey = path.basename(objectKey);
   const filePath = path.join(PRIVATE_DIR, safeKey);
@@ -147,6 +153,77 @@ export async function getPrivateResumeStream(objectKey: string): Promise<Buffer>
   } catch {
     throw AppError.notFound("Resume file not found");
   }
+}
+
+async function getCloudinaryResume(resumeUrl: string): Promise<Buffer> {
+  let url: URL;
+  try {
+    url = new URL(resumeUrl);
+  } catch {
+    throw AppError.notFound("Resume file not found");
+  }
+
+  const cloudName = cloudinary.config().cloud_name;
+  const isAllowedCloudinaryUrl =
+    url.protocol === "https:" &&
+    url.hostname === "res.cloudinary.com" &&
+    !url.port &&
+    !url.username &&
+    !url.password &&
+    Boolean(cloudName) &&
+    (url.pathname.startsWith(`/${cloudName}/raw/upload/`) ||
+      url.pathname.startsWith(`/${cloudName}/image/upload/`));
+
+  if (!isAllowedCloudinaryUrl) {
+    throw AppError.notFound("Resume file not found");
+  }
+
+  let response: Response;
+  try {
+    response = await fetch(url, {
+      redirect: "error",
+      signal: AbortSignal.timeout(15_000),
+    });
+  } catch {
+    throw AppError.serviceUnavailable("Resume storage is temporarily unavailable");
+  }
+
+  if (response.status === 404) {
+    throw AppError.notFound("Resume file not found");
+  }
+  if (!response.ok || !response.body) {
+    throw AppError.serviceUnavailable("Resume storage is temporarily unavailable");
+  }
+
+  const contentLength = Number(response.headers.get("content-length"));
+  if (Number.isFinite(contentLength) && contentLength > MAX_CLOUDINARY_RESUME_BYTES) {
+    throw AppError.payloadTooLarge("Resume file exceeds the 10 MB limit");
+  }
+
+  const reader = response.body.getReader();
+  const chunks: Buffer[] = [];
+  let size = 0;
+
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+
+      size += value.byteLength;
+      if (size > MAX_CLOUDINARY_RESUME_BYTES) {
+        await reader.cancel();
+        throw AppError.payloadTooLarge("Resume file exceeds the 10 MB limit");
+      }
+      chunks.push(Buffer.from(value));
+    }
+  } catch (error) {
+    if (error instanceof AppError) throw error;
+    throw AppError.serviceUnavailable("Resume storage is temporarily unavailable");
+  } finally {
+    reader.releaseLock();
+  }
+
+  return Buffer.concat(chunks, size);
 }
 
 /**

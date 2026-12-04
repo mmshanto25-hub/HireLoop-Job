@@ -9,10 +9,7 @@ import {
   Mail,
   MapPin,
   MessageSquare,
-  User,
-  CheckCircle2,
   AlertCircle,
-  Sparkles,
 } from "lucide-react";
 import {
   Badge,
@@ -24,12 +21,15 @@ import {
   Skeleton,
   Avatar,
 } from "@/components/ui";
-import {
-  useJobApplicants,
-  useUpdateApplicationStatus,
-} from "@/features/applications/hooks";
-import type { ApplicationStatus, RecruiterApplicantItem } from "@hireloop/shared";
+import { useJobApplicants, useUpdateApplicationStatus } from "@/features/applications/hooks";
+import { APPLICATION_STATUS_TRANSITIONS } from "@hireloop/shared";
+import type {
+  ApplicationStatus,
+  RecruiterApplicantItem,
+  UpdateApplicationStatusInput,
+} from "@hireloop/shared";
 import { cn } from "@/lib/cn";
+import { API_ORIGIN, ApiClientError } from "@/lib/api";
 
 const STATUS_TABS: { label: string; value: string }[] = [
   { label: "All Applicants", value: "all" },
@@ -39,6 +39,30 @@ const STATUS_TABS: { label: string; value: string }[] = [
   { label: "Offered", value: "offered" },
   { label: "Rejected", value: "rejected" },
 ];
+
+const STATUS_LABELS: Record<UpdateApplicationStatusInput["status"], string> = {
+  under_review: "Under Review",
+  shortlisted: "Shortlisted / Interview",
+  offered: "Job Offered",
+  rejected: "Rejected",
+};
+
+function isEditableStatus(
+  status: ApplicationStatus,
+): status is UpdateApplicationStatusInput["status"] {
+  return status in STATUS_LABELS;
+}
+
+function getStatusOptions(status: ApplicationStatus): UpdateApplicationStatusInput["status"][] {
+  return [status, ...APPLICATION_STATUS_TRANSITIONS[status]].filter(
+    (candidate, index, statuses): candidate is UpdateApplicationStatusInput["status"] =>
+      isEditableStatus(candidate) && statuses.indexOf(candidate) === index,
+  );
+}
+
+function toLocalDateTimeValue(date: Date): string {
+  return new Date(date.getTime() - date.getTimezoneOffset() * 60_000).toISOString().slice(0, 16);
+}
 
 function getStatusBadgeTone(status: ApplicationStatus): "brand" | "accent" | "success" | "danger" | "neutral" {
   switch (status) {
@@ -80,14 +104,12 @@ export function ApplicantManagementPage() {
   const jobTitle = data?.jobTitle ?? "Job Applicants";
 
   const handleOpenStatusModal = (applicant: RecruiterApplicantItem) => {
+    if (applicant.status === "withdrawn") return;
+    updateStatusMutation.reset();
     setActiveApplicant(applicant);
-    setTargetStatus(
-      applicant.status === "applied"
-        ? "under_review"
-        : (applicant.status as any) || "under_review",
-    );
+    setTargetStatus(applicant.status === "applied" ? "under_review" : applicant.status);
     setInterviewDate(
-      applicant.interviewAt ? new Date(applicant.interviewAt).toISOString().slice(0, 16) : "",
+      applicant.interviewAt ? toLocalDateTimeValue(new Date(applicant.interviewAt)) : "",
     );
     setRecruiterNotes(applicant.recruiterNotes ?? "");
   };
@@ -101,7 +123,8 @@ export function ApplicantManagementPage() {
         applicationId: activeApplicant.id,
         input: {
           status: targetStatus,
-          interviewAt: interviewDate ? new Date(interviewDate) : undefined,
+          interviewAt:
+            targetStatus === "shortlisted" && interviewDate ? new Date(interviewDate) : undefined,
           recruiterNotes: recruiterNotes.trim() || undefined,
         },
       });
@@ -110,6 +133,14 @@ export function ApplicantManagementPage() {
       // Error handled by mutation state
     }
   };
+
+  const statusError =
+    updateStatusMutation.error instanceof ApiClientError
+      ? updateStatusMutation.error.details?.map((detail) => detail.message).join(", ") ||
+        updateStatusMutation.error.message
+      : updateStatusMutation.error instanceof Error
+        ? updateStatusMutation.error.message
+        : "Failed to update status. Please try again.";
 
   return (
     <div className="py-8 sm:py-10">
@@ -297,7 +328,7 @@ export function ApplicantManagementPage() {
 
                     {/* Resume Download */}
                     <a
-                      href={applicant.resumeDownloadUrl}
+                      href={`${API_ORIGIN}${applicant.resumeDownloadUrl}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex h-8 items-center gap-1.5 rounded-md border border-border bg-surface px-3 text-sm font-medium text-foreground hover:bg-surface-muted transition-colors shadow-sm"
@@ -307,13 +338,15 @@ export function ApplicantManagementPage() {
                     </a>
 
                     {/* Status Update / Schedule */}
-                    <Button
-                      size="sm"
-                      variant="primary"
-                      onClick={() => handleOpenStatusModal(applicant)}
-                    >
-                      Update Status
-                    </Button>
+                    {applicant.status !== "withdrawn" && (
+                      <Button
+                        size="sm"
+                        variant="primary"
+                        onClick={() => handleOpenStatusModal(applicant)}
+                      >
+                        Update Status
+                      </Button>
+                    )}
                   </div>
                 </div>
               ))}
@@ -355,20 +388,23 @@ export function ApplicantManagementPage() {
             {updateStatusMutation.isError && (
               <div className="rounded-lg border border-danger/20 bg-danger-soft/20 p-3 flex items-start gap-2 text-sm text-danger">
                 <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
-                <span>Failed to update status. Please try again.</span>
+                <span>{statusError}</span>
               </div>
             )}
 
             <FormField label="Pipeline Status *">
               <select
                 value={targetStatus}
-                onChange={(e) => setTargetStatus(e.target.value as any)}
+                onChange={(e) =>
+                  setTargetStatus(e.target.value as UpdateApplicationStatusInput["status"])
+                }
                 className="w-full rounded-md border border-border bg-surface px-3 py-2 text-sm text-foreground focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand"
               >
-                <option value="under_review">Under Review</option>
-                <option value="shortlisted">Shortlisted / Interview</option>
-                <option value="offered">Job Offered</option>
-                <option value="rejected">Rejected</option>
+                {getStatusOptions(activeApplicant.status).map((status) => (
+                  <option key={status} value={status}>
+                    {STATUS_LABELS[status]}
+                  </option>
+                ))}
               </select>
             </FormField>
 
@@ -380,6 +416,7 @@ export function ApplicantManagementPage() {
                 <input
                   type="datetime-local"
                   value={interviewDate}
+                  min={toLocalDateTimeValue(new Date())}
                   onChange={(e) => setInterviewDate(e.target.value)}
                   className="w-full rounded-md border border-border bg-surface px-3 py-2 text-sm text-foreground focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand"
                 />

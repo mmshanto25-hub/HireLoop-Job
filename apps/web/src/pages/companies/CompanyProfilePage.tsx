@@ -20,7 +20,7 @@ export function CompanyProfilePage() {
 
   // Search jobs for this company
   const { data: companyJobs, isPending: jobsPending } = useSearchJobs(
-    company ? { q: company.name } : {},
+    company ? { companyId: company.id, limit: 50 } : {},
   );
 
   if (isPending) {

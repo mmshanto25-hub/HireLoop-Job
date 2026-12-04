@@ -13,6 +13,7 @@ export const jobsApi = {
   search: (params: JobSearchInput = {}) => {
     const searchParams = new URLSearchParams();
     if (params.q) searchParams.set("q", params.q);
+    if (params.companyId) searchParams.set("companyId", params.companyId);
     if (params.category) searchParams.set("category", params.category);
     if (params.jobType) searchParams.set("jobType", params.jobType);
     if (params.isRemote !== undefined) searchParams.set("isRemote", String(params.isRemote));

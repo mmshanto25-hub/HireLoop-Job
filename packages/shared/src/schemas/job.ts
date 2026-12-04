@@ -67,6 +67,7 @@ export type UpdateJobInput = z.infer<typeof updateJobSchema>;
 export const jobSearchSchema = z
   .object({
     q: z.string().trim().max(200).optional(),
+    companyId: z.string().trim().min(1).optional(),
     category: z.enum(JOB_CATEGORIES).optional(),
     jobType: z.enum(JOB_TYPES).optional(),
     isRemote: z

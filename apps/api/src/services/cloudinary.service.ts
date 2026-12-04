@@ -1,4 +1,5 @@
 import { cloudinary } from "../config/cloudinary.js";
+import { Application as ApplicationModel } from "../models/Application.js";
 import { UserModel } from "../models/User.js";
 import { CompanyModel } from "../models/Company.js";
 import { SeekerProfileModel } from "../models/SeekerProfile.js";
@@ -68,15 +69,23 @@ export async function saveUserAvatar(userId: string, newAvatarUrl: string): Prom
 
 /**
  * 2. Upload Resume:
- * Deletes old resume from Cloudinary if exists, and updates User.resumeUrl.
+ * Keeps old resumes that are still referenced by applications.
  */
 export async function saveUserResume(userId: string, newResumeUrl: string, originalFileName?: string): Promise<string> {
   const user = await UserModel.findById(userId);
   if (!user) throw AppError.unauthenticated();
 
-  // If old resume was in Cloudinary, delete it
-  if (user.resumeUrl && user.resumeUrl !== newResumeUrl) {
-    await deleteFromCloudinary(user.resumeUrl, "raw");
+  if (
+    user.resumeUrl &&
+    user.resumeUrl !== newResumeUrl &&
+    user.resumeUrl.includes("cloudinary.com")
+  ) {
+    const isUsedByApplication = await ApplicationModel.exists({
+      resumeObjectKey: user.resumeUrl,
+    });
+    if (!isUsedByApplication) {
+      await deleteFromCloudinary(user.resumeUrl, "raw");
+    }
   }
 
   user.resumeUrl = newResumeUrl;

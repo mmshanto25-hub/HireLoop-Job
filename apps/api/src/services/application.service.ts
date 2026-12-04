@@ -420,7 +420,7 @@ export class ApplicationService {
     userId: string,
     userRoles: string[],
     applicationId: string,
-  ): Promise<Buffer> {
+  ): Promise<{ buffer: Buffer; source: "application" | "profile" }> {
     const app = await ApplicationModel.findById(applicationId).lean();
     if (!app) {
       throw AppError.notFound("Application not found");
@@ -439,7 +439,28 @@ export class ApplicationService {
       throw AppError.forbidden("You are not authorized to access this applicant's resume");
     }
 
-    return getPrivateResumeStream(app.resumeObjectKey);
+    try {
+      return {
+        buffer: await getPrivateResumeStream(app.resumeObjectKey),
+        source: "application",
+      };
+    } catch (error) {
+      if (!(error instanceof AppError) || error.statusCode !== 404) {
+        throw error;
+      }
+
+      const seekerProfile = await SeekerProfileModel.findOne({ userId: app.seekerId }).lean();
+      if (!seekerProfile?.resumeObjectKey || seekerProfile.resumeObjectKey === app.resumeObjectKey) {
+        throw error;
+      }
+
+      const buffer = await getPrivateResumeStream(seekerProfile.resumeObjectKey);
+      this.logger.warn(
+        { applicationId, seekerId: app.seekerId.toString() },
+        "Application resume is unavailable; using the seeker's current profile resume",
+      );
+      return { buffer, source: "profile" };
+    }
   }
 }
 

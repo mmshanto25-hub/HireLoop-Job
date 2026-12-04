@@ -29,6 +29,7 @@ import {
   useUploadResume,
   useDeleteResume,
 } from "@/features/profiles/hooks";
+import { API_BASE_PATH } from "@/lib/api";
 
 export function SeekerSettingsPage() {
   const { data: profileData, isPending } = useProfile();
@@ -255,7 +256,7 @@ export function SeekerSettingsPage() {
 
             <div className="flex items-center gap-2">
               <a
-                href="/api/v1/profiles/me/resume"
+                href={`${API_BASE_PATH}/profiles/me/resume`}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-1.5 rounded-md border border-border bg-surface px-3 py-1.5 text-xs font-semibold text-foreground hover:bg-surface-muted transition-colors"

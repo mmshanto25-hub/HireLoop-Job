@@ -8,6 +8,7 @@ import { asyncHandler } from "../utils/asyncHandler.js";
 import { sendSuccess } from "../utils/response.js";
 import { AppError } from "../utils/AppError.js";
 import * as jobService from "../services/job.service.js";
+import { deleteFromCloudinary } from "../services/cloudinary.service.js";
 
 function getJobPayload(req: Request): unknown {
   const rawJob = req.body?.job;
@@ -17,6 +18,18 @@ function getJobPayload(req: Request): unknown {
     return JSON.parse(rawJob) as unknown;
   } catch {
     throw AppError.badRequest("Invalid job data");
+  }
+}
+
+async function withJobLogoCleanup<T>(
+  req: Request,
+  operation: () => Promise<T>,
+): Promise<T> {
+  try {
+    return await operation();
+  } catch (error) {
+    if (req.file?.path) await deleteFromCloudinary(req.file.path, "image");
+    throw error;
   }
 }
 
@@ -77,8 +90,11 @@ export function createJobController() {
 
     create: asyncHandler(async (req: Request, res: Response) => {
       if (!req.auth) throw AppError.unauthenticated();
-      const parsed = createJobSchema.parse(getJobPayload(req));
-      const job = await jobService.createJob(req.auth.userId, parsed, req.file);
+      const userId = req.auth.userId;
+      const job = await withJobLogoCleanup(req, async () => {
+        const parsed = createJobSchema.parse(getJobPayload(req));
+        return jobService.createJob(userId, parsed, req.file);
+      });
       sendSuccess(res, job, { status: 201 });
     }),
 
@@ -88,8 +104,11 @@ export function createJobController() {
       if (!jobId) throw AppError.notFound();
 
       const isAdmin = req.auth.user.roles.includes("admin");
-      const parsed = updateJobSchema.parse(getJobPayload(req));
-      const job = await jobService.updateJob(req.auth.userId, jobId, parsed, isAdmin, req.file);
+      const userId = req.auth.userId;
+      const job = await withJobLogoCleanup(req, async () => {
+        const parsed = updateJobSchema.parse(getJobPayload(req));
+        return jobService.updateJob(userId, jobId, parsed, isAdmin, req.file);
+      });
       sendSuccess(res, job);
     }),
 

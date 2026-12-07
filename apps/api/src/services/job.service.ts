@@ -10,6 +10,7 @@ import type {
 import { CompanyModel, JobModel, UserRoleModel, type JobDocument } from "../models/index.js";
 import { AppError } from "../utils/AppError.js";
 import { storePublicImage, deletePublicImage } from "./storage.service.js";
+import { deleteFromCloudinary } from "./cloudinary.service.js";
 
 function slugify(text: string): string {
   return text
@@ -35,6 +36,31 @@ export async function generateUniqueJobSlug(title: string, companyName: string):
   return slug;
 }
 
+function getJobLogoUrl(logoObjectKey?: string | null): string | null {
+  if (!logoObjectKey) return null;
+  return /^https?:\/\//i.test(logoObjectKey)
+    ? logoObjectKey
+    : `/api/v1/uploads/public/${logoObjectKey}`;
+}
+
+async function deleteJobLogo(logoObjectKey?: string | null): Promise<void> {
+  if (!logoObjectKey) return;
+  if (/cloudinary\.com/i.test(logoObjectKey)) {
+    await deleteFromCloudinary(logoObjectKey, "image");
+  } else {
+    await deletePublicImage(logoObjectKey);
+  }
+}
+
+async function storeJobLogo(file: Express.Multer.File): Promise<string> {
+  if (file.path) return file.path;
+  if (file.buffer) {
+    const stored = await storePublicImage(file.buffer, file.originalname, file.mimetype);
+    return stored.objectKey;
+  }
+  throw AppError.badRequest("Invalid logo image uploaded");
+}
+
 export async function createJob(
   recruiterId: string,
   input: CreateJobInput,
@@ -49,9 +75,7 @@ export async function createJob(
   }
 
   const slug = await generateUniqueJobSlug(input.title, company.name);
-  const logo = logoFile
-    ? await storePublicImage(logoFile.buffer, logoFile.originalname, logoFile.mimetype)
-    : null;
+  const logoObjectKey = logoFile ? await storeJobLogo(logoFile) : null;
 
   let job: JobDocument;
   try {
@@ -75,11 +99,11 @@ export async function createJob(
       responsibilities: input.responsibilities ?? null,
       requirements: input.requirements ?? null,
       benefits: input.benefits ?? null,
-      logoObjectKey: logo?.objectKey ?? null,
+      logoObjectKey,
       status: "draft",
     });
   } catch (error) {
-    if (logo) await deletePublicImage(logo.objectKey);
+    await deleteJobLogo(logoObjectKey);
     throw error;
   }
 
@@ -97,9 +121,7 @@ export async function updateJob(
   const job = await JobModel.findOne(query);
   if (!job) throw AppError.notFound("Job not found");
   const previousLogoKey = job.logoObjectKey;
-  const logo = logoFile
-    ? await storePublicImage(logoFile.buffer, logoFile.originalname, logoFile.mimetype)
-    : null;
+  const logoObjectKey = logoFile ? await storeJobLogo(logoFile) : null;
 
   if (input.title !== undefined) job.title = input.title;
   if (input.category !== undefined) job.category = input.category;
@@ -119,15 +141,15 @@ export async function updateJob(
   if (input.responsibilities !== undefined) job.responsibilities = input.responsibilities;
   if (input.requirements !== undefined) job.requirements = input.requirements;
   if (input.benefits !== undefined) job.benefits = input.benefits;
-  if (logo) job.logoObjectKey = logo.objectKey;
+  if (logoObjectKey) job.logoObjectKey = logoObjectKey;
 
   try {
     await job.save();
   } catch (error) {
-    if (logo) await deletePublicImage(logo.objectKey);
+    await deleteJobLogo(logoObjectKey);
     throw error;
   }
-  if (logo && previousLogoKey) await deletePublicImage(previousLogoKey);
+  if (logoObjectKey && previousLogoKey) await deleteJobLogo(previousLogoKey);
 
   const company = await CompanyModel.findById(job.companyId);
   return toJobDetail(
@@ -310,7 +332,7 @@ export async function searchJobs(input: JobSearchInput): Promise<{
       companyName: comp?.name ?? "Company",
       companySlug: comp?.slug ?? "",
       companyLogoUrl: comp?.logoObjectKey ? `/api/v1/uploads/public/${comp.logoObjectKey}` : null,
-      jobLogoUrl: job.logoObjectKey ? `/api/v1/uploads/public/${job.logoObjectKey}` : null,
+      jobLogoUrl: getJobLogoUrl(job.logoObjectKey),
       category: job.category,
       jobType: job.jobType,
       salaryMin: job.salaryMin ?? null,
@@ -366,7 +388,7 @@ export async function getFeaturedJobs(limit = 6): Promise<JobListItem[]> {
       companyName: comp?.name ?? "Company",
       companySlug: comp?.slug ?? "",
       companyLogoUrl: comp?.logoObjectKey ? `/api/v1/uploads/public/${comp.logoObjectKey}` : null,
-      jobLogoUrl: job.logoObjectKey ? `/api/v1/uploads/public/${job.logoObjectKey}` : null,
+      jobLogoUrl: getJobLogoUrl(job.logoObjectKey),
       category: job.category,
       jobType: job.jobType,
       salaryMin: job.salaryMin ?? null,
@@ -409,7 +431,7 @@ export async function getSimilarJobs(jobId: string, limit = 4): Promise<JobListI
       companyName: comp?.name ?? "Company",
       companySlug: comp?.slug ?? "",
       companyLogoUrl: comp?.logoObjectKey ? `/api/v1/uploads/public/${comp.logoObjectKey}` : null,
-      jobLogoUrl: job.logoObjectKey ? `/api/v1/uploads/public/${job.logoObjectKey}` : null,
+      jobLogoUrl: getJobLogoUrl(job.logoObjectKey),
       category: job.category,
       jobType: job.jobType,
       salaryMin: job.salaryMin ?? null,
@@ -456,7 +478,7 @@ function toJobDetail(
     companyLogoUrl: companyLogoObjectKey
       ? `/api/v1/uploads/public/${companyLogoObjectKey}`
       : null,
-    jobLogoUrl: job.logoObjectKey ? `/api/v1/uploads/public/${job.logoObjectKey}` : null,
+    jobLogoUrl: getJobLogoUrl(job.logoObjectKey),
     category: job.category,
     skills: job.skills,
     jobType: job.jobType,

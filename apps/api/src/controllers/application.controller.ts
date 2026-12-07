@@ -104,10 +104,18 @@ export function createApplicationController(deps: { env: Env; logger: Logger }) 
       if (!applicationId) throw AppError.badRequest("Missing application ID");
 
       const userRoles = req.auth?.user.roles ?? [];
-      const buffer = await service.getApplicantResumeStream(userId, userRoles, applicationId);
+      const { buffer, source } = await service.getApplicantResumeStream(
+        userId,
+        userRoles,
+        applicationId,
+      );
 
       res.setHeader("Content-Type", "application/pdf");
-      res.setHeader("Content-Disposition", 'inline; filename="resume.pdf"');
+      res.setHeader(
+        "Content-Disposition",
+        `inline; filename="${source === "profile" ? "current-profile-resume.pdf" : "resume.pdf"}"`,
+      );
+      res.setHeader("X-Resume-Source", source);
       res.setHeader("Cache-Control", "private, no-cache, no-store, must-revalidate");
 
       res.send(buffer);

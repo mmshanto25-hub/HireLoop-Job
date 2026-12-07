@@ -10,6 +10,7 @@ vi.mock("../config/cloudinary.js", () => ({
 describe("private resume storage", () => {
   afterEach(() => {
     vi.unstubAllGlobals();
+    vi.restoreAllMocks();
   });
 
   it("streams a Cloudinary resume from the configured cloud account", async () => {
@@ -36,5 +37,24 @@ describe("private resume storage", () => {
       getPrivateResumeStream("https://res.cloudinary.com/another-cloud/raw/upload/resume.pdf"),
     ).rejects.toMatchObject({ statusCode: 404 });
     expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("explains when Cloudinary blocks PDF resume delivery", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(new Response("Forbidden", { status: 403 }));
+    vi.stubGlobal("fetch", fetchMock);
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+
+    await expect(
+      getPrivateResumeStream(
+        "https://res.cloudinary.com/test-cloud/raw/upload/hireloop/resumes/resume.pdf",
+      ),
+    ).rejects.toMatchObject({
+      statusCode: 503,
+      message: expect.stringContaining("Allow delivery of PDF and ZIP files"),
+    });
+    expect(warn).toHaveBeenCalledWith(
+      "Cloudinary resume delivery was rejected",
+      expect.objectContaining({ upstreamStatus: 403 }),
+    );
   });
 });

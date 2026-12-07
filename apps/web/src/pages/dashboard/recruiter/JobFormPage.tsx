@@ -23,6 +23,7 @@ import {
   useJob,
 } from "@/features/jobs/hooks";
 import { useMyCompany } from "@/features/companies/hooks";
+import { ApiClientError } from "@/lib/api";
 
 export function JobFormPage() {
   const { jobId } = useParams<{ jobId: string }>();
@@ -153,8 +154,12 @@ export function JobFormPage() {
         }
       }
       navigate("/dashboard/recruiter/jobs");
-    } catch (err: any) {
-      setFormError(err.message || "Failed to save job");
+    } catch (err: unknown) {
+      if (err instanceof ApiClientError && err.details?.length) {
+        setFormError(err.details.map(({ field, message }) => `${field}: ${message}`).join("; "));
+      } else {
+        setFormError(err instanceof Error ? err.message : "Failed to save job");
+      }
     }
   }
 

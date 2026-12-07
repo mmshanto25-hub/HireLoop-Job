@@ -4,6 +4,7 @@ import type { Logger } from "../utils/logger.js";
 import { createJobController } from "../controllers/job.controller.js";
 import { createApplicationController } from "../controllers/application.controller.js";
 import { requireAuth, requireRole } from "../middleware/auth.js";
+import { logoUpload } from "../middleware/upload.js";
 
 export function createJobRouter(deps: { env: Env; logger?: Logger }): Router {
   const router = Router();
@@ -13,8 +14,8 @@ export function createJobRouter(deps: { env: Env; logger?: Logger }): Router {
 
   // Recruiter job operations (must come before /:slugOrId so "recruiter" is not matched as a slug/id)
   router.get("/recruiter/mine", requireAuth(deps.env), requireRole("recruiter", "admin"), c.listMine);
-  router.post("/", requireAuth(deps.env), requireRole("recruiter", "admin"), c.create);
-  router.patch("/:jobId", requireAuth(deps.env), requireRole("recruiter", "admin"), c.update);
+  router.post("/", requireAuth(deps.env), requireRole("recruiter", "admin"), logoUpload, c.create);
+  router.patch("/:jobId", requireAuth(deps.env), requireRole("recruiter", "admin"), logoUpload, c.update);
   router.post("/:jobId/publish", requireAuth(deps.env), requireRole("recruiter", "admin"), c.publish);
   router.post("/:jobId/close", requireAuth(deps.env), requireRole("recruiter", "admin"), c.close);
   router.post("/:jobId/reopen", requireAuth(deps.env), requireRole("recruiter", "admin"), c.reopen);

@@ -9,6 +9,7 @@ import type {
 } from "@hireloop/shared";
 import { CompanyModel, JobModel, UserRoleModel, type JobDocument } from "../models/index.js";
 import { AppError } from "../utils/AppError.js";
+import { storePublicImage, deletePublicImage } from "./storage.service.js";
 
 function slugify(text: string): string {
   return text
@@ -37,6 +38,7 @@ export async function generateUniqueJobSlug(title: string, companyName: string):
 export async function createJob(
   recruiterId: string,
   input: CreateJobInput,
+  logoFile?: Express.Multer.File,
 ): Promise<JobDetail> {
   const company = await CompanyModel.findOne({ ownerId: recruiterId });
   if (!company) {
@@ -47,29 +49,39 @@ export async function createJob(
   }
 
   const slug = await generateUniqueJobSlug(input.title, company.name);
+  const logo = logoFile
+    ? await storePublicImage(logoFile.buffer, logoFile.originalname, logoFile.mimetype)
+    : null;
 
-  const job = await JobModel.create({
-    companyId: company._id,
-    recruiterId,
-    title: input.title,
-    slug,
-    category: input.category,
-    skills: input.skills,
-    jobType: input.jobType,
-    salaryMin: input.salaryMin ?? null,
-    salaryMax: input.salaryMax ?? null,
-    currency: input.currency ?? "USD",
-    salaryPeriod: input.salaryPeriod ?? "yearly",
-    city: input.city ?? null,
-    country: input.country ?? null,
-    isRemote: input.isRemote ?? false,
-    deadline: input.deadline ? new Date(input.deadline) : null,
-    description: input.description,
-    responsibilities: input.responsibilities ?? null,
-    requirements: input.requirements ?? null,
-    benefits: input.benefits ?? null,
-    status: "draft",
-  });
+  let job: JobDocument;
+  try {
+    job = await JobModel.create({
+      companyId: company._id,
+      recruiterId,
+      title: input.title,
+      slug,
+      category: input.category,
+      skills: input.skills,
+      jobType: input.jobType,
+      salaryMin: input.salaryMin ?? null,
+      salaryMax: input.salaryMax ?? null,
+      currency: input.currency ?? "USD",
+      salaryPeriod: input.salaryPeriod ?? "yearly",
+      city: input.city ?? null,
+      country: input.country ?? null,
+      isRemote: input.isRemote ?? false,
+      deadline: input.deadline ? new Date(input.deadline) : null,
+      description: input.description,
+      responsibilities: input.responsibilities ?? null,
+      requirements: input.requirements ?? null,
+      benefits: input.benefits ?? null,
+      logoObjectKey: logo?.objectKey ?? null,
+      status: "draft",
+    });
+  } catch (error) {
+    if (logo) await deletePublicImage(logo.objectKey);
+    throw error;
+  }
 
   return toJobDetail(job, company.name, company.slug, company.logoObjectKey ?? null);
 }
@@ -79,10 +91,15 @@ export async function updateJob(
   jobId: string,
   input: UpdateJobInput,
   isAdmin = false,
+  logoFile?: Express.Multer.File,
 ): Promise<JobDetail> {
   const query = isAdmin ? { _id: jobId } : { _id: jobId, recruiterId };
   const job = await JobModel.findOne(query);
   if (!job) throw AppError.notFound("Job not found");
+  const previousLogoKey = job.logoObjectKey;
+  const logo = logoFile
+    ? await storePublicImage(logoFile.buffer, logoFile.originalname, logoFile.mimetype)
+    : null;
 
   if (input.title !== undefined) job.title = input.title;
   if (input.category !== undefined) job.category = input.category;
@@ -102,8 +119,15 @@ export async function updateJob(
   if (input.responsibilities !== undefined) job.responsibilities = input.responsibilities;
   if (input.requirements !== undefined) job.requirements = input.requirements;
   if (input.benefits !== undefined) job.benefits = input.benefits;
+  if (logo) job.logoObjectKey = logo.objectKey;
 
-  await job.save();
+  try {
+    await job.save();
+  } catch (error) {
+    if (logo) await deletePublicImage(logo.objectKey);
+    throw error;
+  }
+  if (logo && previousLogoKey) await deletePublicImage(previousLogoKey);
 
   const company = await CompanyModel.findById(job.companyId);
   return toJobDetail(
@@ -286,6 +310,7 @@ export async function searchJobs(input: JobSearchInput): Promise<{
       companyName: comp?.name ?? "Company",
       companySlug: comp?.slug ?? "",
       companyLogoUrl: comp?.logoObjectKey ? `/api/v1/uploads/public/${comp.logoObjectKey}` : null,
+      jobLogoUrl: job.logoObjectKey ? `/api/v1/uploads/public/${job.logoObjectKey}` : null,
       category: job.category,
       jobType: job.jobType,
       salaryMin: job.salaryMin ?? null,
@@ -341,6 +366,7 @@ export async function getFeaturedJobs(limit = 6): Promise<JobListItem[]> {
       companyName: comp?.name ?? "Company",
       companySlug: comp?.slug ?? "",
       companyLogoUrl: comp?.logoObjectKey ? `/api/v1/uploads/public/${comp.logoObjectKey}` : null,
+      jobLogoUrl: job.logoObjectKey ? `/api/v1/uploads/public/${job.logoObjectKey}` : null,
       category: job.category,
       jobType: job.jobType,
       salaryMin: job.salaryMin ?? null,
@@ -383,6 +409,7 @@ export async function getSimilarJobs(jobId: string, limit = 4): Promise<JobListI
       companyName: comp?.name ?? "Company",
       companySlug: comp?.slug ?? "",
       companyLogoUrl: comp?.logoObjectKey ? `/api/v1/uploads/public/${comp.logoObjectKey}` : null,
+      jobLogoUrl: job.logoObjectKey ? `/api/v1/uploads/public/${job.logoObjectKey}` : null,
       category: job.category,
       jobType: job.jobType,
       salaryMin: job.salaryMin ?? null,
@@ -429,6 +456,7 @@ function toJobDetail(
     companyLogoUrl: companyLogoObjectKey
       ? `/api/v1/uploads/public/${companyLogoObjectKey}`
       : null,
+    jobLogoUrl: job.logoObjectKey ? `/api/v1/uploads/public/${job.logoObjectKey}` : null,
     category: job.category,
     skills: job.skills,
     jobType: job.jobType,

@@ -7,7 +7,7 @@ import type {
   CreateJobInput,
   UpdateJobInput,
 } from "@hireloop/shared";
-import { apiRequest } from "@/lib/api";
+import { apiRequest, apiUpload } from "@/lib/api";
 
 export const jobsApi = {
   search: (params: JobSearchInput = {}) => {
@@ -30,6 +30,17 @@ export const jobsApi = {
     return apiRequest<JobListItem[]>(`/jobs${query ? `?${query}` : ""}`);
   },
 
+  searchAll: async (params: JobSearchInput = {}) => {
+    const pageSize = 50;
+    const jobs: JobListItem[] = [];
+
+    for (let page = 1; ; page++) {
+      const pageJobs = await jobsApi.search({ ...params, page, limit: pageSize });
+      jobs.push(...pageJobs);
+      if (pageJobs.length < pageSize) return jobs;
+    }
+  },
+
   getFeatured: () => apiRequest<JobListItem[]>("/jobs/featured"),
 
   getPublicStats: () => apiRequest<PublicStats>("/jobs/stats/public"),
@@ -41,11 +52,25 @@ export const jobsApi = {
   // Recruiter actions
   listMine: () => apiRequest<RecruiterJobItem[]>("/jobs/recruiter/mine"),
 
-  create: (data: CreateJobInput) =>
-    apiRequest<JobDetail>("/jobs", { method: "POST", body: data }),
+  create: (data: CreateJobInput, logoFile?: File) => {
+    if (!logoFile) return apiRequest<JobDetail>("/jobs", { method: "POST", body: data });
 
-  update: (jobId: string, data: UpdateJobInput) =>
-    apiRequest<JobDetail>(`/jobs/${jobId}`, { method: "PATCH", body: data }),
+    const formData = new FormData();
+    formData.append("job", JSON.stringify(data));
+    formData.append("logo", logoFile);
+    return apiUpload<JobDetail>("/jobs", formData);
+  },
+
+  update: (jobId: string, data: UpdateJobInput, logoFile?: File) => {
+    if (!logoFile) {
+      return apiRequest<JobDetail>(`/jobs/${jobId}`, { method: "PATCH", body: data });
+    }
+
+    const formData = new FormData();
+    formData.append("job", JSON.stringify(data));
+    formData.append("logo", logoFile);
+    return apiUpload<JobDetail>(`/jobs/${jobId}`, formData, "PATCH");
+  },
 
   publish: (jobId: string) =>
     apiRequest<JobDetail>(`/jobs/${jobId}/publish`, { method: "POST" }),

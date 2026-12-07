@@ -29,6 +29,7 @@ const jobSchema = new Schema(
     responsibilities: { type: String, trim: true, maxlength: 5000, default: null },
     requirements: { type: String, trim: true, maxlength: 5000, default: null },
     benefits: { type: String, trim: true, maxlength: 5000, default: null },
+    logoObjectKey: { type: String, default: null },
     status: { type: String, enum: JOB_STATUSES, default: "draft", required: true },
     isFeatured: { type: Boolean, default: false },
     publishedAt: { type: Date, default: null },

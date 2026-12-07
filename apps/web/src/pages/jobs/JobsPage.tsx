@@ -31,6 +31,15 @@ export function JobsPage() {
   const datePostedParam = searchParams.get("datePosted") || "all";
   const sortParam = (searchParams.get("sort") as "newest" | "salary_desc") || "newest";
   const pageParam = Number(searchParams.get("page")) || 1;
+  const hasFilters = Boolean(
+    qParam ||
+      categoryParam ||
+      jobTypeParam ||
+      isRemoteParam ||
+      cityParam ||
+      salaryMinParam ||
+      (datePostedParam && datePostedParam !== "all"),
+  );
 
   // Local filter states
   const [searchTerm, setSearchTerm] = useState(qParam);
@@ -56,18 +65,21 @@ export function JobsPage() {
   }, [qParam, categoryParam, jobTypeParam, isRemoteParam, cityParam, salaryMinParam, datePostedParam, sortParam]);
 
   // Execute query with current URL params
-  const { data: jobs, isPending, isError, error, refetch } = useSearchJobs({
-    q: qParam || undefined,
-    category: (categoryParam as JobCategory) || undefined,
-    jobType: (jobTypeParam as JobType) || undefined,
-    isRemote: isRemoteParam ? true : undefined,
-    city: cityParam || undefined,
-    salaryMin: salaryMinParam ? Number(salaryMinParam) : undefined,
-    datePosted: (datePostedParam as "24h" | "7d" | "30d" | "all") || undefined,
-    sort: sortParam,
-    page: pageParam,
-    limit: 20,
-  });
+  const { data: jobs, isPending, isError, error, refetch } = useSearchJobs(
+    {
+      q: qParam || undefined,
+      category: (categoryParam as JobCategory) || undefined,
+      jobType: (jobTypeParam as JobType) || undefined,
+      isRemote: isRemoteParam ? true : undefined,
+      city: cityParam || undefined,
+      salaryMin: salaryMinParam ? Number(salaryMinParam) : undefined,
+      datePosted: (datePostedParam as "24h" | "7d" | "30d" | "all") || undefined,
+      sort: sortParam,
+      page: pageParam,
+      limit: 20,
+    },
+    !hasFilters,
+  );
 
   function applyFilters(e?: React.FormEvent) {
     if (e) e.preventDefault();

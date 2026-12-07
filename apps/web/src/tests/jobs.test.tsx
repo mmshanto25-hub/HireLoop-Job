@@ -50,6 +50,20 @@ describe("JobCard Component", () => {
     expect(screen.getByText(/\$120,000 - \$150,000 \/yr/)).toBeInTheDocument();
     expect(screen.getByText("View job")).toBeInTheDocument();
   });
+
+  it("uses a job-specific logo when available", () => {
+    const { container } = renderWithClient(
+      <JobCard
+        job={{
+          ...mockJob,
+          companyLogoUrl: "/company-logo.png",
+          jobLogoUrl: "/job-logo.png",
+        }}
+      />,
+    );
+
+    expect(container.querySelector("img")).toHaveAttribute("src", "/job-logo.png");
+  });
 });
 
 describe("CompanyCard Component", () => {

@@ -180,7 +180,7 @@ export function JobDetailsPage() {
           <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-6">
             <div className="flex items-start gap-4">
               <Avatar
-                src={job.companyLogoUrl}
+                src={job.jobLogoUrl || job.companyLogoUrl}
                 name={job.companyName}
                 size="xl"
                 className="rounded-2xl border border-border bg-surface-muted"

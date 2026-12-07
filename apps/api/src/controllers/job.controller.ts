@@ -9,6 +9,17 @@ import { sendSuccess } from "../utils/response.js";
 import { AppError } from "../utils/AppError.js";
 import * as jobService from "../services/job.service.js";
 
+function getJobPayload(req: Request): unknown {
+  const rawJob = req.body?.job;
+  if (typeof rawJob !== "string") return req.body;
+
+  try {
+    return JSON.parse(rawJob) as unknown;
+  } catch {
+    throw AppError.badRequest("Invalid job data");
+  }
+}
+
 export function createJobController() {
   return {
     search: asyncHandler(async (req: Request, res: Response) => {
@@ -66,8 +77,8 @@ export function createJobController() {
 
     create: asyncHandler(async (req: Request, res: Response) => {
       if (!req.auth) throw AppError.unauthenticated();
-      const parsed = createJobSchema.parse(req.body);
-      const job = await jobService.createJob(req.auth.userId, parsed);
+      const parsed = createJobSchema.parse(getJobPayload(req));
+      const job = await jobService.createJob(req.auth.userId, parsed, req.file);
       sendSuccess(res, job, { status: 201 });
     }),
 
@@ -77,8 +88,8 @@ export function createJobController() {
       if (!jobId) throw AppError.notFound();
 
       const isAdmin = req.auth.user.roles.includes("admin");
-      const parsed = updateJobSchema.parse(req.body);
-      const job = await jobService.updateJob(req.auth.userId, jobId, parsed, isAdmin);
+      const parsed = updateJobSchema.parse(getJobPayload(req));
+      const job = await jobService.updateJob(req.auth.userId, jobId, parsed, isAdmin, req.file);
       sendSuccess(res, job);
     }),
 

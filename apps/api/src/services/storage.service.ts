@@ -253,3 +253,13 @@ export async function getPublicAssetPath(objectKey: string): Promise<string> {
   }
 }
 
+export async function deletePublicImage(objectKey: string): Promise<void> {
+  const safeKey = path.basename(objectKey);
+  const filePath = path.join(PUBLIC_DIR, safeKey);
+  try {
+    await fs.unlink(filePath);
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
+  }
+}
+

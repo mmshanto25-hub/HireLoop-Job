@@ -8,6 +8,7 @@ export interface JobListItem {
   companyName: string;
   companySlug: string;
   companyLogoUrl: string | null;
+  jobLogoUrl?: string | null;
   category: string;
   jobType: JobType;
   salaryMin: number | null;

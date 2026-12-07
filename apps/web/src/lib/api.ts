@@ -145,7 +145,11 @@ export async function apiRequest<T>(path: string, options: RequestOptions = {}):
  * Upload wrapper for multipart/form-data.
  * Omits Content-Type so browser sets boundary.
  */
-export async function apiUpload<T>(path: string, formData: FormData): Promise<T> {
+export async function apiUpload<T>(
+  path: string,
+  formData: FormData,
+  method: "POST" | "PATCH" = "POST",
+): Promise<T> {
   const headers: Record<string, string> = {
     Accept: "application/json",
     "X-CSRF-Token": readCsrfToken(),
@@ -154,7 +158,7 @@ export async function apiUpload<T>(path: string, formData: FormData): Promise<T>
   let response: Response;
   try {
     response = await fetch(`${API_BASE_PATH}${path}`, {
-      method: "POST",
+      method,
       credentials: "include",
       headers,
       body: formData,

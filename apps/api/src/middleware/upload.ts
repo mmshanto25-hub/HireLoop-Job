@@ -1,4 +1,5 @@
 import multer from "multer";
+import type { RequestHandler } from "express";
 import { AppError } from "../utils/AppError.js";
 
 // Store in memory so storage service can validate file header signatures before disk write
@@ -15,7 +16,7 @@ export const avatarUpload = multer({
   },
 }).single("avatar");
 
-export const logoUpload = multer({
+const logoUploadMiddleware = multer({
   storage,
   limits: { fileSize: 2 * 1024 * 1024 }, // 2MB
   fileFilter: (_req, file, cb) => {
@@ -25,6 +26,22 @@ export const logoUpload = multer({
     cb(null, true);
   },
 }).single("logo");
+
+export const logoUpload: RequestHandler = (req, res, next) => {
+  logoUploadMiddleware(req, res, (error) => {
+    if (error instanceof multer.MulterError) {
+      return next(
+        AppError.badRequest(
+          error.code === "LIMIT_FILE_SIZE"
+            ? "Logo image size cannot exceed 2 MB"
+            : error.message,
+        ),
+      );
+    }
+    if (error) return next(error);
+    next();
+  });
+};
 
 export const resumeUpload = multer({
   storage,

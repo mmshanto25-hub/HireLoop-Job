@@ -12,10 +12,10 @@ export const jobKeys = {
   mine: ["jobs", "recruiter", "mine"] as const,
 };
 
-export function useSearchJobs(params: JobSearchInput = {}) {
+export function useSearchJobs(params: JobSearchInput = {}, fetchAll = false) {
   return useQuery({
-    queryKey: jobKeys.search(params),
-    queryFn: () => jobsApi.search(params),
+    queryKey: [...jobKeys.search(params), fetchAll],
+    queryFn: () => (fetchAll ? jobsApi.searchAll(params) : jobsApi.search(params)),
   });
 }
 
@@ -61,7 +61,8 @@ export function useRecruiterJobs() {
 export function useCreateJob() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (data: CreateJobInput) => jobsApi.create(data),
+    mutationFn: ({ data, logoFile }: { data: CreateJobInput; logoFile?: File }) =>
+      jobsApi.create(data, logoFile),
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: jobKeys.mine });
       void queryClient.invalidateQueries({ queryKey: jobKeys.all });
@@ -72,8 +73,15 @@ export function useCreateJob() {
 export function useUpdateJob() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: ({ jobId, data }: { jobId: string; data: UpdateJobInput }) =>
-      jobsApi.update(jobId, data),
+    mutationFn: ({
+      jobId,
+      data,
+      logoFile,
+    }: {
+      jobId: string;
+      data: UpdateJobInput;
+      logoFile?: File;
+    }) => jobsApi.update(jobId, data, logoFile),
     onSuccess: (_, variables) => {
       void queryClient.invalidateQueries({ queryKey: jobKeys.mine });
       void queryClient.invalidateQueries({ queryKey: jobKeys.detail(variables.jobId) });

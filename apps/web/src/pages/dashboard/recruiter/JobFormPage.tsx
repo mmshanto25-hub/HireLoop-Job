@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ArrowLeft, CheckCircle2, Sparkles, X } from "lucide-react";
+import { ArrowLeft, Upload, X } from "lucide-react";
 import {
   createJobSchema,
   JOB_CATEGORIES,
@@ -15,7 +15,7 @@ import { Button } from "@/components/ui/Button";
 import { Input, Textarea, Select } from "@/components/ui/Input";
 import { Checkbox } from "@/components/ui/Checkbox";
 import { FormField } from "@/components/ui/FormField";
-import { Badge } from "@/components/ui/Badge";
+import { Avatar } from "@/components/ui/Avatar";
 import {
   useCreateJob,
   useUpdateJob,
@@ -39,6 +39,8 @@ export function JobFormPage() {
   const [skills, setSkills] = useState<string[]>([]);
   const [skillInput, setSkillInput] = useState("");
   const [formError, setFormError] = useState<string | null>(null);
+  const [logoFile, setLogoFile] = useState<File | null>(null);
+  const [logoPreview, setLogoPreview] = useState<string | null>(null);
 
   const {
     register,
@@ -81,8 +83,36 @@ export function JobFormPage() {
         skills: existingJob.skills,
       });
       setSkills(existingJob.skills || []);
+      setLogoFile(null);
+      setLogoPreview(existingJob.jobLogoUrl ?? null);
     }
   }, [existingJob, reset]);
+
+  useEffect(() => {
+    return () => {
+      if (logoPreview?.startsWith("blob:")) URL.revokeObjectURL(logoPreview);
+    };
+  }, [logoPreview]);
+
+  function handleLogoChange(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    if (!["image/png", "image/jpeg", "image/webp", "image/svg+xml"].includes(file.type)) {
+      setFormError("Please choose a PNG, JPEG, WebP, or SVG image.");
+      e.target.value = "";
+      return;
+    }
+    if (file.size > 2 * 1024 * 1024) {
+      setFormError("Logo image size cannot exceed 2 MB.");
+      e.target.value = "";
+      return;
+    }
+
+    setFormError(null);
+    setLogoFile(file);
+    setLogoPreview(URL.createObjectURL(file));
+  }
 
   function handleAddSkill(e: React.KeyboardEvent | React.MouseEvent) {
     if ("key" in e && e.key !== "Enter" && e.key !== ",") return;
@@ -112,12 +142,12 @@ export function JobFormPage() {
       }
 
       if (isEditing && jobId) {
-        await updateMutation.mutateAsync({ jobId, data });
+        await updateMutation.mutateAsync({ jobId, data, logoFile: logoFile ?? undefined });
         if (publishDirectly && existingJob?.status === "draft") {
           await publishMutation.mutateAsync(jobId);
         }
       } else {
-        const created = await createMutation.mutateAsync(data);
+        const created = await createMutation.mutateAsync({ data, logoFile: logoFile ?? undefined });
         if (publishDirectly) {
           await publishMutation.mutateAsync(created.id);
         }
@@ -235,6 +265,35 @@ export function JobFormPage() {
                   </button>
                 </span>
               ))}
+            </div>
+          </div>
+
+          <div className="border-t border-border pt-5">
+            <label className="text-sm font-semibold text-foreground block mb-2">
+              Job Logo <span className="font-normal text-muted-foreground">(Optional)</span>
+            </label>
+            <div className="flex items-center gap-4">
+              <Avatar
+                src={logoPreview || company?.logoUrl}
+                name={company?.name || "Job"}
+                size="lg"
+                className="rounded-lg border border-border bg-surface-muted"
+              />
+              <div>
+                <label className="inline-flex items-center gap-2 rounded-lg border border-border bg-surface px-4 py-2 text-sm font-semibold text-foreground shadow-sm hover:bg-surface-muted cursor-pointer transition-colors">
+                  <Upload className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
+                  {logoFile ? "Change Logo" : "Upload Logo"}
+                  <input
+                    type="file"
+                    accept="image/png,image/jpeg,image/webp,image/svg+xml"
+                    onChange={handleLogoChange}
+                    className="sr-only"
+                  />
+                </label>
+                <p className="mt-1.5 text-xs text-muted-foreground">
+                  PNG, JPEG, WebP or SVG up to 2 MB. Optional; your company logo is used otherwise.
+                </p>
+              </div>
             </div>
           </div>
         </div>

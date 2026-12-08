@@ -6,6 +6,8 @@ import {
   jobSearchSchema,
   updateSeekerProfileSchema,
   updateRecruiterProfileSchema,
+  startConversationSchema,
+  sendMessageSchema,
 } from "@hireloop/shared";
 import { calculateSeekerCompleteness } from "../models/SeekerProfile.js";
 import { isValidImageSignature, isValidPdfSignature } from "../services/storage.service.js";
@@ -201,6 +203,32 @@ describe("Phase 3: Job Schemas", () => {
     expect(parsed.sort).toBe("newest");
     expect(parsed.page).toBe(1);
     expect(parsed.limit).toBe(20);
+  });
+});
+
+describe("Direct message schemas", () => {
+  it("accepts a job conversation message and trims its content", () => {
+    const result = startConversationSchema.safeParse({
+      jobId: "507f1f77bcf86cd799439011",
+      message: "  Hello, I have a question about this role.  ",
+    });
+
+    expect(result.success).toBe(true);
+    if (result.success) {
+      expect(result.data.message).toBe("Hello, I have a question about this role.");
+    }
+  });
+
+  it("rejects empty message bodies and malformed job IDs", () => {
+    expect(
+      sendMessageSchema.safeParse({ message: "   " }).success,
+    ).toBe(false);
+    expect(
+      startConversationSchema.safeParse({
+        jobId: "not-an-object-id",
+        message: "Hello",
+      }).success,
+    ).toBe(false);
   });
 });
 

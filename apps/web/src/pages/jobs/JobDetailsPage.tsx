@@ -11,6 +11,7 @@ import {
   ExternalLink,
   Globe2,
   MapPin,
+  MessageSquare,
   Share2,
   Sparkles,
 } from "lucide-react";
@@ -21,7 +22,9 @@ import { Skeleton } from "@/components/ui/Skeleton";
 import { ErrorState } from "@/components/ui/ErrorState";
 import { JobCard } from "@/components/jobs/JobCard";
 import { ApplyModal } from "@/components/jobs/ApplyModal";
+import { Modal, Textarea } from "@/components/ui";
 import { useJob, useSimilarJobs } from "@/features/jobs/hooks";
+import { useStartConversation } from "@/features/messages/hooks";
 import { useCurrentUser } from "@/features/auth/hooks";
 import { useSavedJobIds, useToggleSaveJob } from "@/features/saved-jobs/hooks";
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
@@ -44,6 +47,9 @@ export function JobDetailsPage() {
 
   const [applyModalOpen, setApplyModalOpen] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
+  const [messageModalOpen, setMessageModalOpen] = useState(false);
+  const [recruiterMessage, setRecruiterMessage] = useState("");
+  const startConversation = useStartConversation();
 
   const isSaved = job ? savedIds.includes(job.id) : false;
 
@@ -54,6 +60,30 @@ export function JobDetailsPage() {
       return;
     }
     setApplyModalOpen(true);
+  }
+
+  function handleMessageRecruiterClick() {
+    if (!user) {
+      navigate(`/login?next=${encodeURIComponent(window.location.pathname)}`);
+      return;
+    }
+    setMessageModalOpen(true);
+  }
+
+  function handleStartConversation(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const message = recruiterMessage.trim();
+    if (!job || !message) return;
+    startConversation.mutate(
+      { jobId: job.id, message },
+      {
+        onSuccess: ({ conversationId }) => {
+          setMessageModalOpen(false);
+          setRecruiterMessage("");
+          navigate(`/messages?conversationId=${conversationId}`);
+        },
+      },
+    );
   }
 
   function handleShare() {
@@ -205,7 +235,7 @@ export function JobDetailsPage() {
 
             {/* Apply & Save Actions */}
             <div className="flex flex-col gap-2 shrink-0">
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 {(!user || isSeeker) && (
                   <Button
                     variant="outline"
@@ -227,6 +257,17 @@ export function JobDetailsPage() {
                 >
                   {isClosed ? "Job Closed" : isPastDeadline ? "Deadline Passed" : "Apply Now"}
                 </Button>
+                {canApply && (!user || isSeeker) && job.recruiterId !== user?.id && (
+                  <Button
+                    variant="outline"
+                    size="lg"
+                    onClick={handleMessageRecruiterClick}
+                    className="font-semibold"
+                  >
+                    <MessageSquare className="h-4 w-4" aria-hidden="true" />
+                    Message Recruiter
+                  </Button>
+                )}
               </div>
               {job.deadline && (
                 <span className="text-xs text-muted-foreground text-center flex items-center justify-center gap-1">
@@ -385,6 +426,48 @@ export function JobDetailsPage() {
         jobTitle={job.title}
         companyName={job.companyName}
       />
+      <Modal
+        open={messageModalOpen}
+        onOpenChange={setMessageModalOpen}
+        title={`Message ${job.companyName}`}
+        description={`Start a conversation with the recruiter about ${job.title}.`}
+        footer={
+          <>
+            <Button
+              variant="outline"
+              onClick={() => setMessageModalOpen(false)}
+              disabled={startConversation.isPending}
+            >
+              Cancel
+            </Button>
+            <Button
+              type="submit"
+              form="start-recruiter-message"
+              loading={startConversation.isPending}
+              disabled={!recruiterMessage.trim()}
+            >
+              Send message
+            </Button>
+          </>
+        }
+      >
+        <form id="start-recruiter-message" onSubmit={handleStartConversation} className="space-y-3">
+          <Textarea
+            value={recruiterMessage}
+            onChange={(event) => setRecruiterMessage(event.target.value)}
+            rows={5}
+            maxLength={2000}
+            placeholder="Ask a question or introduce yourself..."
+            aria-label="Message to recruiter"
+            autoFocus
+          />
+          {startConversation.isError && (
+            <p className="text-sm text-danger" role="alert">
+              {startConversation.error.message || "Your message could not be sent."}
+            </p>
+          )}
+        </form>
+      </Modal>
     </div>
   );
 }

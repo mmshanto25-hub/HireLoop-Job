@@ -2,7 +2,7 @@ import { z } from "zod";
 import { JOB_TYPES } from "../constants/domain.js";
 import { JOB_CATEGORIES } from "./company.js";
 
-export const CURRENCIES = ["USD", "EUR", "GBP", "CAD", "AUD", "INR"] as const;
+export const CURRENCIES = ["USD", "EUR", "GBP", "CAD", "AUD", "INR", "BDT", "PKR", "JPY", "CNY"] as const;
 export type Currency = (typeof CURRENCIES)[number];
 
 export const SALARY_PERIODS = ["yearly", "monthly", "hourly"] as const;

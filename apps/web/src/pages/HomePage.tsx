@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -26,11 +26,29 @@ import { useCurrentUser } from "@/features/auth/hooks";
 import { useSiteContent } from "@/features/cms/hooks";
 import { transitions, fadeInUp, scaleIn, createStaggerContainer } from "@/lib/motion";
 
+const HERO_BACKGROUNDS = [
+  "/Hero/file_00000000d95c8211bafb3fd8177673ea.png",
+  "/Hero/1796750414395.jpg.jpeg",
+  "/Hero/1796750288478.jpg.jpeg",
+  "/Hero/1796750284093.jpg.jpeg",
+];
+
 export function HomePage() {
   const [keyword, setKeyword] = useState("");
   const [location, setLocation] = useState("");
   const [openFaqId, setOpenFaqId] = useState<string | null>(null);
+  const [heroBackgroundIndex, setHeroBackgroundIndex] = useState(0);
   const navigate = useNavigate();
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const intervalId = window.setInterval(() => {
+      setHeroBackgroundIndex((index) => (index + 1) % HERO_BACKGROUNDS.length);
+    }, 8000);
+
+    return () => window.clearInterval(intervalId);
+  }, []);
 
   const { data: user } = useCurrentUser();
   const { content } = useSiteContent();
@@ -56,7 +74,27 @@ export function HomePage() {
   return (
     <div className="flex flex-col">
       {/* Dynamic Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-surface via-surface-muted/50 to-background border-b border-border/60 py-16 sm:py-24">
+      <section className="relative overflow-hidden border-b border-white/10 bg-slate-950 py-16 sm:py-24">
+        <AnimatePresence initial={false}>
+          <motion.div
+            key={HERO_BACKGROUNDS[heroBackgroundIndex]}
+            aria-hidden="true"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 1.2 }}
+            className="absolute inset-0 bg-cover bg-center"
+            style={{ backgroundImage: `url("${HERO_BACKGROUNDS[heroBackgroundIndex]}")` }}
+          />
+        </AnimatePresence>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-slate-950/65"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-slate-950/30 via-slate-950/20 to-slate-950/70"
+        />
         {/* Subtle decorative glow orb */}
         <div
           aria-hidden="true"
@@ -72,7 +110,7 @@ export function HomePage() {
           >
             {hp.hero.badgeText && (
               <motion.div variants={fadeInUp}>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-brand/20 bg-brand-soft px-3.5 py-1 text-xs font-semibold text-brand-text shadow-xs">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3.5 py-1 text-xs font-semibold text-white shadow-xs backdrop-blur-sm">
                   <Sparkles className="h-3.5 w-3.5 animate-pulse" aria-hidden="true" />
                   {hp.hero.badgeText}
                 </span>
@@ -81,14 +119,14 @@ export function HomePage() {
 
             <motion.h1
               variants={fadeInUp}
-              className="mt-4 font-heading text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl text-balance"
+              className="mt-4 font-heading text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl text-balance"
             >
               {hp.hero.headline} <span className="text-brand">{hp.hero.highlightedWord}</span>
             </motion.h1>
 
             <motion.p
               variants={fadeInUp}
-              className="mt-5 text-lg text-muted-foreground leading-relaxed text-balance"
+              className="mt-5 text-lg text-white/85 leading-relaxed text-balance"
             >
               {hp.hero.subheadline}
             </motion.p>
@@ -100,7 +138,7 @@ export function HomePage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ ...transitions.springSmooth, delay: 0.25 }}
             onSubmit={handleSearch}
-            className="mt-10 mx-auto max-w-3xl rounded-2xl border border-border bg-surface p-2.5 shadow-raised sm:flex sm:items-center sm:gap-2 transition-shadow focus-within:shadow-xl focus-within:border-brand/40"
+            className="mt-10 mx-auto max-w-3xl rounded-2xl border border-white/30 bg-white/95 p-2.5 shadow-raised backdrop-blur-sm sm:flex sm:items-center sm:gap-2 transition-shadow focus-within:shadow-xl focus-within:border-brand/40"
           >
             <div className="relative flex-1">
               <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" aria-hidden="true" />
@@ -112,7 +150,7 @@ export function HomePage() {
                 className="pl-11 h-12 border-0 bg-transparent shadow-none focus-visible:ring-0 text-foreground"
               />
             </div>
-            <div className="hidden sm:block h-8 w-px bg-border" aria-hidden="true" />
+            <div className="hidden sm:block h-8 w-px bg-slate-300" aria-hidden="true" />
             <div className="relative flex-1 mt-2 sm:mt-0">
               <MapPin className="absolute left-3.5 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" aria-hidden="true" />
               <Input
@@ -139,11 +177,11 @@ export function HomePage() {
           >
             <Link
               to={hp.hero.primaryCtaUrl || "/jobs"}
-              className="text-muted-foreground hover:text-foreground font-medium underline underline-offset-4 transition-colors"
+              className="text-white/80 hover:text-white font-medium underline underline-offset-4 transition-colors"
             >
               {hp.hero.primaryCtaText || "Browse all open positions"}
             </Link>
-            <span className="text-border">•</span>
+            <span className="text-white/50">•</span>
             <Link
               to={isRecruiter ? "/dashboard/recruiter/jobs/new" : (hp.hero.secondaryCtaUrl || "/signup")}
               className="text-brand font-semibold hover:text-brand-hover inline-flex items-center gap-1 group"
@@ -390,8 +428,28 @@ export function HomePage() {
 
       {/* How it Works Section */}
       {hp.howItWorksSection.visible && (
-        <section className="border-t border-border bg-surface-muted/50 py-20">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6">
+        <section className="relative isolate overflow-hidden border-t border-border bg-surface-muted py-20">
+          <AnimatePresence initial={false}>
+            <motion.div
+              key={`how-${HERO_BACKGROUNDS[(heroBackgroundIndex + 2) % HERO_BACKGROUNDS.length]}`}
+              aria-hidden="true"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 1.2 }}
+              className="absolute inset-0 bg-cover bg-center"
+              style={{
+                backgroundImage: `url("${
+                  HERO_BACKGROUNDS[(heroBackgroundIndex + 2) % HERO_BACKGROUNDS.length]
+                }")`,
+              }}
+            />
+          </AnimatePresence>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-background/75 backdrop-blur-[1px]"
+          />
+          <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6">
             <div className="text-center max-w-2xl mx-auto mb-16">
               <h2 className="font-heading text-3xl font-bold text-foreground">
                 {hp.howItWorksSection.heading}
@@ -405,7 +463,7 @@ export function HomePage() {
               {/* For Seekers */}
               <motion.div
                 whileHover={{ y: -3, transition: transitions.springSmooth }}
-                className="rounded-2xl border border-border bg-surface p-8 shadow-card"
+                className="rounded-2xl border border-border bg-surface/90 p-8 shadow-card backdrop-blur-sm"
               >
                 <span className="text-xs font-semibold uppercase tracking-wider text-brand">For Job Seekers</span>
                 <h3 className="mt-2 font-heading text-xl font-bold text-foreground">Land your dream role</h3>
@@ -433,7 +491,7 @@ export function HomePage() {
               {/* For Recruiters */}
               <motion.div
                 whileHover={{ y: -3, transition: transitions.springSmooth }}
-                className="rounded-2xl border border-border bg-surface p-8 shadow-card"
+                className="rounded-2xl border border-border bg-surface/90 p-8 shadow-card backdrop-blur-sm"
               >
                 <span className="text-xs font-semibold uppercase tracking-wider text-accent">For Recruiters</span>
                 <h3 className="mt-2 font-heading text-xl font-bold text-foreground">Hire qualified talent</h3>

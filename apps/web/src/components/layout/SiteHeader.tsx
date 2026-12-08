@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, NavLink, useNavigate, useLocation } from "react-router-dom";
-import { Menu } from "lucide-react";
+import { Menu, MessageSquare } from "lucide-react";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/cn";
 import { useCurrentUser, useLogout } from "@/features/auth/hooks";
@@ -10,6 +10,7 @@ import { ThemeToggle } from "./ThemeToggle";
 import { BrandMark } from "./BrandMark";
 import { NotificationDropdown } from "./NotificationDropdown";
 import { AnnouncementBanner } from "./AnnouncementBanner";
+import { useUnreadMessagesCount } from "@/features/messages/hooks";
 import { transitions } from "@/lib/motion";
 
 export function SiteHeader() {
@@ -19,6 +20,8 @@ export function SiteHeader() {
   const navigate = useNavigate();
   const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const canMessage = Boolean(user?.roles.some((role) => role === "seeker" || role === "recruiter"));
+  const { data: unreadMessages = 0 } = useUnreadMessagesCount(canMessage);
 
   async function signOut() {
     await logout.mutateAsync().catch(() => undefined);
@@ -89,6 +92,20 @@ export function SiteHeader() {
           </nav>
 
           <div className="flex items-center gap-2">
+            {canMessage && (
+              <Link
+                to="/messages"
+                className="relative rounded-md p-2 text-muted-foreground hover:bg-surface-muted hover:text-foreground focus:outline-none focus:ring-2 focus:ring-brand"
+                aria-label={`Messages${unreadMessages > 0 ? `, ${unreadMessages} unread` : ""}`}
+              >
+                <MessageSquare className="h-5 w-5" aria-hidden="true" />
+                {unreadMessages > 0 && (
+                  <span className="absolute top-1 right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-brand px-1 text-[10px] font-bold text-brand-foreground shadow-sm">
+                    {unreadMessages > 9 ? "9+" : unreadMessages}
+                  </span>
+                )}
+              </Link>
+            )}
             {user && <NotificationDropdown />}
             <ThemeToggle />
             {isPending ? null : user ? (

@@ -40,6 +40,16 @@ export {
   type NotificationDocument,
 } from "./Notification.js";
 export {
+  MessageConversationModel,
+  type MessageConversationAttributes,
+  type MessageConversationDocument,
+} from "./MessageConversation.js";
+export {
+  DirectMessageModel,
+  type DirectMessageAttributes,
+  type DirectMessageDocument,
+} from "./DirectMessage.js";
+export {
   SiteContentModel,
   type SiteContentAttributes,
   type SiteContentDocument,

@@ -30,6 +30,7 @@ import { SeekerOverviewPage } from "@/pages/dashboard/seeker/SeekerOverviewPage"
 import { SeekerSettingsPage } from "@/pages/dashboard/seeker/SeekerSettingsPage";
 import { SeekerApplicationsPage } from "@/pages/dashboard/seeker/SeekerApplicationsPage";
 import { SavedJobsPage } from "@/pages/dashboard/seeker/SavedJobsPage";
+import { MessagesPage } from "@/pages/MessagesPage";
 import { AdminOverviewPage } from "@/pages/dashboard/admin/AdminOverviewPage";
 import { AdminUsersPage } from "@/pages/dashboard/admin/AdminUsersPage";
 import { AdminCompaniesPage } from "@/pages/dashboard/admin/AdminCompaniesPage";
@@ -82,6 +83,11 @@ export function App() {
         {/* Direct profile & settings redirects */}
         <Route path="profile" element={<ProfileRedirect />} />
         <Route path="settings" element={<ProfileRedirect />} />
+        <Route element={<RequireAuth />}>
+          <Route element={<RequireRole roles={["seeker", "recruiter"]} />}>
+            <Route path="messages" element={<MessagesPage />} />
+          </Route>
+        </Route>
       </Route>
 
       {/* Authenticated Dashboard Routes wrapped in DashboardLayout (with Collapsible Sidebar & Header) */}

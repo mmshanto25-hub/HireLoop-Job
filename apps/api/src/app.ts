@@ -14,6 +14,7 @@ import { createJobRouter } from "./routes/job.routes.js";
 import { createApplicationRouter } from "./routes/application.routes.js";
 import { createSavedJobRouter } from "./routes/saved-job.routes.js";
 import { createNotificationRouter } from "./routes/notification.routes.js";
+import { createMessageRouter } from "./routes/message.routes.js";
 import { createDashboardRouter } from "./routes/dashboard.routes.js";
 import { createUploadRouter } from "./routes/upload.routes.js";
 import { createCloudinaryUploadRouter } from "./routes/cloudinaryUpload.routes.js";
@@ -112,6 +113,7 @@ export function createApp({ env, logger, email }: AppDependencies): Express {
   app.use(`${API_PREFIX}/applications`, createApplicationRouter({ env, logger: log }));
   app.use(`${API_PREFIX}/saved-jobs`, createSavedJobRouter({ env }));
   app.use(`${API_PREFIX}/notifications`, createNotificationRouter({ env }));
+  app.use(`${API_PREFIX}/messages`, createMessageRouter({ env }));
   app.use(`${API_PREFIX}/dashboard`, createDashboardRouter({ env }));
   app.use(`${API_PREFIX}/content`, createCmsPublicRouter());
   app.use(`${API_PREFIX}/admin/content`, createCmsAdminRouter({ env }));

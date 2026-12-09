@@ -1,11 +1,79 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { ImagePlus, MessageSquare, Plus, Video } from "lucide-react";
-import { OPEN_SOURCE_CURRENCIES } from "@hireloop/shared";
+import { ChevronLeft, ChevronRight, ImagePlus, MessageSquare, Plus, Video } from "lucide-react";
+import { OPEN_SOURCE_CURRENCIES, type OpenSourceWorkMedia } from "@hireloop/shared";
 import { Button, Input, Textarea } from "@/components/ui";
 import { useCurrentUser } from "@/features/auth/hooks";
 import { useStartOpenSourceWorkConversation } from "@/features/messages/hooks";
 import { useCreateOpenSourceWork, useOpenSourceWork } from "@/features/open-source-work/hooks";
+
+function WorkMediaCarousel({ title, media }: { title: string; media: OpenSourceWorkMedia[] }) {
+  const mediaTrackRef = useRef<HTMLDivElement>(null);
+
+  function slideMedia(direction: -1 | 1) {
+    const track = mediaTrackRef.current;
+    if (track) track.scrollBy({ left: direction * track.clientWidth, behavior: "smooth" });
+  }
+
+  return (
+    <div className="group relative">
+      <div
+        ref={mediaTrackRef}
+        className="flex snap-x snap-mandatory gap-2 overflow-x-auto scroll-smooth"
+        aria-label={`${title} images and videos`}
+        aria-roledescription="carousel"
+        tabIndex={0}
+        style={{ scrollbarWidth: "none" }}
+      >
+        {media.map((item, index) => (
+          <div
+            key={item.url}
+            className="w-full shrink-0 snap-start lg:w-[calc(33.333%_-_0.333rem)]"
+            role="group"
+            aria-roledescription="slide"
+            aria-label={`${index + 1} of ${media.length}`}
+          >
+            {item.type === "video" ? (
+              <video
+                src={item.url}
+                controls
+                preload="metadata"
+                className="h-64 w-full bg-black object-contain sm:h-72"
+              />
+            ) : (
+              <img
+                src={item.url}
+                alt={`Media ${index + 1} for ${title}`}
+                loading="lazy"
+                className="h-64 w-full object-cover sm:h-72"
+              />
+            )}
+          </div>
+        ))}
+      </div>
+      {media.length > 1 && (
+        <>
+          <button
+            type="button"
+            onClick={() => slideMedia(-1)}
+            aria-label={`Previous media for ${title}`}
+            className="absolute left-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-background/85 text-foreground shadow-md backdrop-blur transition hover:bg-background focus:outline-none focus:ring-2 focus:ring-brand"
+          >
+            <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            onClick={() => slideMedia(1)}
+            aria-label={`Next media for ${title}`}
+            className="absolute right-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-background/85 text-foreground shadow-md backdrop-blur transition hover:bg-background focus:outline-none focus:ring-2 focus:ring-brand"
+          >
+            <ChevronRight className="h-5 w-5" aria-hidden="true" />
+          </button>
+        </>
+      )}
+    </div>
+  );
+}
 
 export function OpenSourceWorkPage() {
   const navigate = useNavigate();
@@ -70,7 +138,7 @@ export function OpenSourceWorkPage() {
   }
 
   return (
-    <main className="mx-auto min-h-screen max-w-7xl px-4 py-10 sm:px-6">
+    <main className="mx-auto min-h-screen max-w-7xl px-4 py-10 pb-[calc(5rem+env(safe-area-inset-bottom))] sm:px-6 md:pb-10">
       <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
         <div>
           <p className="text-sm font-semibold uppercase tracking-wide text-brand">
@@ -234,29 +302,7 @@ export function OpenSourceWorkPage() {
               key={work.id}
               className="overflow-hidden rounded-2xl border border-border bg-surface shadow-card"
             >
-              {work.media.length > 0 && (
-                <div className="grid gap-1 sm:grid-cols-2 lg:grid-cols-3">
-                  {work.media.map((item) =>
-                    item.type === "video" ? (
-                      <video
-                        key={item.url}
-                        src={item.url}
-                        controls
-                        preload="metadata"
-                        className="max-h-80 w-full bg-black object-contain"
-                      />
-                    ) : (
-                      <img
-                        key={item.url}
-                        src={item.url}
-                        alt={`Media for ${work.title}`}
-                        loading="lazy"
-                        className="max-h-80 w-full object-cover"
-                      />
-                    ),
-                  )}
-                </div>
-              )}
+              {work.media.length > 0 && <WorkMediaCarousel title={work.title} media={work.media} />}
               <div className="p-5 sm:p-6">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>

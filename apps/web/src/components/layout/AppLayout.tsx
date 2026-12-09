@@ -23,8 +23,9 @@ export function AppLayout() {
   }, [content.seo?.metaTitle, content.seo?.metaDescription]);
 
   const currentYear = new Date().getFullYear().toString();
-  const copyright = (content.footer.copyrightText || "© {year} HireLoop Technologies Inc. All rights reserved.")
-    .replace("{year}", currentYear);
+  const copyright = (
+    content.footer.copyrightText || "© {year} HireLoop Technologies Inc. All rights reserved."
+  ).replace("{year}", currentYear);
 
   const sortedColumns = (content.footer.columns || [])
     .slice()
@@ -44,15 +45,12 @@ export function AppLayout() {
       <main id="main" className="flex-1 outline-none" tabIndex={-1}>
         <Outlet />
       </main>
-      <footer className="border-t border-border bg-surface">
+      <footer className="border-t border-border bg-surface pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 gap-8 md:grid-cols-4 lg:grid-cols-5">
             <div className="col-span-2">
               <Link to="/" className="inline-flex items-center gap-2.5">
-                <BrandMark
-                  siteName={content.general.siteName}
-                  logoUrl={content.general.logoUrl}
-                />
+                <BrandMark siteName={content.general.siteName} logoUrl={content.general.logoUrl} />
               </Link>
               <p className="mt-4 max-w-sm text-sm text-muted-foreground leading-relaxed">
                 {content.footer.description}

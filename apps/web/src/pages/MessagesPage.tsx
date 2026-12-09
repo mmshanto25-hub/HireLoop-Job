@@ -37,21 +37,19 @@ export function MessagesPage() {
   const sendMessage = useSendMessage();
 
   useEffect(() => {
-    if (conversationsQuery.isSuccess && !activeConversationId && conversations.length > 0) {
-      setSearchParams({ conversationId: conversations[0]!.id }, { replace: true });
-    }
-    if (conversationsQuery.isSuccess && activeConversationId && !activeConversation) {
-      if (conversations.length > 0) {
-        setSearchParams({ conversationId: conversations[0]!.id }, { replace: true });
-      } else {
-        setSearchParams({}, { replace: true });
-      }
+    if (
+      conversationsQuery.isSuccess &&
+      !conversationsQuery.isFetching &&
+      activeConversationId &&
+      !activeConversation
+    ) {
+      setSearchParams({}, { replace: true });
     }
   }, [
     activeConversation,
     activeConversationId,
-    conversations,
     conversationsQuery.isSuccess,
+    conversationsQuery.isFetching,
     setSearchParams,
   ]);
 
@@ -69,6 +67,11 @@ export function MessagesPage() {
     setSearchParams({ conversationId });
   }
 
+  function showConversationList() {
+    setDraft("");
+    setSearchParams({});
+  }
+
   function handleSend(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const message = draft.trim();
@@ -80,7 +83,7 @@ export function MessagesPage() {
   }
 
   return (
-    <div className="mx-auto flex min-h-[calc(100dvh-4rem)] max-w-7xl flex-col px-4 py-8 sm:px-6">
+    <div className="mx-auto flex min-h-[calc(100dvh-4rem)] max-w-7xl flex-col px-4 py-8 pb-[calc(5rem+env(safe-area-inset-bottom))] sm:px-6 md:pb-8">
       <div className="mb-6">
         <h1 className="font-heading text-2xl font-bold text-foreground sm:text-3xl">Messages</h1>
         <p className="mt-1 text-sm text-muted-foreground">
@@ -176,7 +179,7 @@ export function MessagesPage() {
               <div className="flex items-center gap-3 border-b border-border px-4 py-3">
                 <button
                   type="button"
-                  onClick={() => setSearchParams({})}
+                  onClick={showConversationList}
                   className="rounded-md p-1.5 text-muted-foreground hover:bg-surface-muted md:hidden"
                   aria-label="Back to conversations"
                 >

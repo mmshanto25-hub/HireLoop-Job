@@ -84,7 +84,7 @@ export function MessagesPage() {
       <div className="mb-6">
         <h1 className="font-heading text-2xl font-bold text-foreground sm:text-3xl">Messages</h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          Talk directly with recruiters about job opportunities.
+          Discuss opportunities, negotiate Open Source Work, or contact HireLoop support.
         </p>
       </div>
 
@@ -144,11 +144,15 @@ export function MessagesPage() {
                       </span>
                     </span>
                     <span className="mt-0.5 block truncate text-xs text-muted-foreground">
-                      {conversation.job?.title ?? "Job discussion"}
+                      {conversation.job?.title ??
+                        conversation.work?.title ??
+                        (conversation.type === "support"
+                          ? "HireLoop Support"
+                          : "Direct discussion")}
                     </span>
                     <span className="mt-1 flex items-center justify-between gap-2">
                       <span className="truncate text-xs text-muted-foreground">
-                        {conversation.lastMessage}
+                        {conversation.lastMessage || "Start a conversation"}
                       </span>
                       {conversation.unreadCount > 0 && (
                         <span className="flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-brand px-1 text-[10px] font-bold text-brand-foreground">
@@ -194,6 +198,17 @@ export function MessagesPage() {
                     >
                       {activeConversation.job.title}
                     </Link>
+                  )}
+                  {activeConversation.work && (
+                    <Link
+                      to="/open-source-work"
+                      className="block truncate text-xs text-brand hover:underline"
+                    >
+                      Open Source Work · {activeConversation.work.title}
+                    </Link>
+                  )}
+                  {activeConversation.type === "support" && (
+                    <p className="text-xs text-muted-foreground">HireLoop Support</p>
                   )}
                 </div>
               </div>

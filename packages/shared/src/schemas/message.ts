@@ -7,6 +7,12 @@ export const startConversationSchema = z
   })
   .strict();
 
+export const startOpenSourceWorkConversationSchema = z
+  .object({
+    message: z.string().trim().min(1, "Message cannot be empty").max(2000),
+  })
+  .strict();
+
 export const sendMessageSchema = z
   .object({
     message: z.string().trim().min(1, "Message cannot be empty").max(2000),

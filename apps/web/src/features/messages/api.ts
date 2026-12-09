@@ -8,6 +8,11 @@ export const messagesApi = {
       method: "POST",
       body: { jobId, message },
     }),
+  startOpenSourceWorkConversation: (workId: string, message: string) =>
+    apiRequest<{ conversationId: string }>(`/messages/open-source-work/${workId}`, {
+      method: "POST",
+      body: { message },
+    }),
   getMessages: (conversationId: string) =>
     apiRequest<MessageItem[]>(`/messages/${conversationId}/messages`),
   sendMessage: (conversationId: string, message: string) =>

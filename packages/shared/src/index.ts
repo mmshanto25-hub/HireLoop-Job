@@ -21,3 +21,5 @@ export * from "./types/admin.js";
 export * from "./schemas/subscription.js";
 export * from "./types/cms.js";
 export * from "./schemas/cms.js";
+export * from "./schemas/open-source-work.js";
+export * from "./types/open-source-work.js";

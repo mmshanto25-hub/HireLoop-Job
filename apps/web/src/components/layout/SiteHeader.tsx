@@ -20,7 +20,9 @@ export function SiteHeader() {
   const navigate = useNavigate();
   const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const canMessage = Boolean(user?.roles.some((role) => role === "seeker" || role === "recruiter"));
+  const canMessage = Boolean(
+    user?.roles.some((role) => role === "seeker" || role === "recruiter" || role === "admin"),
+  );
   const { data: unreadMessages = 0 } = useUnreadMessagesCount(canMessage);
 
   async function signOut() {
@@ -45,19 +47,29 @@ export function SiteHeader() {
             className="flex items-center gap-2.5 rounded-md focus:outline-none"
             aria-label={`${content.general.siteName} home`}
           >
-            <BrandMark
-              siteName={content.general.siteName}
-              logoUrl={content.general.logoUrl}
-            />
+            <BrandMark siteName={content.general.siteName} logoUrl={content.general.logoUrl} />
           </Link>
 
           {/* Desktop Navigation with Animated Active Pill */}
           <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
+            <NavLink
+              to="/open-source-work"
+              className={({ isActive }) =>
+                cn(
+                  "rounded-md px-3 py-2 text-sm font-medium transition-colors",
+                  isActive
+                    ? "text-brand-text font-semibold"
+                    : "text-muted-foreground hover:text-foreground",
+                )
+              }
+            >
+              Open Source Work
+            </NavLink>
             {activeNavLinks.map((link) => {
-              const isCurrent = !link.isExternal && (
-                location.pathname === link.path ||
-                (link.path !== "/" && location.pathname.startsWith(link.path))
-              );
+              const isCurrent =
+                !link.isExternal &&
+                (location.pathname === link.path ||
+                  (link.path !== "/" && location.pathname.startsWith(link.path)));
 
               return link.isExternal ? (
                 <a
@@ -75,7 +87,9 @@ export function SiteHeader() {
                   to={link.path}
                   className={cn(
                     "relative rounded-md px-3 py-2 text-sm font-medium transition-colors",
-                    isCurrent ? "text-brand-text font-semibold" : "text-muted-foreground hover:text-foreground",
+                    isCurrent
+                      ? "text-brand-text font-semibold"
+                      : "text-muted-foreground hover:text-foreground",
                   )}
                 >
                   {isCurrent && (
@@ -180,6 +194,20 @@ export function SiteHeader() {
         >
           <div className="flex flex-col gap-6">
             <div className="flex flex-col gap-1">
+              <NavLink
+                to="/open-source-work"
+                onClick={() => setMobileMenuOpen(false)}
+                className={({ isActive }) =>
+                  cn(
+                    "rounded-md px-3 py-2.5 text-base font-medium transition-colors",
+                    isActive
+                      ? "bg-brand-soft text-brand-text font-semibold"
+                      : "text-foreground hover:bg-surface-muted",
+                  )
+                }
+              >
+                Open Source Work
+              </NavLink>
               {activeNavLinks.map((link) =>
                 link.isExternal ? (
                   <a
@@ -218,7 +246,9 @@ export function SiteHeader() {
                   <div className="px-3 flex items-center gap-3">
                     <Avatar name={user.fullName || "User"} src={user.avatarUrl} size="md" />
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-sm font-semibold text-foreground">{user.fullName}</p>
+                      <p className="truncate text-sm font-semibold text-foreground">
+                        {user.fullName}
+                      </p>
                       <p className="truncate text-xs text-muted-foreground">{user.email}</p>
                       <span className="mt-1 inline-block rounded-full bg-brand-soft px-2 py-0.5 text-xs font-semibold capitalize text-brand-text">
                         {user.roles.join(", ")}

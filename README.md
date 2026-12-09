@@ -26,6 +26,12 @@ HireLoop is a modern full-stack web application connecting **Job Seekers**, **Re
 * **Job Moderation**: Feature prominent listings or administratively close policy-violating roles with full audit logs.
 * **Billing & Ledger**: Summary of active subscriptions, gross revenue, and audited transaction report export (CSV).
 
+### Community Work & Support
+* **Open Source Work**: Any signed-in seeker, recruiter, or administrator can post a project with an optional suggested price, skills, and up to six images/videos.
+* **Flexible Collaboration**: Contributors can ask permission and negotiate scope or price through direct messages with the project owner.
+* **HireLoop Support Inbox**: Signed-in accounts get a default support conversation with an administrator; administrators can reply from Messages.
+* **Media Storage**: Project media is uploaded to Cloudinary under `hireloop/open-source-work/<post-id>`; post details and media URLs are stored in MongoDB.
+
 ---
 
 ## 🛠️ Technology Stack

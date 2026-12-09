@@ -4,6 +4,7 @@ import { UserModel } from "../models/User.js";
 import { CompanyModel } from "../models/Company.js";
 import { SeekerProfileModel } from "../models/SeekerProfile.js";
 import { AppError } from "../utils/AppError.js";
+import type { Express } from "express";
 
 /**
  * Extracts the public_id from a Cloudinary URL.
@@ -26,12 +27,36 @@ export function extractCloudinaryPublicId(url?: string | null): string | null {
   return withExt;
 }
 
+export function uploadOpenSourceWorkMedia(
+  file: Express.Multer.File,
+  folder: string,
+): Promise<{ url: string; publicId: string; type: "image" | "video" }> {
+  return new Promise((resolve, reject) => {
+    const type = file.mimetype.startsWith("video/") ? "video" : "image";
+    const stream = cloudinary.uploader.upload_stream(
+      { folder, resource_type: "auto", unique_filename: true },
+      (error, result) => {
+        if (error) {
+          reject(AppError.badRequest("Media upload failed"));
+          return;
+        }
+        if (!result?.secure_url || !result.public_id) {
+          reject(AppError.badRequest("Cloudinary did not return a valid media file"));
+          return;
+        }
+        resolve({ url: result.secure_url, publicId: result.public_id, type });
+      },
+    );
+    stream.end(file.buffer);
+  });
+}
+
 /**
  * Deletes a file from Cloudinary given its URL or public_id.
  */
 export async function deleteFromCloudinary(
   urlOrPublicId?: string | null,
-  resourceType: "image" | "raw" | "auto" = "image",
+  resourceType: "image" | "video" | "raw" | "auto" = "image",
 ): Promise<void> {
   if (!urlOrPublicId) return;
   try {
@@ -71,7 +96,11 @@ export async function saveUserAvatar(userId: string, newAvatarUrl: string): Prom
  * 2. Upload Resume:
  * Keeps old resumes that are still referenced by applications.
  */
-export async function saveUserResume(userId: string, newResumeUrl: string, originalFileName?: string): Promise<string> {
+export async function saveUserResume(
+  userId: string,
+  newResumeUrl: string,
+  originalFileName?: string,
+): Promise<string> {
   const user = await UserModel.findById(userId);
   if (!user) throw AppError.unauthenticated();
 

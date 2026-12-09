@@ -1,5 +1,9 @@
 import type { Request, Response } from "express";
-import { sendMessageSchema, startConversationSchema } from "@hireloop/shared";
+import {
+  sendMessageSchema,
+  startConversationSchema,
+  startOpenSourceWorkConversationSchema,
+} from "@hireloop/shared";
 import { asyncHandler } from "../utils/asyncHandler.js";
 import { sendSuccess } from "../utils/response.js";
 import { AppError } from "../utils/AppError.js";
@@ -22,6 +26,19 @@ export function createMessageController() {
       sendSuccess(res, await service.startConversation(userId, input.jobId, input.message), {
         status: 201,
       });
+    }),
+
+    startOpenSourceWorkConversation: asyncHandler(async (req: Request, res: Response) => {
+      const userId = req.auth?.userId;
+      if (!userId) throw AppError.unauthenticated();
+      const { workId } = req.params;
+      if (!workId) throw AppError.notFound("Open Source Work post not found");
+      const input = startOpenSourceWorkConversationSchema.parse(req.body);
+      sendSuccess(
+        res,
+        await service.startOpenSourceWorkConversation(userId, workId, input.message),
+        { status: 201 },
+      );
     }),
 
     getMessages: asyncHandler(async (req: Request, res: Response) => {

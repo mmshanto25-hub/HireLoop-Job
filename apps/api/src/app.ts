@@ -24,6 +24,7 @@ import { requestId } from "./middleware/requestId.js";
 import { createErrorHandler, notFoundHandler } from "./middleware/errorHandler.js";
 import { apiRateLimiter } from "./middleware/rateLimit.js";
 import { createHealthRouter } from "./routes/health.routes.js";
+import { createOpenSourceWorkRouter } from "./routes/openSourceWork.routes.js";
 
 export const API_VERSION = "0.1.0";
 export const API_PREFIX = "/api/v1";
@@ -110,6 +111,7 @@ export function createApp({ env, logger, email }: AppDependencies): Express {
   app.use(`${API_PREFIX}/profiles`, createProfileRouter({ env }));
   app.use(`${API_PREFIX}/companies`, createCompanyRouter({ env }));
   app.use(`${API_PREFIX}/jobs`, createJobRouter({ env, logger: log }));
+  app.use(`${API_PREFIX}/open-source-work`, createOpenSourceWorkRouter({ env }));
   app.use(`${API_PREFIX}/applications`, createApplicationRouter({ env, logger: log }));
   app.use(`${API_PREFIX}/saved-jobs`, createSavedJobRouter({ env }));
   app.use(`${API_PREFIX}/notifications`, createNotificationRouter({ env }));

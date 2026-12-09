@@ -31,6 +31,7 @@ import { SeekerSettingsPage } from "@/pages/dashboard/seeker/SeekerSettingsPage"
 import { SeekerApplicationsPage } from "@/pages/dashboard/seeker/SeekerApplicationsPage";
 import { SavedJobsPage } from "@/pages/dashboard/seeker/SavedJobsPage";
 import { MessagesPage } from "@/pages/MessagesPage";
+import { OpenSourceWorkPage } from "@/pages/OpenSourceWorkPage";
 import { AdminOverviewPage } from "@/pages/dashboard/admin/AdminOverviewPage";
 import { AdminUsersPage } from "@/pages/dashboard/admin/AdminUsersPage";
 import { AdminCompaniesPage } from "@/pages/dashboard/admin/AdminCompaniesPage";
@@ -48,6 +49,7 @@ export function App() {
         <Route index element={<HomePage />} />
         <Route path="jobs" element={<JobsPage />} />
         <Route path="jobs/:slugOrId" element={<JobDetailsPage />} />
+        <Route path="open-source-work" element={<OpenSourceWorkPage />} />
         <Route path="companies" element={<CompaniesPage />} />
         <Route path="companies/:slug" element={<CompanyProfilePage />} />
         <Route path="pricing" element={<PricingPage />} />
@@ -84,7 +86,7 @@ export function App() {
         <Route path="profile" element={<ProfileRedirect />} />
         <Route path="settings" element={<ProfileRedirect />} />
         <Route element={<RequireAuth />}>
-          <Route element={<RequireRole roles={["seeker", "recruiter"]} />}>
+          <Route element={<RequireRole roles={["seeker", "recruiter", "admin"]} />}>
             <Route path="messages" element={<MessagesPage />} />
           </Route>
         </Route>
@@ -112,7 +114,10 @@ export function App() {
             <Route path="dashboard/recruiter/jobs" element={<ManageJobsPage />} />
             <Route path="dashboard/recruiter/jobs/new" element={<JobFormPage />} />
             <Route path="dashboard/recruiter/jobs/:jobId/edit" element={<JobFormPage />} />
-            <Route path="dashboard/recruiter/jobs/:jobId/applicants" element={<ApplicantManagementPage />} />
+            <Route
+              path="dashboard/recruiter/jobs/:jobId/applicants"
+              element={<ApplicantManagementPage />}
+            />
             <Route path="dashboard/recruiter/analytics" element={<RecruiterAnalyticsPage />} />
             <Route path="dashboard/recruiter/profile" element={<RecruiterProfilePage />} />
             <Route path="dashboard/recruiter/settings" element={<RecruiterProfilePage />} />

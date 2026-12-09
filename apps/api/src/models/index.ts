@@ -54,3 +54,13 @@ export {
   type SiteContentAttributes,
   type SiteContentDocument,
 } from "./SiteContent.js";
+export {
+  OpenSourceWorkModel,
+  type OpenSourceWorkAttributes,
+  type OpenSourceWorkDocument,
+} from "./OpenSourceWork.js";
+export {
+  GenericConversationModel,
+  type GenericConversationAttributes,
+  type GenericConversationDocument,
+} from "./GenericConversation.js";

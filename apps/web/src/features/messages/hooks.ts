@@ -43,16 +43,22 @@ export function useStartConversation() {
   });
 }
 
+export function useStartOpenSourceWorkConversation() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ workId, message }: { workId: string; message: string }) =>
+      messagesApi.startOpenSourceWorkConversation(workId, message),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: messageKeys.conversations });
+    },
+  });
+}
+
 export function useSendMessage() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: ({
-      conversationId,
-      message,
-    }: {
-      conversationId: string;
-      message: string;
-    }) => messagesApi.sendMessage(conversationId, message),
+    mutationFn: ({ conversationId, message }: { conversationId: string; message: string }) =>
+      messagesApi.sendMessage(conversationId, message),
     onSuccess: (_, variables) => {
       void queryClient.invalidateQueries({
         queryKey: messageKeys.conversation(variables.conversationId),

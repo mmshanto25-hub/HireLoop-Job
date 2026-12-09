@@ -1,9 +1,14 @@
 export interface MessageConversationItem {
   id: string;
+  type?: "job" | "support" | "open_source_work";
   job: {
     id: string;
     title: string;
     slug: string;
+  } | null;
+  work?: {
+    id: string;
+    title: string;
   } | null;
   counterpart: {
     id: string;

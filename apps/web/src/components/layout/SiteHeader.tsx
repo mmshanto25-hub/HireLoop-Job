@@ -317,7 +317,7 @@ export function SiteHeader() {
             <DropdownMenu.Trigger
               className={cn(
                 "flex min-w-0 flex-col items-center justify-center gap-1 text-[10px] font-medium",
-                ["/pricing", "/about", "/contact"].includes(location.pathname)
+                ["/pricing", "/companies", "/about", "/contact"].includes(location.pathname)
                   ? "text-brand-text"
                   : "text-muted-foreground",
               )}
@@ -335,6 +335,7 @@ export function SiteHeader() {
               >
                 {[
                   { label: "Pricing", path: "/pricing" },
+                  { label: "Companies", path: "/companies" },
                   { label: "About", path: "/about" },
                   { label: "Contact", path: "/contact" },
                 ].map((item) => (

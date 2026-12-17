@@ -1,5 +1,5 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { DEFAULT_SITE_CONTENT, type SiteContent, type UpdateSiteContentInput } from "@hireloop/shared";
+import { DEFAULT_SITE_CONTENT, type UpdateSiteContentInput } from "@hireloop/shared";
 import { cmsApi } from "./api";
 
 export const cmsKeys = {

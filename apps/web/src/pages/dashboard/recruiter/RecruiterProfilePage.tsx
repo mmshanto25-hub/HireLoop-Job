@@ -5,12 +5,7 @@ import {
   CheckCircle2,
   AlertCircle,
   Building2,
-  Mail,
-  Briefcase,
-  Phone,
-  Globe,
   Bell,
-  Sparkles,
 } from "lucide-react";
 import { useProfile, useUpdateProfile, useUploadAvatar } from "@/features/profiles/hooks";
 import { Button } from "@/components/ui/Button";

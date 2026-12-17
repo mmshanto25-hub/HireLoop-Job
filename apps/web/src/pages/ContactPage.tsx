@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Mail, MapPin, Clock, MessageSquare, Send, CheckCircle2 } from "lucide-react";
+import { Mail, MapPin, Clock,  Send, CheckCircle2 } from "lucide-react";
 import { Button, Input, FormField, Badge } from "@/components/ui";
 
 export function ContactPage() {

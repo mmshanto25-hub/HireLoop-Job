@@ -173,7 +173,7 @@ export async function getPublicSiteContent(): Promise<SiteContent> {
     cachedPublicContent = content;
     cacheExpiresAt = now + CACHE_TTL_MS;
     return content;
-  } catch (error) {
+  } catch {
     // Zero-downtime fallback
     return DEFAULT_SITE_CONTENT;
   }
@@ -255,7 +255,9 @@ export async function resetSiteContent(adminUserId: string): Promise<SiteContent
       targetId: "primary",
       details: {},
     });
-  } catch {}
+  } catch {
+    // Non-blocking audit failure
+  }
 
   return docToSiteContent(updatedDoc);
 }

@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Building2, Users, Target, ShieldCheck, Award, HeartHandshake } from "lucide-react";
+import { Users, Target, ShieldCheck, HeartHandshake } from "lucide-react";
 import { Badge } from "@/components/ui";
 
 const STATS = [

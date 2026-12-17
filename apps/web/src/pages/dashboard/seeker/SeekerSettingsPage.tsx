@@ -5,7 +5,6 @@ import {
   CheckCircle2,
   Download,
   FileText,
-  Mail,
   Sparkles,
   Trash2,
   Upload,
@@ -13,9 +12,6 @@ import {
 } from "lucide-react";
 import {
   updateSeekerProfileSchema,
-  JOB_CATEGORIES,
-  JOB_TYPES,
-  type UpdateSeekerProfileInput,
 } from "@hireloop/shared";
 import { Button } from "@/components/ui/Button";
 import { Input, Textarea } from "@/components/ui/Input";

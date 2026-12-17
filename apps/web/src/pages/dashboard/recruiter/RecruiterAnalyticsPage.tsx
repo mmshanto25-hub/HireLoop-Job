@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import {
-  BarChart3,
   Users,
   Eye,
   Percent,

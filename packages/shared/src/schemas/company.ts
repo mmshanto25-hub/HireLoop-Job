@@ -1,5 +1,4 @@
 import { z } from "zod";
-import { COMPANY_STATUSES } from "../constants/domain.js";
 
 export const JOB_CATEGORIES = [
   "Engineering",

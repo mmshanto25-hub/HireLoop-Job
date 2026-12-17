@@ -4,7 +4,6 @@ import {
   SeekerProfileModel,
   JobModel,
   CompanyModel,
-  type ApplicationDocument,
 } from "../models/index.js";
 import type {
   SeekerDashboardOverview,

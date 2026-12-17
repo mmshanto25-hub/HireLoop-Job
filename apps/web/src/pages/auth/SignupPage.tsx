@@ -6,7 +6,7 @@ import { registerSchema, type RegisterInput } from "@hireloop/shared";
 import { AuthLayout, FormAlert } from "@/components/auth/AuthLayout";
 import { PasswordInput } from "@/components/auth/PasswordInput";
 import { Button, FormField, Input, RadioGroup, ValidationMessage } from "@/components/ui";
-import { authApi, googleSignInUrl } from "@/features/auth/api";
+import { googleSignInUrl } from "@/features/auth/api";
 import { useRegister } from "@/features/auth/hooks";
 import { applyServerErrors, safeNext } from "@/features/auth/form-utils";
 

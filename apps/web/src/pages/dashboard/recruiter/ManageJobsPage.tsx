@@ -4,9 +4,7 @@ import {
   AlertCircle,
   Archive,
   Briefcase,
-  CheckCircle2,
   ExternalLink,
-  MoreVertical,
   Play,
   Plus,
   Trash2,
@@ -27,7 +25,7 @@ import {
 import { useMyCompany } from "@/features/companies/hooks";
 
 export function ManageJobsPage() {
-  const { data: jobs, isPending, refetch } = useRecruiterJobs();
+  const { data: jobs, isPending } = useRecruiterJobs();
   const { data: company } = useMyCompany();
 
   const publishMutation = usePublishJob();

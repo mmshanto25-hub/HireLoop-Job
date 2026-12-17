@@ -4,15 +4,12 @@ import {
   Upload,
   CheckCircle2,
   AlertCircle,
-  Mail,
   User,
   Clock,
-  Sparkles,
   Key,
   Database,
   Building2,
   Briefcase,
-  FileText,
   Sliders,
 } from "lucide-react";
 import { useProfile, useUpdateProfile, useUploadAvatar } from "@/features/profiles/hooks";

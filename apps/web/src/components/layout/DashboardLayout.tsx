@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, NavLink, Outlet, useNavigate, useLocation } from "react-router-dom";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import {
   LayoutDashboard,
   Briefcase,
@@ -10,7 +10,6 @@ import {
   BarChart3,
   Users,
   CreditCard,
-  Settings,
   LogOut,
   ChevronLeft,
   ChevronRight,
@@ -38,7 +37,6 @@ export function DashboardLayout() {
 
   const isAdmin = user?.roles?.includes("admin");
   const isRecruiter = user?.roles?.includes("recruiter");
-  const isSeeker = user?.roles?.includes("seeker");
 
   const primaryRole = isAdmin ? "admin" : isRecruiter ? "recruiter" : "seeker";
 

@@ -2,8 +2,6 @@
  * Zod schemas for subscription‑related data shared across the monorepo.
  */
 import { z } from 'zod';
-import type { PlanId, BillingInterval } from '../types/subscription.js';
-import type { SubscriptionStatus } from '../constants/domain.js';
 
 // Schema for creating a subscription (checkout) – only planId is required from client.
 export const CreateSubscriptionSchema = z.object({

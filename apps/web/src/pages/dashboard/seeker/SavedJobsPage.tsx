@@ -1,16 +1,13 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
-  Bookmark,
   Briefcase,
   Building2,
-  Calendar,
   Clock,
   ExternalLink,
   MapPin,
   DollarSign,
   Trash2,
-  AlertCircle,
   Sparkles,
 } from "lucide-react";
 import {

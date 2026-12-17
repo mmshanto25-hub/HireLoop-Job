@@ -290,15 +290,14 @@ export async function uploadResume(
   file: Express.Multer.File,
 ): Promise<{ resumeObjectKey: string; resumeFileName: string; profileCompleteness: number }> {
   const filePath = (file as any).path || (file as any).secure_url;
-  let resumeUrl: string;
   let resumeObjectKey: string;
 
   if (filePath) {
-    resumeUrl = await saveUserResume(userId, filePath, file.originalname);
+    await saveUserResume(userId, filePath, file.originalname);
     resumeObjectKey = filePath;
   } else if (file.buffer) {
     const stored = await storePrivateResume(file.buffer, file.originalname, file.mimetype);
-    resumeUrl = await saveUserResume(userId, stored.objectKey, file.originalname);
+    await saveUserResume(userId, stored.objectKey, file.originalname);
     resumeObjectKey = stored.objectKey;
   } else {
     throw AppError.badRequest("Invalid resume file uploaded");

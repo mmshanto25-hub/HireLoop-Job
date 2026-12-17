@@ -10,7 +10,6 @@ import {
   ArrowRight,
   ExternalLink,
 } from "lucide-react";
-import { useCurrentUser } from "@/features/auth/hooks";
 import { useRecruiterDashboard } from "@/features/dashboard/hooks";
 import { StatCard } from "@/components/ui/StatCard";
 import { Skeleton } from "@/components/ui/Skeleton";
@@ -18,7 +17,6 @@ import { Button } from "@/components/ui/Button";
 import { Badge, type BadgeTone } from "@/components/ui/Badge";
 
 export function RecruiterOverviewPage() {
-  const { data: user } = useCurrentUser();
   const { data: overview, isLoading, error } = useRecruiterDashboard();
 
   if (isLoading) {

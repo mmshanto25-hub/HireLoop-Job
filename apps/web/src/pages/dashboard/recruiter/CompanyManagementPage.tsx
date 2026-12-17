@@ -2,13 +2,9 @@ import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
-  Building2,
   CheckCircle2,
   Clock,
-  Globe,
-  MapPin,
   Upload,
-  Users,
   XCircle,
 } from "lucide-react";
 import {
@@ -19,9 +15,8 @@ import {
 } from "@hireloop/shared";
 import { Button } from "@/components/ui/Button";
 import { Input, Textarea, Select } from "@/components/ui/Input";
-import { FormField, ValidationMessage } from "@/components/ui/FormField";
+import { FormField } from "@/components/ui/FormField";
 import { Avatar } from "@/components/ui/Avatar";
-import { Badge } from "@/components/ui/Badge";
 import {
   useMyCompany,
   useRegisterCompany,

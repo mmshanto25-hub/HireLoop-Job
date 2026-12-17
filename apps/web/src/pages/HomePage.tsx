@@ -24,7 +24,7 @@ import { JobCard } from "@/components/jobs/JobCard";
 import { useFeaturedJobs, usePublicStats } from "@/features/jobs/hooks";
 import { useCurrentUser } from "@/features/auth/hooks";
 import { useSiteContent } from "@/features/cms/hooks";
-import { transitions, fadeInUp, scaleIn, createStaggerContainer } from "@/lib/motion";
+import { transitions, fadeInUp, createStaggerContainer } from "@/lib/motion";
 
 const HERO_BACKGROUNDS = [
   "/Hero/file_00000000d95c8211bafb3fd8177673ea.png",

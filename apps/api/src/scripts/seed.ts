@@ -23,7 +23,6 @@ import {
   ApplicationModel,
   SavedJobModel,
   NotificationModel,
-  AuditLogModel,
 } from "../models/index.js";
 import { hashPassword } from "../services/password.service.js";
 import { createLogger } from "../utils/logger.js";

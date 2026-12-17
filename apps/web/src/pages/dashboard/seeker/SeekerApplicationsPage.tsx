@@ -8,7 +8,6 @@ import {
   ExternalLink,
   MapPin,
   DollarSign,
-  AlertCircle,
   FileText,
   XCircle,
 } from "lucide-react";

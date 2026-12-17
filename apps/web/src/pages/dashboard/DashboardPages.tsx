@@ -132,7 +132,6 @@ export function SeekerDashboardPlaceholder() {
 }
 
 export function RecruiterDashboardPlaceholder() {
-  const { data: user } = useCurrentUser();
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">

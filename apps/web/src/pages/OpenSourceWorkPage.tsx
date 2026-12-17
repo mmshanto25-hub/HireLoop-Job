@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { ChevronLeft, ChevronRight, ImagePlus, MessageSquare, Plus, Video } from "lucide-react";
 import { OPEN_SOURCE_CURRENCIES, type OpenSourceWorkMedia } from "@hireloop/shared";
 import { Button, Input, Textarea } from "@/components/ui";
+import { Avatar } from "@/components/ui/Avatar";
 import { useCurrentUser } from "@/features/auth/hooks";
 import { useStartOpenSourceWorkConversation } from "@/features/messages/hooks";
 import { useCreateOpenSourceWork, useOpenSourceWork } from "@/features/open-source-work/hooks";
@@ -307,10 +308,17 @@ export function OpenSourceWorkPage() {
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <h2 className="font-heading text-xl font-bold text-foreground">{work.title}</h2>
-                    <p className="mt-1 text-xs text-muted-foreground">
-                      Posted by {work.creator.fullName} ·{" "}
-                      {new Date(work.createdAt).toLocaleDateString()}
-                    </p>
+                    <div className="mt-2 flex items-center gap-2">
+                      <Avatar
+                        name={work.creator.fullName}
+                        src={work.creator.avatarUrl}
+                        size="sm"
+                      />
+                      <p className="text-xs text-muted-foreground">
+                        Posted by {work.creator.fullName} ·{" "}
+                        {new Date(work.createdAt).toLocaleDateString()}
+                      </p>
+                    </div>
                   </div>
                   <span className="rounded-full bg-brand-soft px-3 py-1 text-sm font-semibold text-brand-text">
                     {work.budget == null

@@ -58,7 +58,7 @@ export const NOTIFICATION_TYPES = [
 export type NotificationType = (typeof NOTIFICATION_TYPES)[number];
 
 /** Default limits for free tier accounts (enforced before Phase 5 billing activates) */
-export const FREE_SEEKER_MONTHLY_APPLICATION_LIMIT = 3;
+export const FREE_SEEKER_MONTHLY_APPLICATION_LIMIT = 10;
 export const FREE_SEEKER_SAVED_JOB_LIMIT = 10;
 export const FREE_RECRUITER_ACTIVE_JOB_LIMIT = 3;
 

@@ -27,7 +27,7 @@ describe("Phase 4: Domain Constants & Plan Entitlements", () => {
   });
 
   it("enforces free tier quotas according to specification", () => {
-    expect(FREE_SEEKER_MONTHLY_APPLICATION_LIMIT).toBe(3);
+    expect(FREE_SEEKER_MONTHLY_APPLICATION_LIMIT).toBe(10);
     expect(FREE_SEEKER_SAVED_JOB_LIMIT).toBe(10);
   });
 });

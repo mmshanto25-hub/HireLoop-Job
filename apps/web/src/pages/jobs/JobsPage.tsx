@@ -1,12 +1,7 @@
 import { useState, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Filter, RotateCcw, Search, SlidersHorizontal } from "lucide-react";
-import {
-  JOB_CATEGORIES,
-  JOB_TYPES,
-  type JobCategory,
-  type JobType,
-} from "@hireloop/shared";
+import { JOB_CATEGORIES, JOB_TYPES, type JobCategory, type JobType } from "@hireloop/shared";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Input";
@@ -33,12 +28,12 @@ export function JobsPage() {
   const pageParam = Number(searchParams.get("page")) || 1;
   const hasFilters = Boolean(
     qParam ||
-      categoryParam ||
-      jobTypeParam ||
-      isRemoteParam ||
-      cityParam ||
-      salaryMinParam ||
-      (datePostedParam && datePostedParam !== "all"),
+    categoryParam ||
+    jobTypeParam ||
+    isRemoteParam ||
+    cityParam ||
+    salaryMinParam ||
+    (datePostedParam && datePostedParam !== "all"),
   );
 
   // Local filter states
@@ -62,10 +57,25 @@ export function JobsPage() {
     setSalaryMin(salaryMinParam);
     setDatePosted(datePostedParam);
     setSortBy(sortParam);
-  }, [qParam, categoryParam, jobTypeParam, isRemoteParam, cityParam, salaryMinParam, datePostedParam, sortParam]);
+  }, [
+    qParam,
+    categoryParam,
+    jobTypeParam,
+    isRemoteParam,
+    cityParam,
+    salaryMinParam,
+    datePostedParam,
+    sortParam,
+  ]);
 
   // Execute query with current URL params
-  const { data: jobs, isPending, isError, error, refetch } = useSearchJobs(
+  const {
+    data: jobs,
+    isPending,
+    isError,
+    error,
+    refetch,
+  } = useSearchJobs(
     {
       q: qParam || undefined,
       category: (categoryParam as JobCategory) || undefined,
@@ -129,7 +139,10 @@ export function JobsPage() {
 
       {/* Category filter */}
       <div className="space-y-2">
-        <label htmlFor="filter-category" className="text-xs font-semibold uppercase tracking-wider text-muted-foreground block">
+        <label
+          htmlFor="filter-category"
+          className="text-xs font-semibold uppercase tracking-wider text-muted-foreground block"
+        >
           Category
         </label>
         <Select
@@ -148,7 +161,10 @@ export function JobsPage() {
 
       {/* Job Type filter */}
       <div className="space-y-2">
-        <label htmlFor="filter-job-type" className="text-xs font-semibold uppercase tracking-wider text-muted-foreground block">
+        <label
+          htmlFor="filter-job-type"
+          className="text-xs font-semibold uppercase tracking-wider text-muted-foreground block"
+        >
           Job Type
         </label>
         <Select
@@ -178,7 +194,10 @@ export function JobsPage() {
 
       {/* City/Location */}
       <div className="space-y-2">
-        <label htmlFor="filter-city" className="text-xs font-semibold uppercase tracking-wider text-muted-foreground block">
+        <label
+          htmlFor="filter-city"
+          className="text-xs font-semibold uppercase tracking-wider text-muted-foreground block"
+        >
           Location / City
         </label>
         <Input
@@ -192,7 +211,10 @@ export function JobsPage() {
 
       {/* Minimum Salary */}
       <div className="space-y-2">
-        <label htmlFor="filter-salary" className="text-xs font-semibold uppercase tracking-wider text-muted-foreground block">
+        <label
+          htmlFor="filter-salary"
+          className="text-xs font-semibold uppercase tracking-wider text-muted-foreground block"
+        >
           Min Annual Salary ($)
         </label>
         <Input
@@ -206,14 +228,13 @@ export function JobsPage() {
 
       {/* Date Posted */}
       <div className="space-y-2">
-        <label htmlFor="filter-date" className="text-xs font-semibold uppercase tracking-wider text-muted-foreground block">
+        <label
+          htmlFor="filter-date"
+          className="text-xs font-semibold uppercase tracking-wider text-muted-foreground block"
+        >
           Date Posted
         </label>
-        <Select
-          id="filter-date"
-          value={datePosted}
-          onChange={(e) => setDatePosted(e.target.value)}
-        >
+        <Select id="filter-date" value={datePosted} onChange={(e) => setDatePosted(e.target.value)}>
           <option value="all">Any time</option>
           <option value="24h">Past 24 hours</option>
           <option value="7d">Past week</option>
@@ -242,7 +263,10 @@ export function JobsPage() {
           {/* Top Search bar */}
           <form onSubmit={applyFilters} className="mt-6 flex flex-col sm:flex-row gap-3">
             <div className="relative flex-1">
-              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" aria-hidden="true" />
+              <Search
+                className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground"
+                aria-hidden="true"
+              />
               <Input
                 type="text"
                 placeholder="Search job title, skills, or company..."
@@ -284,7 +308,8 @@ export function JobsPage() {
               <p className="text-sm text-muted-foreground">
                 {jobs ? (
                   <span>
-                    Showing <strong className="text-foreground">{jobs.length}</strong> available jobs
+                    Showing <strong className="text-foreground">{jobs.length}</strong> available
+                    jobs
                   </span>
                 ) : (
                   "Searching jobs..."
@@ -317,7 +342,10 @@ export function JobsPage() {
             {isPending ? (
               <div className="space-y-4">
                 {Array.from({ length: 5 }).map((_, i) => (
-                  <div key={i} className="h-36 rounded-xl border border-border bg-surface p-5 space-y-3">
+                  <div
+                    key={i}
+                    className="h-36 rounded-xl border border-border bg-surface p-5 space-y-3"
+                  >
                     <div className="flex gap-3">
                       <Skeleton className="h-10 w-10 rounded-lg" />
                       <div className="space-y-2 flex-1">
@@ -357,14 +385,9 @@ export function JobsPage() {
       </div>
 
       {/* Mobile Filter Drawer */}
-      <Drawer
-        open={mobileFilterOpen}
-        onOpenChange={setMobileFilterOpen}
-        title="Filter Jobs"
-      >
+      <Drawer open={mobileFilterOpen} onOpenChange={setMobileFilterOpen} title="Filter Jobs">
         <div className="py-2">{FilterPanel}</div>
       </Drawer>
     </div>
   );
 }
-

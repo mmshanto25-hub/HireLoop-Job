@@ -26,4 +26,3 @@ export interface SavedJobUsage {
   limit: number;
   isAtLimit: boolean;
 }
-

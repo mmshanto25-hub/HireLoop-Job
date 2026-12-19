@@ -23,4 +23,3 @@ export function useDocumentTitle(title: string, description?: string) {
     };
   }, [title, description]);
 }
-

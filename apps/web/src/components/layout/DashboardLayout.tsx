@@ -19,6 +19,7 @@ import {
   PlusCircle,
   Sliders,
   UserCircle,
+  Code2,
 } from "lucide-react";
 import { useCurrentUser, useLogout } from "@/features/auth/hooks";
 import { BrandMark } from "./BrandMark";
@@ -43,11 +44,12 @@ export function DashboardLayout() {
   const profilePath = isAdmin
     ? "/dashboard/admin/profile"
     : isRecruiter
-    ? "/dashboard/recruiter/profile"
-    : "/dashboard/seeker/settings";
+      ? "/dashboard/recruiter/profile"
+      : "/dashboard/seeker/settings";
 
   const seekerLinks = [
     { to: "/dashboard/seeker", label: "Overview", icon: LayoutDashboard, end: true },
+    { to: "/dashboard/open-source-work", label: "Open Source Work", icon: Code2 },
     { to: "/dashboard/seeker/applications", label: "Applications", icon: FileCheck2 },
     { to: "/dashboard/seeker/saved", label: "Saved Jobs", icon: Bookmark },
     { to: "/jobs", label: "Browse Jobs", icon: Briefcase },
@@ -56,6 +58,7 @@ export function DashboardLayout() {
 
   const recruiterLinks = [
     { to: "/dashboard/recruiter", label: "Overview", icon: LayoutDashboard, end: true },
+    { to: "/dashboard/open-source-work", label: "Open Source Work", icon: Code2 },
     { to: "/dashboard/recruiter/jobs", label: "Job Listings", icon: Briefcase },
     { to: "/dashboard/recruiter/jobs/new", label: "Post a Job", icon: PlusCircle },
     { to: "/dashboard/recruiter/company", label: "Company Profile", icon: Building2 },
@@ -65,6 +68,7 @@ export function DashboardLayout() {
 
   const adminLinks = [
     { to: "/dashboard/admin", label: "Overview", icon: LayoutDashboard, end: true },
+    { to: "/dashboard/open-source-work", label: "Open Source Work", icon: Code2 },
     { to: "/dashboard/admin/users", label: "Users", icon: Users },
     { to: "/dashboard/admin/companies", label: "Companies", icon: Building2 },
     { to: "/dashboard/admin/jobs", label: "Job Moderation", icon: Briefcase },
@@ -100,7 +104,11 @@ export function DashboardLayout() {
             className="rounded-lg p-1.5 text-muted-foreground hover:bg-surface-muted hover:text-foreground"
             aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
           >
-            {isCollapsed ? <ChevronRight className="h-4 w-4" /> : <ChevronLeft className="h-4 w-4" />}
+            {isCollapsed ? (
+              <ChevronRight className="h-4 w-4" />
+            ) : (
+              <ChevronLeft className="h-4 w-4" />
+            )}
           </button>
         </div>
 

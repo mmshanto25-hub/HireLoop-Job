@@ -29,4 +29,3 @@ export type ApplicationAttributes = InferSchemaType<typeof applicationSchema>;
 export type ApplicationDocument = HydratedDocument<ApplicationAttributes>;
 
 export const Application = model<ApplicationAttributes>("Application", applicationSchema);
-

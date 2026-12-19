@@ -15,7 +15,9 @@ export function CompanyProfilePage() {
 
   useDocumentTitle(
     company ? `${company.name} Careers & Overview` : "Company Profile",
-    company ? `${company.name} profile, open positions, industry details, and headquarters.` : undefined,
+    company
+      ? `${company.name} profile, open positions, industry details, and headquarters.`
+      : undefined,
   );
 
   // Search jobs for this company
@@ -127,7 +129,9 @@ export function CompanyProfilePage() {
           </div>
 
           <div className="mt-8 border-t border-border pt-6">
-            <h2 className="font-heading text-lg font-semibold text-foreground">About {company.name}</h2>
+            <h2 className="font-heading text-lg font-semibold text-foreground">
+              About {company.name}
+            </h2>
             <p className="mt-3 text-sm text-foreground/90 whitespace-pre-line leading-relaxed">
               {company.description}
             </p>
@@ -159,7 +163,10 @@ export function CompanyProfilePage() {
             </div>
           ) : (
             <div className="rounded-xl border border-border bg-surface p-8 text-center text-muted-foreground text-sm">
-              <Building2 className="h-8 w-8 mx-auto mb-2 text-muted-foreground" aria-hidden="true" />
+              <Building2
+                className="h-8 w-8 mx-auto mb-2 text-muted-foreground"
+                aria-hidden="true"
+              />
               No active job postings from this company at this time.
             </div>
           )}

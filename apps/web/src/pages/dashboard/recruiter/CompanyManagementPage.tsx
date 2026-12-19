@@ -1,12 +1,7 @@
 import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import {
-  CheckCircle2,
-  Clock,
-  Upload,
-  XCircle,
-} from "lucide-react";
+import { CheckCircle2, Clock, Upload, XCircle } from "lucide-react";
 import {
   createCompanySchema,
   INDUSTRIES,
@@ -119,7 +114,9 @@ export function CompanyManagementPage() {
               <div>
                 <h3 className="font-semibold text-sm">Under Review</h3>
                 <p className="mt-0.5 text-xs opacity-90">
-                  Your company profile was submitted on {new Date(company.submittedAt).toLocaleDateString()} and is pending administrator approval. You will be able to publish jobs once verified.
+                  Your company profile was submitted on{" "}
+                  {new Date(company.submittedAt).toLocaleDateString()} and is pending administrator
+                  approval. You will be able to publish jobs once verified.
                 </p>
               </div>
             </div>
@@ -131,7 +128,8 @@ export function CompanyManagementPage() {
               <div>
                 <h3 className="font-semibold text-sm">Approved & Verified</h3>
                 <p className="mt-0.5 text-xs opacity-90">
-                  Your company is verified and public. You have full access to publish jobs and recruit talent.
+                  Your company is verified and public. You have full access to publish jobs and
+                  recruit talent.
                 </p>
               </div>
             </div>
@@ -255,7 +253,9 @@ export function CompanyManagementPage() {
           <Button
             type="submit"
             size="lg"
-            disabled={registerMutation.isPending || updateMutation.isPending || uploadLogoMutation.isPending}
+            disabled={
+              registerMutation.isPending || updateMutation.isPending || uploadLogoMutation.isPending
+            }
           >
             {company ? "Save Changes" : "Register Company"}
           </Button>

@@ -45,13 +45,19 @@ function createUploadMiddleware(storage: any, primaryField: string, maxBytes: nu
     upload.any()(req, res, (err) => {
       if (err) {
         if (err.code === "LIMIT_FILE_SIZE") {
-          return next(AppError.badRequest(`File size exceeds limit (${Math.round(maxBytes / 1024 / 1024)} MB)`));
+          return next(
+            AppError.badRequest(
+              `File size exceeds limit (${Math.round(maxBytes / 1024 / 1024)} MB)`,
+            ),
+          );
         }
         return next(AppError.badRequest(err.message || "File upload error"));
       }
 
       if (req.files && Array.isArray(req.files) && req.files.length > 0) {
-        const file = req.files.find((f: any) => f.fieldname === primaryField || f.fieldname === "file") || req.files[0];
+        const file =
+          req.files.find((f: any) => f.fieldname === primaryField || f.fieldname === "file") ||
+          req.files[0];
         req.file = file;
       }
 
@@ -60,6 +66,18 @@ function createUploadMiddleware(storage: any, primaryField: string, maxBytes: nu
   };
 }
 
-export const cloudinaryAvatarUpload = createUploadMiddleware(avatarCloudinaryStorage, "avatar", 2 * 1024 * 1024);
-export const cloudinaryLogoUpload = createUploadMiddleware(logoCloudinaryStorage, "logo", 2 * 1024 * 1024);
-export const cloudinaryResumeUpload = createUploadMiddleware(resumeCloudinaryStorage, "resume", 10 * 1024 * 1024);
+export const cloudinaryAvatarUpload = createUploadMiddleware(
+  avatarCloudinaryStorage,
+  "avatar",
+  2 * 1024 * 1024,
+);
+export const cloudinaryLogoUpload = createUploadMiddleware(
+  logoCloudinaryStorage,
+  "logo",
+  2 * 1024 * 1024,
+);
+export const cloudinaryResumeUpload = createUploadMiddleware(
+  resumeCloudinaryStorage,
+  "resume",
+  10 * 1024 * 1024,
+);

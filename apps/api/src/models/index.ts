@@ -14,16 +14,8 @@ export {
   type RecruiterProfileAttributes,
   type RecruiterProfileDocument,
 } from "./RecruiterProfile.js";
-export {
-  CompanyModel,
-  type CompanyAttributes,
-  type CompanyDocument,
-} from "./Company.js";
-export {
-  JobModel,
-  type JobAttributes,
-  type JobDocument,
-} from "./Job.js";
+export { CompanyModel, type CompanyAttributes, type CompanyDocument } from "./Company.js";
+export { JobModel, type JobAttributes, type JobDocument } from "./Job.js";
 export {
   Application as ApplicationModel,
   type ApplicationAttributes,

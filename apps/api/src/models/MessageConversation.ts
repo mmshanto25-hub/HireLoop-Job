@@ -18,7 +18,4 @@ messageConversationSchema.index({ recruiterId: 1, lastMessageAt: -1 });
 export type MessageConversationAttributes = InferSchemaType<typeof messageConversationSchema>;
 export type MessageConversationDocument = HydratedDocument<MessageConversationAttributes>;
 
-export const MessageConversationModel = model(
-  "MessageConversation",
-  messageConversationSchema,
-);
+export const MessageConversationModel = model("MessageConversation", messageConversationSchema);

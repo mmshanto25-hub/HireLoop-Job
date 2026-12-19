@@ -23,13 +23,7 @@ export interface ApplyModalProps {
   companyName: string;
 }
 
-export function ApplyModal({
-  open,
-  onOpenChange,
-  jobId,
-  jobTitle,
-  companyName,
-}: ApplyModalProps) {
+export function ApplyModal({ open, onOpenChange, jobId, jobTitle, companyName }: ApplyModalProps) {
   const navigate = useNavigate();
   const { data: user } = useCurrentUser();
   const { data: profile, isLoading: isProfileLoading } = useProfile();
@@ -44,7 +38,9 @@ export function ApplyModal({
 
   // Default resume key to profile's existing resume
   const existingResumeKey = profile?.seekerProfile?.resumeObjectKey ?? null;
-  const activeResumeKey = useUploadedResume ? selectedResumeKey : (existingResumeKey || selectedResumeKey);
+  const activeResumeKey = useUploadedResume
+    ? selectedResumeKey
+    : existingResumeKey || selectedResumeKey;
 
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -137,7 +133,10 @@ export function ApplyModal({
           </div>
           <h3 className="text-lg font-bold text-foreground">Application successfully sent</h3>
           <p className="text-sm text-muted-foreground max-w-md mx-auto">
-            The recruiting team at <span className="font-semibold text-foreground">{companyName}</span> has received your application. You can view updates, interview invites, and status changes in your applications tracker.
+            The recruiting team at{" "}
+            <span className="font-semibold text-foreground">{companyName}</span> has received your
+            application. You can view updates, interview invites, and status changes in your
+            applications tracker.
           </p>
           <div className="pt-4 flex flex-col sm:flex-row justify-center gap-3">
             <Button
@@ -222,8 +221,8 @@ export function ApplyModal({
                       {uploadResume.isPending
                         ? "Uploading resume..."
                         : selectedResumeKey
-                        ? "Resume uploaded! Click to replace"
-                        : "Click to upload your resume"}
+                          ? "Resume uploaded! Click to replace"
+                          : "Click to upload your resume"}
                     </span>
                     <span className="text-xs text-muted-foreground mt-0.5">
                       PDF documents only (max 5 MB)
@@ -246,9 +245,7 @@ export function ApplyModal({
               </div>
             )}
 
-            {uploadError && (
-              <p className="text-xs font-medium text-danger">{uploadError}</p>
-            )}
+            {uploadError && <p className="text-xs font-medium text-danger">{uploadError}</p>}
           </div>
 
           {/* Cover Letter */}

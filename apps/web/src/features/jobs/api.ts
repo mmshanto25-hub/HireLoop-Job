@@ -72,16 +72,12 @@ export const jobsApi = {
     return apiUpload<JobDetail>(`/jobs/${jobId}`, formData, "PATCH");
   },
 
-  publish: (jobId: string) =>
-    apiRequest<JobDetail>(`/jobs/${jobId}/publish`, { method: "POST" }),
+  publish: (jobId: string) => apiRequest<JobDetail>(`/jobs/${jobId}/publish`, { method: "POST" }),
 
-  close: (jobId: string) =>
-    apiRequest<JobDetail>(`/jobs/${jobId}/close`, { method: "POST" }),
+  close: (jobId: string) => apiRequest<JobDetail>(`/jobs/${jobId}/close`, { method: "POST" }),
 
-  reopen: (jobId: string) =>
-    apiRequest<JobDetail>(`/jobs/${jobId}/reopen`, { method: "POST" }),
+  reopen: (jobId: string) => apiRequest<JobDetail>(`/jobs/${jobId}/reopen`, { method: "POST" }),
 
   delete: (jobId: string) =>
     apiRequest<{ deleted: boolean }>(`/jobs/${jobId}`, { method: "DELETE" }),
 };
-

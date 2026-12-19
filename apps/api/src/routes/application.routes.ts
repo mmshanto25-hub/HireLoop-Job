@@ -23,4 +23,3 @@ export function createApplicationRouter(deps: { env: Env; logger: Logger }): Rou
 
   return router;
 }
-

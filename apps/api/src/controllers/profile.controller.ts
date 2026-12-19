@@ -30,14 +30,22 @@ export function createProfileController() {
       if (roles.includes("seeker")) {
         const parsed = updateSeekerProfileSchema.parse(req.body);
         const updated = await profileService.updateSeekerProfile(req.auth.userId, parsed);
-        sendSuccess(res, { fullName: updatedFullName, seekerProfile: updated, message: "Profile updated successfully" });
+        sendSuccess(res, {
+          fullName: updatedFullName,
+          seekerProfile: updated,
+          message: "Profile updated successfully",
+        });
         return;
       }
 
       if (roles.includes("recruiter")) {
         const parsed = updateRecruiterProfileSchema.parse(req.body);
         const updated = await profileService.updateRecruiterProfile(req.auth.userId, parsed);
-        sendSuccess(res, { fullName: updatedFullName, recruiterProfile: updated, message: "Profile updated successfully" });
+        sendSuccess(res, {
+          fullName: updatedFullName,
+          recruiterProfile: updated,
+          message: "Profile updated successfully",
+        });
         return;
       }
 
@@ -65,10 +73,7 @@ export function createProfileController() {
 
       const { buffer, fileName } = await profileService.getResume(req.auth.userId);
       res.setHeader("Content-Type", "application/pdf");
-      res.setHeader(
-        "Content-Disposition",
-        `inline; filename="${encodeURIComponent(fileName)}"`,
-      );
+      res.setHeader("Content-Disposition", `inline; filename="${encodeURIComponent(fileName)}"`);
       res.send(buffer);
     }),
 
@@ -80,4 +85,3 @@ export function createProfileController() {
     }),
   };
 }
-

@@ -5,11 +5,7 @@ import {
   cloudinaryLogoUpload,
   cloudinaryResumeUpload,
 } from "../middleware/cloudinaryUpload.js";
-import {
-  saveUserAvatar,
-  saveUserResume,
-  saveCompanyLogo,
-} from "../services/cloudinary.service.js";
+import { saveUserAvatar, saveUserResume, saveCompanyLogo } from "../services/cloudinary.service.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
 import { sendSuccess } from "../utils/response.js";
 import { AppError } from "../utils/AppError.js";
@@ -31,8 +27,7 @@ async function resolveUserId(req: Request, env?: Env): Promise<string> {
 
   // 2. Access cookie check
   const token =
-    req.cookies?.[ACCESS_COOKIE] ||
-    req.headers.authorization?.replace(/^Bearer\s+/i, "");
+    req.cookies?.[ACCESS_COOKIE] || req.headers.authorization?.replace(/^Bearer\s+/i, "");
 
   if (token && env?.ACCESS_TOKEN_SECRET) {
     try {
@@ -92,7 +87,8 @@ export function createCloudinaryUploadRouter(deps?: { env?: Env }): Router {
     cloudinaryResumeUpload,
     asyncHandler(async (req: Request, res: Response) => {
       const file = req.file as UploadFile | undefined;
-      if (!file) throw AppError.badRequest("No resume document uploaded. Expected field: resume or file");
+      if (!file)
+        throw AppError.badRequest("No resume document uploaded. Expected field: resume or file");
 
       const fileUrl = file.path || file.secure_url || file.url;
       if (!fileUrl) throw AppError.badRequest("Cloudinary did not return a valid file URL");

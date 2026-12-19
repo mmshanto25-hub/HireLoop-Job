@@ -1,18 +1,8 @@
 import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import {
-  CheckCircle2,
-  Download,
-  FileText,
-  Sparkles,
-  Trash2,
-  Upload,
-  X,
-} from "lucide-react";
-import {
-  updateSeekerProfileSchema,
-} from "@hireloop/shared";
+import { CheckCircle2, Download, FileText, Sparkles, Trash2, Upload, X } from "lucide-react";
+import { updateSeekerProfileSchema } from "@hireloop/shared";
 import { Button } from "@/components/ui/Button";
 import { Input, Textarea } from "@/components/ui/Input";
 import { Checkbox } from "@/components/ui/Checkbox";
@@ -371,7 +361,10 @@ export function SeekerSettingsPage() {
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <FormField label="LinkedIn URL">
-              <Input placeholder="https://linkedin.com/in/..." {...register("socialLinks.linkedin")} />
+              <Input
+                placeholder="https://linkedin.com/in/..."
+                {...register("socialLinks.linkedin")}
+              />
             </FormField>
 
             <FormField label="GitHub URL">

@@ -46,7 +46,9 @@ function toCompanyData(company: CompanyDocument): CompanyData {
     website: company.website ?? null,
     location: company.location,
     employeeRange: company.employeeRange,
-    logoUrl: company.logoUrl || (company.logoObjectKey ? `/api/v1/uploads/public/${company.logoObjectKey}` : null),
+    logoUrl:
+      company.logoUrl ||
+      (company.logoObjectKey ? `/api/v1/uploads/public/${company.logoObjectKey}` : null),
     description: company.description,
     status: company.status,
     rejectionReason: company.rejectionReason ?? null,
@@ -57,8 +59,12 @@ function toCompanyData(company: CompanyDocument): CompanyData {
         : new Date().toISOString(),
     reviewedAt: company.reviewedAt ? new Date(company.reviewedAt).toISOString() : null,
     reviewedBy: company.reviewedBy ? String(company.reviewedBy) : null,
-    createdAt: company.createdAt ? new Date(company.createdAt).toISOString() : new Date().toISOString(),
-    updatedAt: company.updatedAt ? new Date(company.updatedAt).toISOString() : new Date().toISOString(),
+    createdAt: company.createdAt
+      ? new Date(company.createdAt).toISOString()
+      : new Date().toISOString(),
+    updatedAt: company.updatedAt
+      ? new Date(company.updatedAt).toISOString()
+      : new Date().toISOString(),
   };
 }
 
@@ -272,7 +278,7 @@ export async function reviewCompany(
   company.reviewedBy = Types.ObjectId.isValid(adminId)
     ? (new Types.ObjectId(adminId) as unknown as CompanyDocument["reviewedBy"])
     : null;
-  company.rejectionReason = input.status === "rejected" ? input.rejectionReason ?? null : null;
+  company.rejectionReason = input.status === "rejected" ? (input.rejectionReason ?? null) : null;
 
   // If rejected, close any active jobs published by this company
   if (input.status === "rejected") {
@@ -282,4 +288,3 @@ export async function reviewCompany(
   await company.save();
   return toCompanyData(company);
 }
-

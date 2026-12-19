@@ -14,7 +14,9 @@ export default defineConfig(({ mode }) => {
     resolve: {
       alias: {
         "@": fileURLToPath(new URL("./src", import.meta.url)),
-        "@hireloop/shared": fileURLToPath(new URL("../../packages/shared/src/index.ts", import.meta.url)),
+        "@hireloop/shared": fileURLToPath(
+          new URL("../../packages/shared/src/index.ts", import.meta.url),
+        ),
       },
     },
     server: {
@@ -37,6 +39,28 @@ export default defineConfig(({ mode }) => {
       target: "es2022",
       sourcemap: true,
       chunkSizeWarningLimit: 600,
+      rollupOptions: {
+        output: {
+          manualChunks(id) {
+            if (!id.includes("/node_modules/")) return;
+            const packagePath = id.slice(id.lastIndexOf("/node_modules/") + 14);
+
+            if (
+              packagePath.startsWith("framer-motion/") ||
+              packagePath.startsWith("motion-dom/") ||
+              packagePath.startsWith("motion-utils/")
+            ) {
+              return "motion";
+            }
+            if (packagePath.startsWith("react-router")) return "router";
+            if (packagePath.startsWith("zod/")) return "zod";
+            if (packagePath.startsWith("@radix-ui/") || packagePath.startsWith("@floating-ui/")) {
+              return "ui-vendor";
+            }
+            return "vendor";
+          },
+        },
+      },
     },
     test: {
       environment: "jsdom",

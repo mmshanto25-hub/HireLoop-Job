@@ -21,4 +21,3 @@ export function useRecruiterAnalytics() {
     queryFn: () => dashboardApi.getRecruiterAnalytics(),
   });
 }
-

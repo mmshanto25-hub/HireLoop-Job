@@ -19,7 +19,11 @@ export function BrandMark({
       <motion.span
         variants={{
           initial: { scale: 1, rotate: 0 },
-          hover: { scale: 1.06, rotate: -2, transition: { type: "spring", stiffness: 400, damping: 20 } },
+          hover: {
+            scale: 1.06,
+            rotate: -2,
+            transition: { type: "spring", stiffness: 400, damping: 20 },
+          },
         }}
         className="inline-flex items-center"
       >

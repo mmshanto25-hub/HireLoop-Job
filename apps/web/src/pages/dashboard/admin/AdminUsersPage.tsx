@@ -1,17 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import {
-  Search,
-  Shield,
-  UserCheck,
-  UserX,
-  ArrowLeft,
-} from "lucide-react";
-import {
-  useAdminUsers,
-  useUpdateUserStatus,
-  useUpdateUserRoles,
-} from "@/features/admin/hooks";
+import { Search, Shield, UserCheck, UserX, ArrowLeft } from "lucide-react";
+import { useAdminUsers, useUpdateUserStatus, useUpdateUserRoles } from "@/features/admin/hooks";
 import { useCurrentUser } from "@/features/auth/hooks";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { Button } from "@/components/ui/Button";
@@ -27,8 +17,16 @@ export function AdminUsersPage() {
   const [page, setPage] = useState(1);
 
   // Modal states
-  const [statusModalUser, setStatusModalUser] = useState<{ id: string; fullName: string; currentStatus: string } | null>(null);
-  const [rolesModalUser, setRolesModalUser] = useState<{ id: string; fullName: string; roles: string[] } | null>(null);
+  const [statusModalUser, setStatusModalUser] = useState<{
+    id: string;
+    fullName: string;
+    currentStatus: string;
+  } | null>(null);
+  const [rolesModalUser, setRolesModalUser] = useState<{
+    id: string;
+    fullName: string;
+    roles: string[];
+  } | null>(null);
   const [selectedRoles, setSelectedRoles] = useState<string[]>([]);
 
   const { data, isLoading, error } = useAdminUsers({
@@ -192,7 +190,9 @@ export function AdminUsersPage() {
                         <div className="font-semibold text-foreground flex items-center gap-1.5">
                           {u.fullName}
                           {isSelf && (
-                            <Badge tone="brand" size="sm">You</Badge>
+                            <Badge tone="brand" size="sm">
+                              You
+                            </Badge>
                           )}
                         </div>
                         <div className="text-xs text-muted-foreground">{u.email}</div>
@@ -200,11 +200,7 @@ export function AdminUsersPage() {
                       <td className="py-3 px-4">
                         <div className="flex flex-wrap gap-1">
                           {u.roles.map((r) => (
-                            <Badge
-                              key={r}
-                              tone={getRoleTone(r)}
-                              size="sm"
-                            >
+                            <Badge key={r} tone={getRoleTone(r)} size="sm">
                               {r}
                             </Badge>
                           ))}
@@ -242,8 +238,18 @@ export function AdminUsersPage() {
                           <Button
                             variant="outline"
                             size="sm"
-                            className={u.status === "active" ? "text-danger hover:bg-danger-soft/20" : "text-emerald-600 hover:bg-emerald-500/10"}
-                            onClick={() => setStatusModalUser({ id: u.id, fullName: u.fullName, currentStatus: u.status })}
+                            className={
+                              u.status === "active"
+                                ? "text-danger hover:bg-danger-soft/20"
+                                : "text-emerald-600 hover:bg-emerald-500/10"
+                            }
+                            onClick={() =>
+                              setStatusModalUser({
+                                id: u.id,
+                                fullName: u.fullName,
+                                currentStatus: u.status,
+                              })
+                            }
                             disabled={isSelf}
                             title={isSelf ? "You cannot suspend your own account" : "Change status"}
                           >
@@ -273,7 +279,8 @@ export function AdminUsersPage() {
         {data && data.total > 0 && (
           <div className="p-4 border-t border-border flex items-center justify-between">
             <span className="text-xs text-muted-foreground">
-              Showing page {data.page} of {Math.ceil(data.total / data.limit)} ({data.total} total users)
+              Showing page {data.page} of {Math.ceil(data.total / data.limit)} ({data.total} total
+              users)
             </span>
             <div className="flex items-center gap-2">
               <Button
@@ -306,14 +313,27 @@ export function AdminUsersPage() {
         >
           <div className="space-y-4 pt-2">
             <p className="text-sm text-muted-foreground">
-              Select all authorized permissions assigned to this user. At least one role is required.
+              Select all authorized permissions assigned to this user. At least one role is
+              required.
             </p>
 
             <div className="space-y-2 pt-2">
               {[
-                { role: "seeker", label: "Job Seeker", desc: "Can search jobs, save listings, and submit applications." },
-                { role: "recruiter", label: "Recruiter", desc: "Can manage company, publish job openings, and review applicants." },
-                { role: "admin", label: "Administrator", desc: "Full administrative access to moderation, users, and platform settings." },
+                {
+                  role: "seeker",
+                  label: "Job Seeker",
+                  desc: "Can search jobs, save listings, and submit applications.",
+                },
+                {
+                  role: "recruiter",
+                  label: "Recruiter",
+                  desc: "Can manage company, publish job openings, and review applicants.",
+                },
+                {
+                  role: "admin",
+                  label: "Administrator",
+                  desc: "Full administrative access to moderation, users, and platform settings.",
+                },
               ].map((item) => (
                 <label
                   key={item.role}
@@ -400,7 +420,9 @@ export function AdminUsersPage() {
                 }`}
               >
                 <div className="font-semibold text-sm">Deactivated</div>
-                <div className="text-xs text-muted-foreground">Account disabled per user request or policy.</div>
+                <div className="text-xs text-muted-foreground">
+                  Account disabled per user request or policy.
+                </div>
               </button>
             </div>
 
@@ -415,4 +437,3 @@ export function AdminUsersPage() {
     </div>
   );
 }
-

@@ -10,7 +10,8 @@ export interface CheckboxProps extends React.ComponentPropsWithoutRef<
 
 /** Accessible checkbox built on Radix. The visible label is rendered if provided. */
 export function Checkbox({ label, id, className, ...props }: CheckboxProps) {
-  const inputId = id ?? (label ? `checkbox-${label.replace(/\s+/g, "-").toLowerCase()}` : undefined);
+  const inputId =
+    id ?? (label ? `checkbox-${label.replace(/\s+/g, "-").toLowerCase()}` : undefined);
   return (
     <div className={cn("flex items-center gap-2.5", className)}>
       <CheckboxPrimitive.Root

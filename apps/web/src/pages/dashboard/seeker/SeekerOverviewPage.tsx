@@ -8,6 +8,7 @@ import {
   ArrowRight,
   Sparkles,
   ExternalLink,
+  Code2,
 } from "lucide-react";
 import { useCurrentUser } from "@/features/auth/hooks";
 import { useSeekerDashboard } from "@/features/dashboard/hooks";
@@ -24,7 +25,8 @@ export function SeekerOverviewPage() {
     return (
       <div className="space-y-6">
         <Skeleton className="h-20 w-full rounded-2xl" />
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          <Skeleton className="h-28 rounded-2xl" />
           <Skeleton className="h-28 rounded-2xl" />
           <Skeleton className="h-28 rounded-2xl" />
           <Skeleton className="h-28 rounded-2xl" />
@@ -89,7 +91,7 @@ export function SeekerOverviewPage() {
       </div>
 
       {/* KPI Stats */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
         <StatCard
           label="Applications Sent"
           value={overview.applicationsCount}
@@ -113,6 +115,12 @@ export function SeekerOverviewPage() {
           value={overview.offersCount}
           hint="Hiring offers"
           icon={Award}
+        />
+        <StatCard
+          label="Open Source Works"
+          value={overview.openSourceWorksCount}
+          hint="Projects published"
+          icon={Code2}
         />
       </div>
 
@@ -172,16 +180,34 @@ export function SeekerOverviewPage() {
 
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 pt-2">
             {[
-              { key: "applied", label: "Applied", color: "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20" },
-              { key: "under_review", label: "In Review", color: "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20" },
-              { key: "shortlisted", label: "Shortlisted", color: "bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20" },
-              { key: "offered", label: "Offered", color: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20" },
-              { key: "rejected", label: "Closed", color: "bg-surface-muted text-muted-foreground border-border" },
+              {
+                key: "applied",
+                label: "Applied",
+                color: "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20",
+              },
+              {
+                key: "under_review",
+                label: "In Review",
+                color: "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20",
+              },
+              {
+                key: "shortlisted",
+                label: "Shortlisted",
+                color: "bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20",
+              },
+              {
+                key: "offered",
+                label: "Offered",
+                color:
+                  "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20",
+              },
+              {
+                key: "rejected",
+                label: "Closed",
+                color: "bg-surface-muted text-muted-foreground border-border",
+              },
             ].map((st) => (
-              <div
-                key={st.key}
-                className={`p-3 rounded-xl border text-center ${st.color}`}
-              >
+              <div key={st.key} className={`p-3 rounded-xl border text-center ${st.color}`}>
                 <div className="text-2xl font-bold font-heading">
                   {overview.statusCounts[st.key] ?? 0}
                 </div>
@@ -204,7 +230,9 @@ export function SeekerOverviewPage() {
                 {overview.recentApplications.map((app) => (
                   <div key={app.id} className="py-2.5 flex items-center justify-between gap-4">
                     <div className="min-w-0">
-                      <p className="text-sm font-semibold text-foreground truncate">{app.jobTitle}</p>
+                      <p className="text-sm font-semibold text-foreground truncate">
+                        {app.jobTitle}
+                      </p>
                       <p className="text-xs text-muted-foreground truncate">
                         {app.companyName} • {app.location}
                       </p>
@@ -298,4 +326,3 @@ export function SeekerOverviewPage() {
     </div>
   );
 }
-

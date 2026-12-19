@@ -117,4 +117,3 @@ export function useAdminPayments() {
     queryFn: () => adminApi.getPayments(),
   });
 }
-

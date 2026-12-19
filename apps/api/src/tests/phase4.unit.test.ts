@@ -142,4 +142,3 @@ describe("Phase 4: Application Query & Filter Schema", () => {
 function updateApplicationStatusStatus(status: any) {
   return updateApplicationStatusSchema.safeParse({ status });
 }
-

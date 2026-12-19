@@ -83,15 +83,15 @@ export function MessagesPage() {
   }
 
   return (
-    <div className="mx-auto flex min-h-[calc(100dvh-4rem)] max-w-7xl flex-col px-4 py-8 pb-[calc(5rem+env(safe-area-inset-bottom))] sm:px-6 md:pb-8">
-      <div className="mb-6">
+    <div className="mx-auto flex h-[calc(100dvh_-_8rem_-_env(safe-area-inset-bottom))] min-h-0 max-w-7xl flex-col px-4 py-4 sm:px-6 sm:py-6 md:h-[calc(100dvh_-_4rem)] md:py-8">
+      <div className="mb-4 shrink-0 md:mb-6">
         <h1 className="font-heading text-2xl font-bold text-foreground sm:text-3xl">Messages</h1>
         <p className="mt-1 text-sm text-muted-foreground">
           Discuss opportunities, negotiate Open Source Work, or contact HireLoop support.
         </p>
       </div>
 
-      <div className="grid min-h-[32rem] flex-1 overflow-hidden rounded-2xl border border-border bg-surface shadow-card md:grid-cols-[20rem_1fr]">
+      <div className="grid min-h-0 flex-1 overflow-hidden rounded-2xl border border-border bg-surface shadow-card md:grid-cols-[20rem_1fr]">
         <aside
           className={`min-h-0 flex-col border-b border-border md:flex md:border-b-0 md:border-r ${
             activeConversationId ? "hidden" : "flex"
@@ -171,12 +171,12 @@ export function MessagesPage() {
         </aside>
 
         <section
-          className={`min-h-0 flex-col ${activeConversationId ? "flex" : "hidden md:flex"}`}
+          className={`min-h-0 flex-col overflow-hidden ${activeConversationId ? "flex" : "hidden md:flex"}`}
           aria-label="Message thread"
         >
           {activeConversation ? (
             <>
-              <div className="flex items-center gap-3 border-b border-border px-4 py-3">
+              <div className="flex shrink-0 items-center gap-3 border-b border-border px-4 py-3">
                 <button
                   type="button"
                   onClick={showConversationList}
@@ -218,7 +218,7 @@ export function MessagesPage() {
 
               <div
                 ref={messageListRef}
-                className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto bg-background/40 p-4 sm:p-6"
+                className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto overscroll-contain bg-background/40 p-4 sm:p-6"
                 aria-live="polite"
               >
                 {messagesQuery.isPending ? (
@@ -256,7 +256,7 @@ export function MessagesPage() {
                 )}
               </div>
 
-              <form onSubmit={handleSend} className="border-t border-border p-3 sm:p-4">
+              <form onSubmit={handleSend} className="shrink-0 border-t border-border p-3 sm:p-4">
                 <div className="flex items-end gap-2">
                   <Textarea
                     value={draft}

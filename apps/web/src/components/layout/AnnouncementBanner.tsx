@@ -34,17 +34,21 @@ export function AnnouncementBanner({ settings }: AnnouncementBannerProps) {
 
   const variantStyles = {
     info: "bg-brand/10 border-brand/20 text-brand dark:bg-brand/15 dark:text-brand-light",
-    warning: "bg-amber-500/10 border-amber-500/20 text-amber-600 dark:bg-amber-500/15 dark:text-amber-400",
-    success: "bg-emerald-500/10 border-emerald-500/20 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400",
-    danger: "bg-rose-500/10 border-rose-500/20 text-rose-600 dark:bg-rose-500/15 dark:text-rose-400",
+    warning:
+      "bg-amber-500/10 border-amber-500/20 text-amber-600 dark:bg-amber-500/15 dark:text-amber-400",
+    success:
+      "bg-emerald-500/10 border-emerald-500/20 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400",
+    danger:
+      "bg-rose-500/10 border-rose-500/20 text-rose-600 dark:bg-rose-500/15 dark:text-rose-400",
   };
 
-  const VariantIcon = {
-    info: Info,
-    warning: AlertTriangle,
-    success: CheckCircle,
-    danger: Flame,
-  }[settings.variant] || Info;
+  const VariantIcon =
+    {
+      info: Info,
+      warning: AlertTriangle,
+      success: CheckCircle,
+      danger: Flame,
+    }[settings.variant] || Info;
 
   return (
     <AnimatePresence initial={false}>

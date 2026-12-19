@@ -157,7 +157,8 @@ async function seed(): Promise<void> {
         website: "https://neuralcraft.ai",
         location: "San Francisco, CA",
         employeeRange: "51-200",
-        description: "Building next-generation generative AI workflows and fine-tuned LLM agents for enterprise automation.",
+        description:
+          "Building next-generation generative AI workflows and fine-tuned LLM agents for enterprise automation.",
         ownerId: recruiter1._id,
       },
       {
@@ -167,7 +168,8 @@ async function seed(): Promise<void> {
         website: "https://paypulse.io",
         location: "New York, NY",
         employeeRange: "201-500",
-        description: "Modern global payout and automated reconciliation infrastructure for borderless commerce.",
+        description:
+          "Modern global payout and automated reconciliation infrastructure for borderless commerce.",
         ownerId: recruiter1._id,
       },
       {
@@ -177,7 +179,8 @@ async function seed(): Promise<void> {
         website: "https://devstack.io",
         location: "Seattle, WA",
         employeeRange: "11-50",
-        description: "Developer tooling platform streamlining CI/CD pipelines, container orchestration, and telemetry.",
+        description:
+          "Developer tooling platform streamlining CI/CD pipelines, container orchestration, and telemetry.",
         ownerId: recruiter1._id,
       },
       {
@@ -187,7 +190,8 @@ async function seed(): Promise<void> {
         website: "https://cloudnova.dev",
         location: "Austin, TX",
         employeeRange: "501-1000",
-        description: "Distributed edge serverless platform with zero-latency data replication worldwide.",
+        description:
+          "Distributed edge serverless platform with zero-latency data replication worldwide.",
         ownerId: recruiter2._id,
       },
       {
@@ -197,7 +201,8 @@ async function seed(): Promise<void> {
         website: "https://healthfirst.bio",
         location: "Boston, MA",
         employeeRange: "51-200",
-        description: "Digitizing personalized medicine and secure clinical trials through HIPAA-compliant AI.",
+        description:
+          "Digitizing personalized medicine and secure clinical trials through HIPAA-compliant AI.",
         ownerId: recruiter2._id,
       },
       {
@@ -217,7 +222,8 @@ async function seed(): Promise<void> {
         website: "https://cyberguard.sec",
         location: "Washington, DC",
         employeeRange: "201-500",
-        description: "Automated threat intelligence and zero-trust perimeter enforcement for enterprise networks.",
+        description:
+          "Automated threat intelligence and zero-trust perimeter enforcement for enterprise networks.",
         ownerId: recruiter1._id,
       },
       {
@@ -247,7 +253,8 @@ async function seed(): Promise<void> {
         website: "https://dataloom.data",
         location: "London, UK",
         employeeRange: "51-200",
-        description: "Real-time stream processing, lakehouse telemetry, and automated business analytics.",
+        description:
+          "Real-time stream processing, lakehouse telemetry, and automated business analytics.",
         ownerId: recruiter2._id,
       },
       {
@@ -257,7 +264,8 @@ async function seed(): Promise<void> {
         website: "https://nexastream.media",
         location: "Los Angeles, CA",
         employeeRange: "11-50",
-        description: "Low-latency video encoding and real-time interactive broadcast infrastructure.",
+        description:
+          "Low-latency video encoding and real-time interactive broadcast infrastructure.",
         ownerId: recruiter1._id,
       },
       {
@@ -307,8 +315,10 @@ async function seed(): Promise<void> {
         status: "active" as const,
         skills: ["Python", "PyTorch", "Transformers", "CUDA", "LLMs"],
         description: "Join NeuralCraft AI to build and optimize enterprise-grade reasoning models.",
-        responsibilities: "Architect distributed training pipelines, fine-tune models, and deploy low-latency inference.",
-        requirements: "5+ years in ML/NLP with experience scaling large transformer models in production.",
+        responsibilities:
+          "Architect distributed training pipelines, fine-tune models, and deploy low-latency inference.",
+        requirements:
+          "5+ years in ML/NLP with experience scaling large transformer models in production.",
         benefits: "Comprehensive health, 401k match, remote stipend, equity grant.",
       },
       {
@@ -327,9 +337,12 @@ async function seed(): Promise<void> {
         isFeatured: true,
         status: "active" as const,
         skills: ["React", "TypeScript", "Node.js", "Python", "Tailwind CSS"],
-        description: "Create slick, responsive interfaces for our AI prompt canvas and evaluation pipelines.",
-        responsibilities: "Collaborate with designers and ML engineers to ship intuitive generative interfaces.",
-        requirements: "4+ years building high-traffic web applications with modern React and TypeScript.",
+        description:
+          "Create slick, responsive interfaces for our AI prompt canvas and evaluation pipelines.",
+        responsibilities:
+          "Collaborate with designers and ML engineers to ship intuitive generative interfaces.",
+        requirements:
+          "4+ years building high-traffic web applications with modern React and TypeScript.",
         benefits: "Full medical coverage, annual wellness fund, flexible vacation.",
       },
       {
@@ -372,8 +385,10 @@ async function seed(): Promise<void> {
         status: "active" as const,
         skills: ["Go", "Distributed Systems", "Kafka", "PostgreSQL", "Kubernetes"],
         description: "Scale our global transaction ledger processing billions in monthly volume.",
-        responsibilities: "Design fault-tolerant payment pipelines and implement atomic transaction ledgers.",
-        requirements: "7+ years designing high-throughput distributed financial or backend systems.",
+        responsibilities:
+          "Design fault-tolerant payment pipelines and implement atomic transaction ledgers.",
+        requirements:
+          "7+ years designing high-throughput distributed financial or backend systems.",
         benefits: "Health/dental/vision, 401(k), commuter benefits, generous equity.",
       },
       {
@@ -392,9 +407,12 @@ async function seed(): Promise<void> {
         isFeatured: false,
         status: "active" as const,
         skills: ["PCI-DSS", "AppSec", "Cloud Security", "SOC2", "Penetration Testing"],
-        description: "Safeguard user financial credentials and ensure strict regulatory compliance.",
-        responsibilities: "Perform vulnerability assessments, threat modeling, and incident response.",
-        requirements: "Deep understanding of payment security standards, cryptography, and cloud hardening.",
+        description:
+          "Safeguard user financial credentials and ensure strict regulatory compliance.",
+        responsibilities:
+          "Perform vulnerability assessments, threat modeling, and incident response.",
+        requirements:
+          "Deep understanding of payment security standards, cryptography, and cloud hardening.",
         benefits: "Top-tier health benefits, gym membership, annual tech allowance.",
       },
       {
@@ -436,8 +454,10 @@ async function seed(): Promise<void> {
         isFeatured: true,
         status: "active" as const,
         skills: ["Terraform", "Kubernetes", "AWS", "Prometheus", "CI/CD"],
-        description: "Maintain 99.99% availability for developer environments and container clusters.",
-        responsibilities: "Manage infrastructure as code and implement automated incident remediation.",
+        description:
+          "Maintain 99.99% availability for developer environments and container clusters.",
+        responsibilities:
+          "Manage infrastructure as code and implement automated incident remediation.",
         requirements: "4+ years maintaining multi-cloud infrastructure and monitoring systems.",
         benefits: "Home office budget, health insurance, conference travel stipend.",
       },
@@ -457,9 +477,12 @@ async function seed(): Promise<void> {
         isFeatured: false,
         status: "active" as const,
         skills: ["React", "TypeScript", "Vite", "Design Systems", "Web Performance"],
-        description: "Own the UI design system and micro-frontend architecture for all developer consoles.",
-        responsibilities: "Establish frontend standards, maintain component libraries, and optimize bundle sizes.",
-        requirements: "Extensive experience crafting accessible, high-performance web applications.",
+        description:
+          "Own the UI design system and micro-frontend architecture for all developer consoles.",
+        responsibilities:
+          "Establish frontend standards, maintain component libraries, and optimize bundle sizes.",
+        requirements:
+          "Extensive experience crafting accessible, high-performance web applications.",
         benefits: "Flexible vacation, education stipend, full medical/dental.",
       },
 
@@ -501,7 +524,8 @@ async function seed(): Promise<void> {
         isFeatured: false,
         status: "active" as const,
         skills: ["Technical Writing", "Public Speaking", "JavaScript", "Sample Apps"],
-        description: "Champion the developer community, write documentation, and speak at tech summits.",
+        description:
+          "Champion the developer community, write documentation, and speak at tech summits.",
         responsibilities: "Create open-source templates and collect feedback from edge developers.",
         requirements: "Strong communication and full-stack software development background.",
         benefits: "Global travel stipend, flexible schedule, health benefits.",
@@ -524,9 +548,11 @@ async function seed(): Promise<void> {
         isFeatured: false,
         status: "active" as const,
         skills: ["Python", "R", "Genomics", "Statistics", "Machine Learning"],
-        description: "Analyze clinical trial sequencing data to discover personalized drug targets.",
+        description:
+          "Analyze clinical trial sequencing data to discover personalized drug targets.",
         responsibilities: "Build statistical models for biomarker identification.",
-        requirements: "Ph.D. or Master's in Bioinformatics, Computational Biology, or related field.",
+        requirements:
+          "Ph.D. or Master's in Bioinformatics, Computational Biology, or related field.",
         benefits: "401(k) matching, transit pass, fertility benefits, health coverage.",
       },
       {
@@ -545,7 +571,8 @@ async function seed(): Promise<void> {
         isFeatured: false,
         status: "active" as const,
         skills: ["HIPAA", "FDA Guidelines", "Data Privacy", "Auditing"],
-        description: "Ensure software clinical tools adhere to international regulatory health standards.",
+        description:
+          "Ensure software clinical tools adhere to international regulatory health standards.",
         responsibilities: "Audit data handling protocols and prepare submission filings.",
         requirements: "Knowledge of medical device software regulations and privacy laws.",
         benefits: "Health insurance, generous PTO, ongoing education support.",
@@ -570,7 +597,8 @@ async function seed(): Promise<void> {
         skills: ["React Native", "iOS", "Android", "TypeScript", "GraphQL"],
         description: "Build high-conversion mobile storefronts for top global retail brands.",
         responsibilities: "Develop seamless checkout flows and native performance optimizations.",
-        requirements: "4+ years shipping production React Native applications on App Store and Google Play.",
+        requirements:
+          "4+ years shipping production React Native applications on App Store and Google Play.",
         benefits: "Medical, dental, vision, hardware stipend, parental leave.",
       },
       {
@@ -590,8 +618,10 @@ async function seed(): Promise<void> {
         status: "active" as const,
         skills: ["Figma", "Design Systems", "Prototyping", "User Research", "E-Commerce"],
         description: "Craft modern, accessible, and delightful merchant dashboard experiences.",
-        responsibilities: "Conduct usability sessions, build component tokens, and partner with frontend teams.",
-        requirements: "Strong portfolio demonstrating complex B2B SaaS or commerce design projects.",
+        responsibilities:
+          "Conduct usability sessions, build component tokens, and partner with frontend teams.",
+        requirements:
+          "Strong portfolio demonstrating complex B2B SaaS or commerce design projects.",
         benefits: "Competitive salary, 401(k), paid company retreats, wellness stipend.",
       },
 
@@ -612,7 +642,8 @@ async function seed(): Promise<void> {
         isFeatured: true,
         status: "active" as const,
         skills: ["Threat Hunting", "OSINT", "Malware Analysis", "SIEM", "Python"],
-        description: "Track advanced persistent threat actors and build early-warning detection rules.",
+        description:
+          "Track advanced persistent threat actors and build early-warning detection rules.",
         responsibilities: "Analyze malware telemetry and publish defensive advisory reports.",
         requirements: "5+ years in security operations or threat intelligence research.",
         benefits: "Top secret clearance bonus, retirement matching, comprehensive healthcare.",
@@ -633,7 +664,8 @@ async function seed(): Promise<void> {
         isFeatured: false,
         status: "active" as const,
         skills: ["Zero Trust", "Cloud Architecture", "Sales Engineering", "Networking"],
-        description: "Guide Fortune 500 security leaders in adopting CyberGuard's zero-trust platform.",
+        description:
+          "Guide Fortune 500 security leaders in adopting CyberGuard's zero-trust platform.",
         responsibilities: "Lead proof-of-concept deployments and technical security evaluations.",
         requirements: "Strong enterprise pre-sales engineering track record in cybersecurity.",
         benefits: "Uncapped sales commission, health benefits, executive coaching.",
@@ -658,7 +690,8 @@ async function seed(): Promise<void> {
         skills: ["Algorithms", "Interactive Learning", "Python", "Pedagogy"],
         description: "Design interactive coding sandboxes and project-based software curriculums.",
         responsibilities: "Write automated grading tests and author comprehensive CS lessons.",
-        requirements: "Background in software engineering combined with teaching or technical content creation.",
+        requirements:
+          "Background in software engineering combined with teaching or technical content creation.",
         benefits: "Flexible hours, learning budget, full dental/health benefits.",
       },
       {
@@ -678,7 +711,8 @@ async function seed(): Promise<void> {
         status: "active" as const,
         skills: ["Next.js", "TypeScript", "PostgreSQL", "Tailwind CSS"],
         description: "Build engaging student learning dashboards and live interactive classrooms.",
-        responsibilities: "Implement real-time WebSockets collaboration tools and responsive pages.",
+        responsibilities:
+          "Implement real-time WebSockets collaboration tools and responsive pages.",
         requirements: "3+ years in full-stack web development.",
         benefits: "Home office budget, generous vacation, employee discounts.",
       },
@@ -744,7 +778,8 @@ async function seed(): Promise<void> {
         isFeatured: true,
         status: "active" as const,
         skills: ["Apache Spark", "Flink", "Delta Lake", "Python", "Kubernetes"],
-        description: "Build real-time stream processing engines handling petabytes of daily telemetry.",
+        description:
+          "Build real-time stream processing engines handling petabytes of daily telemetry.",
         responsibilities: "Optimize streaming query latency and manage scalable data lakehouses.",
         requirements: "6+ years with distributed big data processing frameworks.",
         benefits: "Private healthcare, pension matching, remote working allowance.",
@@ -765,7 +800,8 @@ async function seed(): Promise<void> {
         isFeatured: false,
         status: "active" as const,
         skills: ["SQL", "REST APIs", "Debugging", "Customer Support"],
-        description: "Help enterprise data engineers troubleshoot query bottlenecks and API errors.",
+        description:
+          "Help enterprise data engineers troubleshoot query bottlenecks and API errors.",
         responsibilities: "Respond to technical inquiries and file bug reports with engineering.",
         requirements: "Strong problem solving skills and familiarity with database queries.",
         benefits: "Cycle-to-work scheme, health coverage, generous holiday allowance.",
@@ -811,7 +847,8 @@ async function seed(): Promise<void> {
         isFeatured: true,
         status: "active" as const,
         skills: ["OpenCV", "ROS", "3D Perception", "PyTorch", "C++"],
-        description: "Develop 3D spatial perception and real-time obstacle avoidance for mobile robots.",
+        description:
+          "Develop 3D spatial perception and real-time obstacle avoidance for mobile robots.",
         responsibilities: "Deploy object detection models on edge robotic compute hardware.",
         requirements: "Ph.D. or Master's in Computer Science, Robotics, or Computer Vision.",
         benefits: "Relocation assistance, 401(k), full healthcare, gym membership.",
@@ -834,7 +871,8 @@ async function seed(): Promise<void> {
         isFeatured: false,
         status: "active" as const,
         skills: ["Go-to-Market", "Positioning", "SaaS", "Content Strategy"],
-        description: "Lead positioning, launches, and customer case studies for new AI model capabilities.",
+        description:
+          "Lead positioning, launches, and customer case studies for new AI model capabilities.",
         responsibilities: "Execute product launches and create compelling sales collateral.",
         requirements: "4+ years in B2B tech product marketing.",
         benefits: "Full medical, equity, unlimited PTO.",
@@ -855,7 +893,8 @@ async function seed(): Promise<void> {
         isFeatured: false,
         status: "active" as const,
         skills: ["Playwright", "TypeScript", "Jest", "CI/CD"],
-        description: "Automate end-to-end regression test suites for payments checkout and merchant portals.",
+        description:
+          "Automate end-to-end regression test suites for payments checkout and merchant portals.",
         responsibilities: "Write automated tests and monitor build pipeline test stability.",
         requirements: "1+ year experience with JavaScript/TypeScript automated testing.",
         benefits: "Mentorship program, health benefits, learning stipend.",
@@ -876,7 +915,8 @@ async function seed(): Promise<void> {
         isFeatured: false,
         status: "active" as const,
         skills: ["SEO", "Performance Marketing", "Google Ads", "Analytics"],
-        description: "Scale organic acquisition and paid campaigns across search and social channels.",
+        description:
+          "Scale organic acquisition and paid campaigns across search and social channels.",
         responsibilities: "Manage ad spend budgets, run A/B tests, and optimize funnels.",
         requirements: "Demonstrated success driving B2B SaaS lead acquisition.",
         benefits: "Health/dental, hybrid remote flexibility, wellness credits.",
@@ -897,9 +937,11 @@ async function seed(): Promise<void> {
         isFeatured: false,
         status: "active" as const,
         skills: ["AWS", "Azure", "IAM", "Kubernetes Security", "Zero Trust"],
-        description: "Define enterprise reference architectures for secure multi-tenant cloud migrations.",
+        description:
+          "Define enterprise reference architectures for secure multi-tenant cloud migrations.",
         responsibilities: "Conduct cloud architecture reviews and implement guardrails.",
-        requirements: "Extensive cloud security experience with relevant certifications (CISSP, CCSP).",
+        requirements:
+          "Extensive cloud security experience with relevant certifications (CISSP, CCSP).",
         benefits: "Premium health, 401(k) matching, annual bonus.",
       },
       {
@@ -939,9 +981,11 @@ async function seed(): Promise<void> {
         isFeatured: false,
         status: "active" as const,
         skills: ["HTML", "CSS", "JavaScript", "React"],
-        description: "12-week summer internship learning modern React, component architecture, and accessibility.",
+        description:
+          "12-week summer internship learning modern React, component architecture, and accessibility.",
         responsibilities: "Build UI components, fix accessibility bugs, and write unit tests.",
-        requirements: "Enrolled in or recently graduated from Computer Science or equivalent bootcamp.",
+        requirements:
+          "Enrolled in or recently graduated from Computer Science or equivalent bootcamp.",
         benefits: "Paid internship, 1-on-1 mentorship, potential return offer.",
       },
       {
@@ -1108,7 +1152,8 @@ async function seed(): Promise<void> {
           benefits: j.benefits,
           status: j.status,
           isFeatured: j.isFeatured,
-          publishedAt: j.status === "active" ? new Date(Date.now() - 10 * 24 * 60 * 60 * 1000) : null,
+          publishedAt:
+            j.status === "active" ? new Date(Date.now() - 10 * 24 * 60 * 60 * 1000) : null,
         });
       }
       savedJobDocs.set(j.slug, jobDoc);
@@ -1126,7 +1171,8 @@ async function seed(): Promise<void> {
       await ApplicationModel.updateOne(
         { jobId: targetJob1._id, seekerId: seeker1._id },
         {
-          coverLetter: "I have over 6 years of experience building modern web architectures and AI pipelines. Looking forward to discussing the role!",
+          coverLetter:
+            "I have over 6 years of experience building modern web architectures and AI pipelines. Looking forward to discussing the role!",
           status: "shortlisted",
           interviewAt: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000), // In 3 days
           recruiterNotes: "Strong candidate with comprehensive TypeScript and React background.",
@@ -1139,7 +1185,8 @@ async function seed(): Promise<void> {
       await ApplicationModel.updateOne(
         { jobId: targetJob2._id, seekerId: seeker1._id },
         {
-          coverLetter: "Excited by NeuralCraft's mission to reinvent enterprise automation with generative interfaces.",
+          coverLetter:
+            "Excited by NeuralCraft's mission to reinvent enterprise automation with generative interfaces.",
           status: "under_review",
         },
         { upsert: true },
@@ -1161,7 +1208,8 @@ async function seed(): Promise<void> {
       await ApplicationModel.updateOne(
         { jobId: targetJob1._id, seekerId: seeker2._id },
         {
-          coverLetter: "My background in NLP and fine-tuning open source LLMs aligns directly with your mission.",
+          coverLetter:
+            "My background in NLP and fine-tuning open source LLMs aligns directly with your mission.",
           status: "offered",
           recruiterNotes: "Passed technical architecture round with distinction. Offer issued.",
         },
@@ -1246,7 +1294,9 @@ async function seed(): Promise<void> {
       ]);
     }
 
-    logger.info("✅ Database successfully seeded with demo accounts, companies, jobs, applications, and notifications!");
+    logger.info(
+      "✅ Database successfully seeded with demo accounts, companies, jobs, applications, and notifications!",
+    );
     logger.info("Demo Account Credentials:");
     logger.info("  Administrator: admin@hireloop.dev    / Password123!");
     logger.info("  Recruiter:     recruiter@hireloop.dev/ Password123!");
@@ -1261,4 +1311,3 @@ seed().catch((err: unknown) => {
   console.error(`Seed failed: ${message}`);
   process.exit(1);
 });
-

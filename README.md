@@ -7,42 +7,46 @@ HireLoop is a modern full-stack web application connecting **Job Seekers**, **Re
 ## 🚀 Key Features
 
 ### For Job Seekers
-* **Job Discovery**: Keyword, category, job-type, salary range, location, and remote status filters with server-side pagination and URL sync.
-* **1-Click Application**: Apply with customizable cover letters, PDF resume uploads, or saved profile credentials.
-* **Application Tracker**: Real-time status pipeline (`Applied` ➔ `Under Review` ➔ `Shortlisted` ➔ `Offered` / `Rejected`).
-* **Saved Jobs**: Quick bookmarking with plan-based quotas.
-* **Seeker Dashboard**: KPI metrics, profile strength meter, interactive status pipeline, and intelligent job recommendations based on candidate skills.
+
+- **Job Discovery**: Keyword, category, job-type, salary range, location, and remote status filters with server-side pagination and URL sync.
+- **1-Click Application**: Apply with customizable cover letters, PDF resume uploads, or saved profile credentials.
+- **Application Tracker**: Real-time status pipeline (`Applied` ➔ `Under Review` ➔ `Shortlisted` ➔ `Offered` / `Rejected`).
+- **Saved Jobs**: Quick bookmarking with plan-based quotas.
+- **Seeker Dashboard**: KPI metrics, profile strength meter, interactive status pipeline, and intelligent job recommendations based on candidate skills.
 
 ### For Recruiters
-* **Employer Branding**: Register, verify, and brand organizations with logos and headquarter details.
-* **Job Management**: Full lifecycle CRUD (draft, publish, edit, close, duplicate, feature) with quota enforcement.
-* **Candidate Management**: Review incoming applications per opening, stream confidential PDF resumes securely, update statuses, leave private recruiter notes, and schedule interviews.
-* **Recruitment Analytics**: 30-day candidate acquisition velocity, candidate status funnel drop-off, average time-to-hire metrics, and per-job conversion analytics.
+
+- **Employer Branding**: Register, verify, and brand organizations with logos and headquarter details.
+- **Job Management**: Full lifecycle CRUD (draft, publish, edit, close, duplicate, feature) with quota enforcement.
+- **Candidate Management**: Review incoming applications per opening, stream confidential PDF resumes securely, update statuses, leave private recruiter notes, and schedule interviews.
+- **Recruitment Analytics**: 30-day candidate acquisition velocity, candidate status funnel drop-off, average time-to-hire metrics, and per-job conversion analytics.
 
 ### For Administrators
-* **Platform Operations**: High-level platform KPIs, user registration trends, and sector distribution charts.
-* **User Management**: Search by name or email, role inspection, dynamic role assignment/revocation, and instant suspension/reactivation.
-* **Company Moderation**: Approve or reject pending employer organizations with feedback.
-* **Job Moderation**: Feature prominent listings or administratively close policy-violating roles with full audit logs.
-* **Billing & Ledger**: Summary of active subscriptions, gross revenue, and audited transaction report export (CSV).
+
+- **Platform Operations**: High-level platform KPIs, user registration trends, and sector distribution charts.
+- **User Management**: Search by name or email, role inspection, dynamic role assignment/revocation, and instant suspension/reactivation.
+- **Company Moderation**: Approve or reject pending employer organizations with feedback.
+- **Job Moderation**: Feature prominent listings or administratively close policy-violating roles with full audit logs.
+- **Billing & Ledger**: Summary of active subscriptions, gross revenue, and audited transaction report export (CSV).
 
 ### Community Work & Support
-* **Open Source Work**: Any signed-in seeker, recruiter, or administrator can post a project with an optional suggested price, skills, and up to six images/videos.
-* **Flexible Collaboration**: Contributors can ask permission and negotiate scope or price through direct messages with the project owner.
-* **HireLoop Support Inbox**: Signed-in accounts get a default support conversation with an administrator; administrators can reply from Messages.
-* **Media Storage**: Project media is uploaded to Cloudinary under `hireloop/open-source-work/<post-id>`; post details and media URLs are stored in MongoDB.
+
+- **Open Source Work**: Any signed-in seeker, recruiter, or administrator can post a project with an optional suggested price, skills, and up to six images/videos.
+- **Flexible Collaboration**: Contributors can ask permission and negotiate scope or price through direct messages with the project owner.
+- **HireLoop Support Inbox**: Signed-in accounts get a default support conversation with an administrator; administrators can reply from Messages.
+- **Media Storage**: Project media is uploaded to Cloudinary under `hireloop/open-source-work/<post-id>`; post details and media URLs are stored in MongoDB.
 
 ---
 
 ## 🛠️ Technology Stack
 
-| Layer | Technology |
-|---|---|
+| Layer        | Technology                                                                                                                           |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
 | **Frontend** | React 18, Vite, TypeScript, Tailwind CSS v4, React Router v7, TanStack Query v5, Zustand, React Hook Form, Zod, Lucide React, Sonner |
-| **Backend** | Node.js (>=22.9), Express.js, TypeScript, Mongoose, Zod, Helmet, Pino structured logging, Jose (JWT), Bcrypt.js, Multer |
-| **Shared** | `@hireloop/shared` monorepo package for domain constants, types, and Zod schemas |
-| **Testing** | Vitest, Supertest, Testing Library |
-| **Database** | MongoDB (Atlas or Local 6.0+) |
+| **Backend**  | Node.js (>=22.9), Express.js, TypeScript, Mongoose, Zod, Helmet, Pino structured logging, Jose (JWT), Bcrypt.js, Multer              |
+| **Shared**   | `@hireloop/shared` monorepo package for domain constants, types, and Zod schemas                                                     |
+| **Testing**  | Vitest, Supertest, Testing Library                                                                                                   |
+| **Database** | MongoDB (Atlas or Local 6.0+)                                                                                                        |
 
 ---
 
@@ -79,11 +83,13 @@ hireloop/
 ## 🏁 Quick Start & Local Setup
 
 ### 1. Prerequisites
+
 - **Node.js**: `v22.9.0` or higher
 - **npm**: `v10` or higher
 - **MongoDB**: Local `mongod` instance or MongoDB Atlas connection URI
 
 ### 2. Installation
+
 ```bash
 # Clone the repository
 git clone https://github.com/your-org/hireloop.git
@@ -94,17 +100,21 @@ npm install
 ```
 
 ### 3. Environment Configuration
+
 Copy `.env.example` to `apps/api/.env`:
+
 ```bash
 cp .env.example apps/api/.env
 ```
 
 Generate 3 unique 48-byte secrets for token signing:
+
 ```bash
 node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"
 ```
 
 Configure `apps/api/.env`:
+
 ```ini
 NODE_ENV=development
 PORT=4000
@@ -121,17 +131,21 @@ EMAIL_FROM=HireLoop <no-reply@localhost>
 ```
 
 ### 4. Database Seeding
+
 Populate the database with realistic demo companies, 40 jobs, applications, and accounts:
+
 ```bash
 npm run seed
 ```
 
 ### 5. Running the Application
+
 ```bash
 npm run dev
 ```
 
 Visit:
+
 - **Frontend App**: [http://localhost:5173](http://localhost:5173)
 - **API Health Check**: [http://localhost:4000/api/v1/health](http://localhost:4000/api/v1/health)
 - **API Readiness Check**: [http://localhost:4000/api/v1/ready](http://localhost:4000/api/v1/ready)
@@ -142,25 +156,25 @@ Visit:
 
 The seed script creates the following pre-configured demonstration accounts:
 
-| Role | Email | Password | Access Rights |
-|---|---|---|---|
-| **Administrator** | `admin@hireloop.dev` | `Password123!` | Moderation, users, company approval, payments |
-| **Recruiter** | `recruiter@hireloop.dev` | `Password123!` | Employer branding, job posting, applicant pipeline |
-| **Recruiter 2** | `recruiter2@hireloop.dev` | `Password123!` | Additional organization & active openings |
-| **Job Seeker** | `seeker@hireloop.dev` | `Password123!` | Pre-filled profile, submitted applications, saved jobs |
-| **Job Seeker 2** | `seeker2@hireloop.dev` | `Password123!` | AI specialist with an active job offer |
+| Role              | Email                     | Password       | Access Rights                                          |
+| ----------------- | ------------------------- | -------------- | ------------------------------------------------------ |
+| **Administrator** | `admin@hireloop.dev`      | `Password123!` | Moderation, users, company approval, payments          |
+| **Recruiter**     | `recruiter@hireloop.dev`  | `Password123!` | Employer branding, job posting, applicant pipeline     |
+| **Recruiter 2**   | `recruiter2@hireloop.dev` | `Password123!` | Additional organization & active openings              |
+| **Job Seeker**    | `seeker@hireloop.dev`     | `Password123!` | Pre-filled profile, submitted applications, saved jobs |
+| **Job Seeker 2**  | `seeker2@hireloop.dev`    | `Password123!` | AI specialist with an active job offer                 |
 
 ---
 
 ## 📜 Available Scripts
 
-| Command | Description |
-|---|---|
-| `npm run dev` | Runs shared watcher, API backend, and Vite frontend concurrently |
-| `npm run typecheck` | Compiles TypeScript across all packages with zero errors |
-| `npm run test` | Runs all backend and frontend Vitest suites |
-| `npm run build` | Compiles `@hireloop/shared`, `@hireloop/api`, and builds Vite web bundle |
-| `npm run seed` | Idempotently seeds demo users, companies, jobs, applications, and stats |
+| Command                   | Description                                                              |
+| ------------------------- | ------------------------------------------------------------------------ |
+| `npm run dev`             | Runs shared watcher, API backend, and Vite frontend concurrently         |
+| `npm run typecheck`       | Compiles TypeScript across all packages with zero errors                 |
+| `npm run test`            | Runs all backend and frontend Vitest suites                              |
+| `npm run build`           | Compiles `@hireloop/shared`, `@hireloop/api`, and builds Vite web bundle |
+| `npm run seed`            | Idempotently seeds demo users, companies, jobs, applications, and stats  |
 | `npm run bootstrap:admin` | Creates or grants administrative permissions to a specific user securely |
 
 ---
@@ -187,6 +201,7 @@ The seed script creates the following pre-configured demonstration accounts:
 ## 🚢 Production Deployment
 
 ### 1. Frontend (Vercel / Netlify / Cloudflare Pages)
+
 - **Root Directory**: `apps/web`
 - **Build Command**: `npm run build -w @hireloop/web`
 - **Output Directory**: `dist`
@@ -194,6 +209,7 @@ The seed script creates the following pre-configured demonstration accounts:
   - `VITE_API_URL`: Your production API domain (e.g. `https://api.hireloop.dev`)
 
 ### 2. Backend (Render / Railway / AWS / Docker)
+
 - **Root Directory**: repository root
 - **Build Command**: `npm run build -w @hireloop/shared && npm run build -w @hireloop/api`
 - **Start Command**: `npm run start -w @hireloop/api`

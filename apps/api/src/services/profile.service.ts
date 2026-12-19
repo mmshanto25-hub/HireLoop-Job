@@ -133,25 +133,19 @@ export async function updateSeekerProfile(
         input.emailPreferences.applicationUpdates ??
         profile.emailPreferences?.applicationUpdates ??
         true,
-      jobAlerts:
-        input.emailPreferences.jobAlerts ?? profile.emailPreferences?.jobAlerts ?? true,
-      marketing:
-        input.emailPreferences.marketing ?? profile.emailPreferences?.marketing ?? false,
+      jobAlerts: input.emailPreferences.jobAlerts ?? profile.emailPreferences?.jobAlerts ?? true,
+      marketing: input.emailPreferences.marketing ?? profile.emailPreferences?.marketing ?? false,
     };
   }
 
   if (input.jobAlertPreferences) {
     profile.jobAlertPreferences = {
       categories:
-        input.jobAlertPreferences.categories ??
-        profile.jobAlertPreferences?.categories ??
-        [],
-      jobTypes:
-        input.jobAlertPreferences.jobTypes ?? profile.jobAlertPreferences?.jobTypes ?? [],
+        input.jobAlertPreferences.categories ?? profile.jobAlertPreferences?.categories ?? [],
+      jobTypes: input.jobAlertPreferences.jobTypes ?? profile.jobAlertPreferences?.jobTypes ?? [],
       locations:
         input.jobAlertPreferences.locations ?? profile.jobAlertPreferences?.locations ?? [],
-      remote:
-        input.jobAlertPreferences.remote ?? profile.jobAlertPreferences?.remote ?? false,
+      remote: input.jobAlertPreferences.remote ?? profile.jobAlertPreferences?.remote ?? false,
     };
   }
 
@@ -250,19 +244,12 @@ export async function updateRecruiterProfile(
 }
 
 export async function updateFullName(userId: string, fullName: string): Promise<string> {
-  const user = await UserModel.findByIdAndUpdate(
-    userId,
-    { $set: { fullName } },
-    { new: true },
-  );
+  const user = await UserModel.findByIdAndUpdate(userId, { $set: { fullName } }, { new: true });
   if (!user) throw AppError.unauthenticated();
   return user.fullName;
 }
 
-export async function updateAvatar(
-  userId: string,
-  file: Express.Multer.File,
-): Promise<string> {
+export async function updateAvatar(userId: string, file: Express.Multer.File): Promise<string> {
   const filePath = (file as any).path || (file as any).secure_url;
   let avatarUrl: string;
 
@@ -331,9 +318,7 @@ export async function uploadResume(
   };
 }
 
-export async function getResume(
-  userId: string,
-): Promise<{ buffer: Buffer; fileName: string }> {
+export async function getResume(userId: string): Promise<{ buffer: Buffer; fileName: string }> {
   const profile = await SeekerProfileModel.findOne({ userId });
   if (!profile || !profile.resumeObjectKey) {
     throw AppError.notFound("No resume uploaded");
@@ -362,4 +347,3 @@ export async function deleteResume(userId: string): Promise<number> {
 
   return profile.profileCompleteness;
 }
-

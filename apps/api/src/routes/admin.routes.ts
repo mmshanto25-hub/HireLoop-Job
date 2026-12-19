@@ -86,7 +86,8 @@ export function createAdminRouter(deps: { env: Pick<Env, "ACCESS_TOKEN_SECRET"> 
     "/jobs",
     asyncHandler(async (req: Request, res: Response) => {
       const q = typeof req.query["q"] === "string" ? req.query["q"] : undefined;
-      const category = typeof req.query["category"] === "string" ? req.query["category"] : undefined;
+      const category =
+        typeof req.query["category"] === "string" ? req.query["category"] : undefined;
       const status = typeof req.query["status"] === "string" ? req.query["status"] : undefined;
       const page = req.query["page"] ? Number(req.query["page"]) : undefined;
       const limit = req.query["limit"] ? Number(req.query["limit"]) : undefined;

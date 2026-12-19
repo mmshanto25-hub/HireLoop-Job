@@ -2,7 +2,18 @@ import { z } from "zod";
 import { JOB_TYPES } from "../constants/domain.js";
 import { JOB_CATEGORIES } from "./company.js";
 
-export const CURRENCIES = ["USD", "EUR", "GBP", "CAD", "AUD", "INR", "BDT", "PKR", "JPY", "CNY"] as const;
+export const CURRENCIES = [
+  "USD",
+  "EUR",
+  "GBP",
+  "CAD",
+  "AUD",
+  "INR",
+  "BDT",
+  "PKR",
+  "JPY",
+  "CNY",
+] as const;
 export type Currency = (typeof CURRENCIES)[number];
 
 export const SALARY_PERIODS = ["yearly", "monthly", "hourly"] as const;
@@ -53,15 +64,18 @@ export const createJobSchema = baseJobFields.strict().refine(
 );
 export type CreateJobInput = z.infer<typeof createJobSchema>;
 
-export const updateJobSchema = baseJobFields.partial().strict().refine(
-  (data) => {
-    if (data.salaryMin != null && data.salaryMax != null) {
-      return data.salaryMax >= data.salaryMin;
-    }
-    return true;
-  },
-  { message: "Maximum salary must be at least the minimum", path: ["salaryMax"] },
-);
+export const updateJobSchema = baseJobFields
+  .partial()
+  .strict()
+  .refine(
+    (data) => {
+      if (data.salaryMin != null && data.salaryMax != null) {
+        return data.salaryMax >= data.salaryMin;
+      }
+      return true;
+    },
+    { message: "Maximum salary must be at least the minimum", path: ["salaryMax"] },
+  );
 export type UpdateJobInput = z.infer<typeof updateJobSchema>;
 
 export const jobSearchSchema = z

@@ -169,6 +169,9 @@ export class MessageService {
     assertObjectId(workId);
     const work = await OpenSourceWorkModel.findById(workId);
     if (!work) throw AppError.notFound("Open Source Work post not found");
+    if (work.status === "in_progress") {
+      throw AppError.notFound("Open Source Work post not found");
+    }
     if (String(work.creatorId) === userId) {
       throw AppError.badRequest("You cannot request to work on your own post");
     }

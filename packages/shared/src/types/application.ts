@@ -50,4 +50,3 @@ export interface ApplicationStats {
   offered: number;
   withdrawn: number;
 }
-

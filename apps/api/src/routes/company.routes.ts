@@ -11,7 +11,12 @@ export function createCompanyRouter(deps: { env: Env }): Router {
   // Recruiter routes (must come before /:slug so "me" is not matched as a slug)
   router.get("/me/profile", requireAuth(deps.env), requireRole("recruiter", "admin"), c.getMine);
   router.post("/", requireAuth(deps.env), requireRole("recruiter", "admin"), c.register);
-  router.patch("/me/profile", requireAuth(deps.env), requireRole("recruiter", "admin"), c.updateMine);
+  router.patch(
+    "/me/profile",
+    requireAuth(deps.env),
+    requireRole("recruiter", "admin"),
+    c.updateMine,
+  );
   router.post(
     "/:companyId/logo",
     requireAuth(deps.env),
@@ -38,4 +43,3 @@ export function createAdminCompanyRouter(deps: { env: Env }): Router {
 
   return router;
 }
-

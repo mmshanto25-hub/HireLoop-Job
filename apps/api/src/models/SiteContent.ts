@@ -66,7 +66,11 @@ const siteContentSchema = new Schema(
     },
     announcement: {
       enabled: { type: Boolean, default: false },
-      message: { type: String, default: "🚀 Now in Public Beta — Join thousands of developers and recruiters hiring faster." },
+      message: {
+        type: String,
+        default:
+          "🚀 Now in Public Beta — Join thousands of developers and recruiters hiring faster.",
+      },
       linkUrl: { type: String, default: "/jobs" },
       linkLabel: { type: String, default: "Explore Opportunities" },
       variant: { type: String, enum: ["info", "warning", "success", "danger"], default: "info" },
@@ -74,7 +78,10 @@ const siteContentSchema = new Schema(
     },
     maintenance: {
       enabled: { type: Boolean, default: false },
-      noticeMessage: { type: String, default: "HireLoop is currently undergoing scheduled maintenance. We will be right back." },
+      noticeMessage: {
+        type: String,
+        default: "HireLoop is currently undergoing scheduled maintenance. We will be right back.",
+      },
       allowedIps: { type: [String], default: [] },
     },
     header: {
@@ -93,7 +100,11 @@ const siteContentSchema = new Schema(
         badgeText: { type: String, default: "Modern hiring & job search platform" },
         headline: { type: String, default: "Find your next career move with" },
         highlightedWord: { type: String, default: "HireLoop." },
-        subheadline: { type: String, default: "Connect with vetted companies, apply with verified credentials, and track your interviews in one real-time workspace." },
+        subheadline: {
+          type: String,
+          default:
+            "Connect with vetted companies, apply with verified credentials, and track your interviews in one real-time workspace.",
+        },
         primaryCtaText: { type: String, default: "Browse jobs" },
         primaryCtaUrl: { type: String, default: "/jobs" },
         secondaryCtaText: { type: String, default: "Post a job" },
@@ -104,7 +115,11 @@ const siteContentSchema = new Schema(
       featuredCategoriesSection: {
         visible: { type: Boolean, default: true },
         heading: { type: String, default: "Browse by category" },
-        subheading: { type: String, default: "Explore opportunities across high-growth engineering, design, and product roles." },
+        subheading: {
+          type: String,
+          default:
+            "Explore opportunities across high-growth engineering, design, and product roles.",
+        },
       },
       trustedCompaniesSection: {
         visible: { type: Boolean, default: true },
@@ -114,31 +129,57 @@ const siteContentSchema = new Schema(
       featuresSection: {
         visible: { type: Boolean, default: true },
         heading: { type: String, default: "Built for serious hiring" },
-        subheading: { type: String, default: "Everything you need to discover, manage, and close career opportunities without noise." },
+        subheading: {
+          type: String,
+          default:
+            "Everything you need to discover, manage, and close career opportunities without noise.",
+        },
       },
       howItWorksSection: {
         visible: { type: Boolean, default: true },
         heading: { type: String, default: "How HireLoop Works" },
-        subheading: { type: String, default: "A modern workflow tailored for both top-tier talent and growing engineering organizations." },
+        subheading: {
+          type: String,
+          default:
+            "A modern workflow tailored for both top-tier talent and growing engineering organizations.",
+        },
       },
       ctaBanner: {
         visible: { type: Boolean, default: true },
         title: { type: String, default: "Ready to accelerate your hiring?" },
-        description: { type: String, default: "Create your recruiter account in seconds, verify your company, and start publishing active listings today." },
+        description: {
+          type: String,
+          default:
+            "Create your recruiter account in seconds, verify your company, and start publishing active listings today.",
+        },
         buttonText: { type: String, default: "Create an employer account" },
         buttonUrl: { type: String, default: "/signup?role=recruiter" },
       },
       faq: {
         visible: { type: Boolean, default: true },
         title: { type: String, default: "Frequently Asked Questions" },
-        subtitle: { type: String, default: "Everything you need to know about navigating opportunities and hiring on HireLoop." },
+        subtitle: {
+          type: String,
+          default:
+            "Everything you need to know about navigating opportunities and hiring on HireLoop.",
+        },
         items: { type: [faqItemSchema], default: [] },
       },
     },
     footer: {
-      description: { type: String, default: "HireLoop connects ambitious job seekers with world-class employers through verified credentials, transparent pay, and real-time application tracking." },
-      tagline: { type: String, default: "Empowering global career growth with precision and transparency." },
-      copyrightText: { type: String, default: "© {year} HireLoop Technologies Inc. All rights reserved." },
+      description: {
+        type: String,
+        default:
+          "HireLoop connects ambitious job seekers with world-class employers through verified credentials, transparent pay, and real-time application tracking.",
+      },
+      tagline: {
+        type: String,
+        default: "Empowering global career growth with precision and transparency.",
+      },
+      copyrightText: {
+        type: String,
+        default: "© {year} HireLoop Technologies Inc. All rights reserved.",
+      },
       showNewsletterSignup: { type: Boolean, default: true },
       socialLinks: {
         twitter: { type: String, default: "https://twitter.com" },
@@ -151,7 +192,11 @@ const siteContentSchema = new Schema(
     },
     seo: {
       metaTitle: { type: String, default: "HireLoop — Modern Tech Job Hunting & Hiring Platform" },
-      metaDescription: { type: String, default: "Discover thousands of curated software engineering, design, and product jobs. Connect directly with verified employers on HireLoop." },
+      metaDescription: {
+        type: String,
+        default:
+          "Discover thousands of curated software engineering, design, and product jobs. Connect directly with verified employers on HireLoop.",
+      },
       ogImageUrl: { type: String, default: null },
       googleAnalyticsId: { type: String, default: null },
     },

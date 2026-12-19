@@ -8,43 +8,43 @@ HireLoop একটি full-stack চাকরি খোঁজা ও নিয়�
 
 ## Frontend
 
-| ক্ষেত্র | প্রযুক্তি / ব্যবহার |
-|---|---|
-| UI | React 18 |
-| ভাষা | TypeScript |
-| Build ও development server | Vite 5 |
-| Styling | Tailwind CSS 4 |
-| Routing | React Router DOM 7 |
-| Server state ও API data | TanStack React Query 5 |
-| Client-side state | Zustand 5 |
-| Form | React Hook Form ও `@hookform/resolvers` |
-| UI primitives | Radix UI |
-| Animation | Framer Motion |
-| Icon | Lucide React |
-| Notification | Sonner |
-| Class/style utilities | `clsx`, `tailwind-merge` |
-| Test | Vitest, Testing Library, jsdom |
+| ক্ষেত্র                    | প্রযুক্তি / ব্যবহার                     |
+| -------------------------- | --------------------------------------- |
+| UI                         | React 18                                |
+| ভাষা                       | TypeScript                              |
+| Build ও development server | Vite 5                                  |
+| Styling                    | Tailwind CSS 4                          |
+| Routing                    | React Router DOM 7                      |
+| Server state ও API data    | TanStack React Query 5                  |
+| Client-side state          | Zustand 5                               |
+| Form                       | React Hook Form ও `@hookform/resolvers` |
+| UI primitives              | Radix UI                                |
+| Animation                  | Framer Motion                           |
+| Icon                       | Lucide React                            |
+| Notification               | Sonner                                  |
+| Class/style utilities      | `clsx`, `tailwind-merge`                |
+| Test                       | Vitest, Testing Library, jsdom          |
 
 Frontend-এ `fetch` দিয়ে backend-এ request পাঠানো হয়। JSON request-গুলোর জন্য একটি shared API client আছে; ফাইল আপলোডের জন্য multipart `FormData` ব্যবহার করা হয়।
 
 ## Backend
 
-| ক্ষেত্র | প্রযুক্তি / ব্যবহার |
-|---|---|
-| Runtime | Node.js (root `package.json` অনুযায়ী `>=22.9.0`) |
-| ভাষা | TypeScript |
-| HTTP server ও routing | Express 4 |
-| Database | MongoDB |
-| MongoDB ODM | Mongoose 8 |
-| Validation | Zod |
-| Authentication token | `jose` (JWT) |
-| Password hashing | `bcryptjs` |
-| Cookie/CORS/security headers | `cookie-parser`, `cors`, Helmet |
-| Rate limiting | `express-rate-limit` |
-| Upload handling | Multer |
-| Logging | Pino ও `pino-http` |
-| Development runner | `tsx` |
-| Test | Vitest, Supertest |
+| ক্ষেত্র                      | প্রযুক্তি / ব্যবহার                              |
+| ---------------------------- | ------------------------------------------------ |
+| Runtime                      | Node.js (root `package.json` অনুযায়ী `>=22.9.0`) |
+| ভাষা                         | TypeScript                                       |
+| HTTP server ও routing        | Express 4                                        |
+| Database                     | MongoDB                                          |
+| MongoDB ODM                  | Mongoose 8                                       |
+| Validation                   | Zod                                              |
+| Authentication token         | `jose` (JWT)                                     |
+| Password hashing             | `bcryptjs`                                       |
+| Cookie/CORS/security headers | `cookie-parser`, `cors`, Helmet                  |
+| Rate limiting                | `express-rate-limit`                             |
+| Upload handling              | Multer                                           |
+| Logging                      | Pino ও `pino-http`                               |
+| Development runner           | `tsx`                                            |
+| Test                         | Vitest, Supertest                                |
 
 Backend-এ route, controller, service ও model আলাদা স্তরে সাজানো। MongoDB সংযোগ Mongoose দিয়ে করা হয়।
 
@@ -68,22 +68,22 @@ Resource-ভিত্তিক route এবং HTTP method—যেমন `GET`,
 
 প্রধান API route group:
 
-| Prefix | কাজ |
-|---|---|
-| `/api/v1/health` | Health ও readiness পরীক্ষা |
-| `/api/v1/auth` | নিবন্ধন, login/logout, session refresh, email verification, password recovery ও Google sign-in |
-| `/api/v1/admin` | প্রশাসনিক কার্যক্রম |
-| `/api/v1/profiles` | seeker/recruiter profile এবং profile file |
-| `/api/v1/companies` | কোম্পানি তথ্য ও ব্যবস্থাপনা |
-| `/api/v1/jobs` | চাকরি খোঁজা, job management এবং job application |
-| `/api/v1/applications` | আবেদন ব্যবস্থাপনা |
-| `/api/v1/saved-jobs` | সংরক্ষিত চাকরি |
-| `/api/v1/notifications` | notification |
-| `/api/v1/messages` | message ও conversation |
-| `/api/v1/dashboard` | role-ভিত্তিক dashboard এবং analytics |
-| `/api/v1/open-source-work` | open-source project/work পোস্ট ও collaboration |
-| `/api/v1/content` এবং `/api/v1/admin/content` | public ও admin site content |
-| `/api/v1/upload`, `/api/v1/uploads` | upload এবং stored asset access |
+| Prefix                                        | কাজ                                                                                            |
+| --------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `/api/v1/health`                              | Health ও readiness পরীক্ষা                                                                     |
+| `/api/v1/auth`                                | নিবন্ধন, login/logout, session refresh, email verification, password recovery ও Google sign-in |
+| `/api/v1/admin`                               | প্রশাসনিক কার্যক্রম                                                                            |
+| `/api/v1/profiles`                            | seeker/recruiter profile এবং profile file                                                      |
+| `/api/v1/companies`                           | কোম্পানি তথ্য ও ব্যবস্থাপনা                                                                    |
+| `/api/v1/jobs`                                | চাকরি খোঁজা, job management এবং job application                                                |
+| `/api/v1/applications`                        | আবেদন ব্যবস্থাপনা                                                                              |
+| `/api/v1/saved-jobs`                          | সংরক্ষিত চাকরি                                                                                 |
+| `/api/v1/notifications`                       | notification                                                                                   |
+| `/api/v1/messages`                            | message ও conversation                                                                         |
+| `/api/v1/dashboard`                           | role-ভিত্তিক dashboard এবং analytics                                                           |
+| `/api/v1/open-source-work`                    | open-source project/work পোস্ট ও collaboration                                                 |
+| `/api/v1/content` এবং `/api/v1/admin/content` | public ও admin site content                                                                    |
+| `/api/v1/upload`, `/api/v1/uploads`           | upload এবং stored asset access                                                                 |
 
 Development-এ Vite-এর `/api` proxy frontend থেকে backend-এ request forward করে। API client `VITE_API_URL` থাকলে সেটি API origin হিসেবে নেয়।
 
@@ -93,12 +93,12 @@ Avatar, company logo, resume এবং open-source work-এর media আপল�
 
 ### 3. বাহ্যিক API ও service
 
-| Service/API | ধরন | ব্যবহার |
-|---|---|---|
-| Google OpenID Connect / OAuth 2.0 | OAuth authorization-code flow | Google sign-in; backend authorization code বিনিময় ও ID token যাচাই করে |
-| Cloudinary | Media storage/upload API | Avatar, logo, resume ও project media upload, delivery এবং প্রয়োজনমতো delete |
-| Resend | Email HTTP API (`POST https://api.resend.com/emails`) | Email verification ও password recovery-সহ transactional email পাঠানো |
-| Google Fonts | Font asset service | Frontend-এ Manrope ও Sora font লোড |
+| Service/API                       | ধরন                                                   | ব্যবহার                                                                     |
+| --------------------------------- | ----------------------------------------------------- | --------------------------------------------------------------------------- |
+| Google OpenID Connect / OAuth 2.0 | OAuth authorization-code flow                         | Google sign-in; backend authorization code বিনিময় ও ID token যাচাই করে      |
+| Cloudinary                        | Media storage/upload API                              | Avatar, logo, resume ও project media upload, delivery এবং প্রয়োজনমতো delete |
+| Resend                            | Email HTTP API (`POST https://api.resend.com/emails`) | Email verification ও password recovery-সহ transactional email পাঠানো        |
+| Google Fonts                      | Font asset service                                    | Frontend-এ Manrope ও Sora font লোড                                          |
 
 Email provider `console` হলে development-এ email terminal-এ দেখানো হয়। Production configuration-এ `resend` আবশ্যক। Google sign-in চালু করতে Google OAuth credentials ও callback URL configure করতে হয়।
 

@@ -1,5 +1,9 @@
 import { SavedJobModel, JobModel, CompanyModel } from "../models/index.js";
-import { FREE_SEEKER_SAVED_JOB_LIMIT, type SavedJobItem, type SavedJobUsage } from "@hireloop/shared";
+import {
+  FREE_SEEKER_SAVED_JOB_LIMIT,
+  type SavedJobItem,
+  type SavedJobUsage,
+} from "@hireloop/shared";
 import { AppError } from "../utils/AppError.js";
 
 export class SavedJobService {
@@ -36,9 +40,7 @@ export class SavedJobService {
     await SavedJobModel.deleteOne({ seekerId, jobId });
   }
 
-  async listSavedJobs(
-    seekerId: string,
-  ): Promise<{ items: SavedJobItem[]; usage: SavedJobUsage }> {
+  async listSavedJobs(seekerId: string): Promise<{ items: SavedJobItem[]; usage: SavedJobUsage }> {
     const [savedDocs, totalCount] = await Promise.all([
       SavedJobModel.find({ seekerId }).sort({ createdAt: -1 }).lean(),
       SavedJobModel.countDocuments({ seekerId }),

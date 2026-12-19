@@ -1,13 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import {
-  Search,
-  Check,
-  X,
-  ArrowLeft,
-  Globe,
-  MapPin,
-} from "lucide-react";
+import { Search, Check, X, ArrowLeft, Globe, MapPin } from "lucide-react";
 import { useAdminCompanies, useReviewCompany } from "@/features/admin/hooks";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { Button } from "@/components/ui/Button";
@@ -37,12 +30,12 @@ export function AdminCompaniesPage() {
 
   const companiesList: CompanyData[] = Array.isArray(data)
     ? (data as unknown as CompanyData[])
-    : data?.companies ?? [];
+    : (data?.companies ?? []);
   const totalCount = Array.isArray(data)
     ? (data as unknown as CompanyData[]).length
-    : data?.total ?? 0;
-  const currentPage = Array.isArray(data) ? 1 : data?.page ?? 1;
-  const pageLimit = Array.isArray(data) ? 15 : data?.limit ?? 15;
+    : (data?.total ?? 0);
+  const currentPage = Array.isArray(data) ? 1 : (data?.page ?? 1);
+  const pageLimit = Array.isArray(data) ? 15 : (data?.limit ?? 15);
 
   const reviewMutation = useReviewCompany();
 
@@ -92,7 +85,8 @@ export function AdminCompaniesPage() {
             </h1>
           </div>
           <p className="text-sm text-muted-foreground">
-            Review employer profiles, approve legitimate organizations, and protect candidate safety.
+            Review employer profiles, approve legitimate organizations, and protect candidate
+            safety.
           </p>
         </div>
       </div>
@@ -184,7 +178,9 @@ export function AdminCompaniesPage() {
                     </td>
                     <td className="py-3 px-4">
                       <div className="text-foreground">{c.industry}</div>
-                      <div className="text-xs text-muted-foreground">{c.employeeRange} employees</div>
+                      <div className="text-xs text-muted-foreground">
+                        {c.employeeRange} employees
+                      </div>
                     </td>
                     <td className="py-3 px-4 text-muted-foreground">
                       <div className="flex items-center gap-1">
@@ -193,14 +189,14 @@ export function AdminCompaniesPage() {
                       </div>
                     </td>
                     <td className="py-3 px-4">
-                      <Badge
-                        tone={getCompanyTone(c.status)}
-                        size="sm"
-                      >
+                      <Badge tone={getCompanyTone(c.status)} size="sm">
                         {c.status}
                       </Badge>
                       {c.status === "rejected" && c.rejectionReason && (
-                        <p className="text-[11px] text-danger mt-0.5 max-w-xs truncate" title={c.rejectionReason}>
+                        <p
+                          className="text-[11px] text-danger mt-0.5 max-w-xs truncate"
+                          title={c.rejectionReason}
+                        >
                           Reason: {c.rejectionReason}
                         </p>
                       )}
@@ -248,7 +244,8 @@ export function AdminCompaniesPage() {
         {totalCount > 0 && (
           <div className="p-4 border-t border-border flex items-center justify-between">
             <span className="text-xs text-muted-foreground">
-              Showing page {currentPage} of {Math.ceil(totalCount / pageLimit) || 1} ({totalCount} companies)
+              Showing page {currentPage} of {Math.ceil(totalCount / pageLimit) || 1} ({totalCount}{" "}
+              companies)
             </span>
             <div className="flex items-center gap-2">
               <Button
@@ -315,7 +312,11 @@ export function AdminCompaniesPage() {
               </Button>
               <Button
                 size="sm"
-                className={reviewModalData.action === "rejected" ? "bg-danger text-white hover:bg-danger/90" : ""}
+                className={
+                  reviewModalData.action === "rejected"
+                    ? "bg-danger text-white hover:bg-danger/90"
+                    : ""
+                }
                 onClick={handleConfirmReview}
                 disabled={reviewMutation.isPending}
               >
@@ -332,4 +333,3 @@ export function AdminCompaniesPage() {
     </div>
   );
 }
-

@@ -15,4 +15,3 @@ export type SavedJobAttributes = InferSchemaType<typeof savedJobSchema>;
 export type SavedJobDocument = HydratedDocument<SavedJobAttributes>;
 
 export const SavedJob = model<SavedJobAttributes>("SavedJob", savedJobSchema);
-

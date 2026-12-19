@@ -88,11 +88,13 @@ export function JobDetailsPage() {
 
   function handleShare() {
     if (navigator.share) {
-      navigator.share({
-        title: job?.title,
-        text: `Check out this ${job?.title} opportunity at ${job?.companyName} on HireLoop`,
-        url: window.location.href,
-      }).catch(() => undefined);
+      navigator
+        .share({
+          title: job?.title,
+          text: `Check out this ${job?.title} opportunity at ${job?.companyName} on HireLoop`,
+          url: window.location.href,
+        })
+        .catch(() => undefined);
     } else {
       void navigator.clipboard.writeText(window.location.href);
       setCopiedLink(true);
@@ -351,9 +353,7 @@ export function JobDetailsPage() {
 
             {job.benefits && (
               <div className="rounded-2xl border border-border bg-surface p-6 sm:p-8 shadow-card">
-                <h2 className="font-heading text-xl font-bold text-foreground">
-                  Benefits & Perks
-                </h2>
+                <h2 className="font-heading text-xl font-bold text-foreground">Benefits & Perks</h2>
                 <div className="mt-4 prose prose-neutral dark:prose-invert max-w-none text-sm text-foreground/90 whitespace-pre-line leading-relaxed">
                   {job.benefits}
                 </div>
@@ -380,7 +380,9 @@ export function JobDetailsPage() {
 
             {/* Company Card summary */}
             <div className="rounded-2xl border border-border bg-surface p-6 shadow-card">
-              <h3 className="font-heading text-base font-semibold text-foreground">Company Overview</h3>
+              <h3 className="font-heading text-base font-semibold text-foreground">
+                Company Overview
+              </h3>
               <div className="mt-4 flex items-center gap-3">
                 <Avatar
                   src={job.companyLogoUrl}

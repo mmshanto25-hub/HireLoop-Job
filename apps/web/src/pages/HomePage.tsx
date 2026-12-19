@@ -87,10 +87,7 @@ export function HomePage() {
             style={{ backgroundImage: `url("${HERO_BACKGROUNDS[heroBackgroundIndex]}")` }}
           />
         </AnimatePresence>
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-slate-950/65"
-        />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-slate-950/65" />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-gradient-to-b from-slate-950/30 via-slate-950/20 to-slate-950/70"
@@ -141,7 +138,10 @@ export function HomePage() {
             className="mt-10 mx-auto max-w-3xl rounded-2xl border border-white/30 bg-white/95 p-2.5 shadow-raised backdrop-blur-sm sm:flex sm:items-center sm:gap-2 transition-shadow focus-within:shadow-xl focus-within:border-brand/40"
           >
             <div className="relative flex-1">
-              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" aria-hidden="true" />
+              <Search
+                className="absolute left-3.5 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground"
+                aria-hidden="true"
+              />
               <Input
                 type="text"
                 placeholder="Job title, keywords, or skills..."
@@ -152,7 +152,10 @@ export function HomePage() {
             </div>
             <div className="hidden sm:block h-8 w-px bg-slate-300" aria-hidden="true" />
             <div className="relative flex-1 mt-2 sm:mt-0">
-              <MapPin className="absolute left-3.5 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" aria-hidden="true" />
+              <MapPin
+                className="absolute left-3.5 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground"
+                aria-hidden="true"
+              />
               <Input
                 type="text"
                 placeholder="City, country, or Remote"
@@ -161,8 +164,16 @@ export function HomePage() {
                 className="pl-11 h-12 border-0 bg-transparent shadow-none focus-visible:ring-0 text-foreground"
               />
             </div>
-            <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} className="w-full sm:w-auto">
-              <Button type="submit" size="lg" className="w-full sm:w-auto mt-2 sm:mt-0 px-6 h-12 font-semibold">
+            <motion.div
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              className="w-full sm:w-auto"
+            >
+              <Button
+                type="submit"
+                size="lg"
+                className="w-full sm:w-auto mt-2 sm:mt-0 px-6 h-12 font-semibold"
+              >
                 Find Jobs
               </Button>
             </motion.div>
@@ -183,11 +194,16 @@ export function HomePage() {
             </Link>
             <span className="text-white/50">•</span>
             <Link
-              to={isRecruiter ? "/dashboard/recruiter/jobs/new" : (hp.hero.secondaryCtaUrl || "/signup")}
+              to={
+                isRecruiter ? "/dashboard/recruiter/jobs/new" : hp.hero.secondaryCtaUrl || "/signup"
+              }
               className="text-brand font-semibold hover:text-brand-hover inline-flex items-center gap-1 group"
             >
               {hp.hero.secondaryCtaText || "Post a job opening"}
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+              <ArrowRight
+                className="h-4 w-4 transition-transform group-hover:translate-x-1"
+                aria-hidden="true"
+              />
             </Link>
           </motion.div>
         </div>
@@ -195,9 +211,14 @@ export function HomePage() {
 
       {/* Live Statistics Section */}
       {hp.hero.showLiveCounter && (
-        <section aria-labelledby="live-stats-heading" className="border-b border-border bg-surface py-10">
+        <section
+          aria-labelledby="live-stats-heading"
+          className="border-b border-border bg-surface py-10"
+        >
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
-            <h2 id="live-stats-heading" className="sr-only">Platform Statistics</h2>
+            <h2 id="live-stats-heading" className="sr-only">
+              Platform Statistics
+            </h2>
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
               <motion.div
                 whileHover={{ y: -3, transition: transitions.springSmooth }}
@@ -207,7 +228,9 @@ export function HomePage() {
                   <Briefcase className="h-6 w-6" aria-hidden="true" />
                 </span>
                 <div>
-                  <p className="text-xs uppercase tracking-wider font-semibold text-muted-foreground">Active Jobs</p>
+                  <p className="text-xs uppercase tracking-wider font-semibold text-muted-foreground">
+                    Active Jobs
+                  </p>
                   {statsLoading ? (
                     <Skeleton className="h-8 w-20 mt-1" />
                   ) : (
@@ -226,7 +249,9 @@ export function HomePage() {
                   <Building2 className="h-6 w-6" aria-hidden="true" />
                 </span>
                 <div>
-                  <p className="text-xs uppercase tracking-wider font-semibold text-muted-foreground">Approved Companies</p>
+                  <p className="text-xs uppercase tracking-wider font-semibold text-muted-foreground">
+                    Approved Companies
+                  </p>
                   {statsLoading ? (
                     <Skeleton className="h-8 w-20 mt-1" />
                   ) : (
@@ -245,7 +270,9 @@ export function HomePage() {
                   <Users2 className="h-6 w-6" aria-hidden="true" />
                 </span>
                 <div>
-                  <p className="text-xs uppercase tracking-wider font-semibold text-muted-foreground">Job Seekers</p>
+                  <p className="text-xs uppercase tracking-wider font-semibold text-muted-foreground">
+                    Job Seekers
+                  </p>
                   {statsLoading ? (
                     <Skeleton className="h-8 w-20 mt-1" />
                   ) : (
@@ -272,9 +299,15 @@ export function HomePage() {
                 {hp.featuredCategoriesSection.subheading}
               </p>
             </div>
-            <Link to="/jobs" className="text-sm font-semibold text-brand hover:text-brand-hover inline-flex items-center gap-1 group">
+            <Link
+              to="/jobs"
+              className="text-sm font-semibold text-brand hover:text-brand-hover inline-flex items-center gap-1 group"
+            >
               Browse all categories
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+              <ArrowRight
+                className="h-4 w-4 transition-transform group-hover:translate-x-1"
+                aria-hidden="true"
+              />
             </Link>
           </div>
 
@@ -301,21 +334,32 @@ export function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div>
-              <span className="text-xs uppercase tracking-wider font-semibold text-brand">Handpicked Opportunities</span>
+              <span className="text-xs uppercase tracking-wider font-semibold text-brand">
+                Handpicked Opportunities
+              </span>
               <h2 className="mt-1 font-heading text-2xl font-bold text-foreground sm:text-3xl">
                 Featured job openings
               </h2>
             </div>
-            <Link to="/jobs" className="text-sm font-semibold text-brand hover:text-brand-hover inline-flex items-center gap-1 group">
+            <Link
+              to="/jobs"
+              className="text-sm font-semibold text-brand hover:text-brand-hover inline-flex items-center gap-1 group"
+            >
               View all jobs
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+              <ArrowRight
+                className="h-4 w-4 transition-transform group-hover:translate-x-1"
+                aria-hidden="true"
+              />
             </Link>
           </div>
 
           {jobsLoading ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {Array.from({ length: 6 }).map((_, i) => (
-                <div key={i} className="h-48 rounded-xl border border-border bg-surface p-5 space-y-4">
+                <div
+                  key={i}
+                  className="h-48 rounded-xl border border-border bg-surface p-5 space-y-4"
+                >
                   <div className="flex gap-3">
                     <Skeleton className="h-10 w-10 rounded-lg" />
                     <div className="space-y-2 flex-1">
@@ -342,7 +386,10 @@ export function HomePage() {
             </motion.div>
           ) : (
             <div className="rounded-xl border border-border bg-surface p-12 text-center max-w-md mx-auto">
-              <Briefcase className="h-10 w-10 text-muted-foreground mx-auto mb-3" aria-hidden="true" />
+              <Briefcase
+                className="h-10 w-10 text-muted-foreground mx-auto mb-3"
+                aria-hidden="true"
+              />
               <h3 className="font-heading font-semibold text-foreground">No active jobs yet</h3>
               <p className="mt-1 text-sm text-muted-foreground">
                 Recruiters are onboarding. Be the first to publish a job!
@@ -361,13 +408,13 @@ export function HomePage() {
       {hp.featuresSection.visible && (
         <section className="py-20 mx-auto max-w-7xl px-4 sm:px-6">
           <div className="text-center max-w-2xl mx-auto mb-16">
-            <span className="text-xs uppercase tracking-wider font-semibold text-brand">Why Choose {content.general.siteName}</span>
+            <span className="text-xs uppercase tracking-wider font-semibold text-brand">
+              Why Choose {content.general.siteName}
+            </span>
             <h2 className="mt-2 font-heading text-3xl font-bold text-foreground">
               {hp.featuresSection.heading}
             </h2>
-            <p className="mt-3 text-muted-foreground">
-              {hp.featuresSection.subheading}
-            </p>
+            <p className="mt-3 text-muted-foreground">{hp.featuresSection.subheading}</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -380,7 +427,8 @@ export function HomePage() {
               </span>
               <h3 className="font-heading text-lg font-semibold text-foreground">Smart Search</h3>
               <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
-                Filter with pinpoint accuracy by location, remote policy, technology stack, and salary requirements.
+                Filter with pinpoint accuracy by location, remote policy, technology stack, and
+                salary requirements.
               </p>
             </motion.div>
 
@@ -391,9 +439,12 @@ export function HomePage() {
               <span className="flex h-12 w-12 items-center justify-center rounded-lg bg-accent-soft text-accent mb-5">
                 <LineChart className="h-6 w-6" aria-hidden="true" />
               </span>
-              <h3 className="font-heading text-lg font-semibold text-foreground">Salary Insights</h3>
+              <h3 className="font-heading text-lg font-semibold text-foreground">
+                Salary Insights
+              </h3>
               <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
-                Transparent compensation bands on listings empower fair negotiations and confident career choices.
+                Transparent compensation bands on listings empower fair negotiations and confident
+                career choices.
               </p>
             </motion.div>
 
@@ -404,9 +455,12 @@ export function HomePage() {
               <span className="flex h-12 w-12 items-center justify-center rounded-lg bg-info-soft text-info mb-5">
                 <Building2 className="h-6 w-6" aria-hidden="true" />
               </span>
-              <h3 className="font-heading text-lg font-semibold text-foreground">Verified Companies</h3>
+              <h3 className="font-heading text-lg font-semibold text-foreground">
+                Verified Companies
+              </h3>
               <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
-                Every employer profile undergoes administrative verification before listings can be published.
+                Every employer profile undergoes administrative verification before listings can be
+                published.
               </p>
             </motion.div>
 
@@ -417,9 +471,12 @@ export function HomePage() {
               <span className="flex h-12 w-12 items-center justify-center rounded-lg bg-success-soft text-success mb-5">
                 <FileCheck2 className="h-6 w-6" aria-hidden="true" />
               </span>
-              <h3 className="font-heading text-lg font-semibold text-foreground">Secure Profiles</h3>
+              <h3 className="font-heading text-lg font-semibold text-foreground">
+                Secure Profiles
+              </h3>
               <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
-                Private resume storage with restricted authorized access ensures complete data confidentiality.
+                Private resume storage with restricted authorized access ensures complete data
+                confidentiality.
               </p>
             </motion.div>
           </div>
@@ -454,9 +511,7 @@ export function HomePage() {
               <h2 className="font-heading text-3xl font-bold text-foreground">
                 {hp.howItWorksSection.heading}
               </h2>
-              <p className="mt-3 text-muted-foreground">
-                {hp.howItWorksSection.subheading}
-              </p>
+              <p className="mt-3 text-muted-foreground">{hp.howItWorksSection.subheading}</p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
@@ -465,20 +520,42 @@ export function HomePage() {
                 whileHover={{ y: -3, transition: transitions.springSmooth }}
                 className="rounded-2xl border border-border bg-surface/90 p-8 shadow-card backdrop-blur-sm"
               >
-                <span className="text-xs font-semibold uppercase tracking-wider text-brand">For Job Seekers</span>
-                <h3 className="mt-2 font-heading text-xl font-bold text-foreground">Land your dream role</h3>
+                <span className="text-xs font-semibold uppercase tracking-wider text-brand">
+                  For Job Seekers
+                </span>
+                <h3 className="mt-2 font-heading text-xl font-bold text-foreground">
+                  Land your dream role
+                </h3>
                 <ul className="mt-6 space-y-4 text-sm text-muted-foreground">
                   <li className="flex items-start gap-3">
-                    <CheckCircle2 className="h-5 w-5 text-success shrink-0 mt-0.5" aria-hidden="true" />
-                    <span><strong>Build your profile:</strong> Add your skills, work experience, and upload a verified PDF resume.</span>
+                    <CheckCircle2
+                      className="h-5 w-5 text-success shrink-0 mt-0.5"
+                      aria-hidden="true"
+                    />
+                    <span>
+                      <strong>Build your profile:</strong> Add your skills, work experience, and
+                      upload a verified PDF resume.
+                    </span>
                   </li>
                   <li className="flex items-start gap-3">
-                    <CheckCircle2 className="h-5 w-5 text-success shrink-0 mt-0.5" aria-hidden="true" />
-                    <span><strong>Filter & Save:</strong> Discover opportunities matching your salary and remote preferences.</span>
+                    <CheckCircle2
+                      className="h-5 w-5 text-success shrink-0 mt-0.5"
+                      aria-hidden="true"
+                    />
+                    <span>
+                      <strong>Filter & Save:</strong> Discover opportunities matching your salary
+                      and remote preferences.
+                    </span>
                   </li>
                   <li className="flex items-start gap-3">
-                    <CheckCircle2 className="h-5 w-5 text-success shrink-0 mt-0.5" aria-hidden="true" />
-                    <span><strong>Apply with confidence:</strong> Direct delivery to verified hiring teams with instant status updates.</span>
+                    <CheckCircle2
+                      className="h-5 w-5 text-success shrink-0 mt-0.5"
+                      aria-hidden="true"
+                    />
+                    <span>
+                      <strong>Apply with confidence:</strong> Direct delivery to verified hiring
+                      teams with instant status updates.
+                    </span>
                   </li>
                 </ul>
                 <div className="mt-8">
@@ -493,25 +570,49 @@ export function HomePage() {
                 whileHover={{ y: -3, transition: transitions.springSmooth }}
                 className="rounded-2xl border border-border bg-surface/90 p-8 shadow-card backdrop-blur-sm"
               >
-                <span className="text-xs font-semibold uppercase tracking-wider text-accent">For Recruiters</span>
-                <h3 className="mt-2 font-heading text-xl font-bold text-foreground">Hire qualified talent</h3>
+                <span className="text-xs font-semibold uppercase tracking-wider text-accent">
+                  For Recruiters
+                </span>
+                <h3 className="mt-2 font-heading text-xl font-bold text-foreground">
+                  Hire qualified talent
+                </h3>
                 <ul className="mt-6 space-y-4 text-sm text-muted-foreground">
                   <li className="flex items-start gap-3">
-                    <CheckCircle2 className="h-5 w-5 text-accent shrink-0 mt-0.5" aria-hidden="true" />
-                    <span><strong>Register Company:</strong> Submit your organization details for fast moderation approval.</span>
+                    <CheckCircle2
+                      className="h-5 w-5 text-accent shrink-0 mt-0.5"
+                      aria-hidden="true"
+                    />
+                    <span>
+                      <strong>Register Company:</strong> Submit your organization details for fast
+                      moderation approval.
+                    </span>
                   </li>
                   <li className="flex items-start gap-3">
-                    <CheckCircle2 className="h-5 w-5 text-accent shrink-0 mt-0.5" aria-hidden="true" />
-                    <span><strong>Publish Openings:</strong> Post structured job descriptions with required skills and salary terms.</span>
+                    <CheckCircle2
+                      className="h-5 w-5 text-accent shrink-0 mt-0.5"
+                      aria-hidden="true"
+                    />
+                    <span>
+                      <strong>Publish Openings:</strong> Post structured job descriptions with
+                      required skills and salary terms.
+                    </span>
                   </li>
                   <li className="flex items-start gap-3">
-                    <CheckCircle2 className="h-5 w-5 text-accent shrink-0 mt-0.5" aria-hidden="true" />
-                    <span><strong>Review & Track:</strong> Evaluate applicant resumes and manage hiring pipelines seamlessly.</span>
+                    <CheckCircle2
+                      className="h-5 w-5 text-accent shrink-0 mt-0.5"
+                      aria-hidden="true"
+                    />
+                    <span>
+                      <strong>Review & Track:</strong> Evaluate applicant resumes and manage hiring
+                      pipelines seamlessly.
+                    </span>
                   </li>
                 </ul>
                 <div className="mt-8">
                   <Link to="/signup">
-                    <Button variant="outline" className="w-full">Register as Recruiter</Button>
+                    <Button variant="outline" className="w-full">
+                      Register as Recruiter
+                    </Button>
                   </Link>
                 </div>
               </motion.div>
@@ -528,13 +629,9 @@ export function HomePage() {
               <div className="inline-flex items-center gap-1.5 rounded-full bg-brand-soft px-3 py-1 text-xs font-semibold text-brand-text mb-3">
                 <HelpCircle className="h-3.5 w-3.5" /> FAQ
               </div>
-              <h2 className="font-heading text-3xl font-bold text-foreground">
-                {hp.faq.title}
-              </h2>
+              <h2 className="font-heading text-3xl font-bold text-foreground">{hp.faq.title}</h2>
               {hp.faq.subtitle && (
-                <p className="mt-2 text-muted-foreground text-sm sm:text-base">
-                  {hp.faq.subtitle}
-                </p>
+                <p className="mt-2 text-muted-foreground text-sm sm:text-base">{hp.faq.subtitle}</p>
               )}
             </div>
 
@@ -603,14 +700,21 @@ export function HomePage() {
             <div className="mt-8 flex flex-wrap justify-center gap-4">
               <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }}>
                 <Link to={hp.ctaBanner.buttonUrl || "/signup"}>
-                  <Button size="lg" className="bg-surface text-foreground hover:bg-surface-muted font-bold shadow-md">
+                  <Button
+                    size="lg"
+                    className="bg-surface text-foreground hover:bg-surface-muted font-bold shadow-md"
+                  >
                     {hp.ctaBanner.buttonText || "Get Started Free"}
                   </Button>
                 </Link>
               </motion.div>
               <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }}>
                 <Link to="/jobs">
-                  <Button size="lg" variant="outline" className="border-brand-foreground/30 text-brand-foreground hover:bg-brand-hover">
+                  <Button
+                    size="lg"
+                    variant="outline"
+                    className="border-brand-foreground/30 text-brand-foreground hover:bg-brand-hover"
+                  >
                     Explore Jobs
                   </Button>
                 </Link>

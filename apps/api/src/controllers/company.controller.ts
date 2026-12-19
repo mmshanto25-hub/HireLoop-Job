@@ -1,9 +1,5 @@
 import type { Request, Response } from "express";
-import {
-  createCompanySchema,
-  updateCompanySchema,
-  reviewCompanySchema,
-} from "@hireloop/shared";
+import { createCompanySchema, updateCompanySchema, reviewCompanySchema } from "@hireloop/shared";
 import { asyncHandler } from "../utils/asyncHandler.js";
 import { sendSuccess } from "../utils/response.js";
 import { AppError } from "../utils/AppError.js";
@@ -95,4 +91,3 @@ export function createCompanyController() {
     }),
   };
 }
-

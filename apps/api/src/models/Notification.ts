@@ -19,4 +19,3 @@ export type NotificationAttributes = InferSchemaType<typeof notificationSchema>;
 export type NotificationDocument = HydratedDocument<NotificationAttributes>;
 
 export const Notification = model<NotificationAttributes>("Notification", notificationSchema);
-

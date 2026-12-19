@@ -99,9 +99,7 @@ export function AdminSiteContentPage() {
       setSuccessMessage("Site content restored to factory defaults!");
       setTimeout(() => setSuccessMessage(null), 5000);
     } catch (err: unknown) {
-      setErrorMessage(
-        err instanceof Error ? err.message : "Failed to reset settings.",
-      );
+      setErrorMessage(err instanceof Error ? err.message : "Failed to reset settings.");
     }
   };
 
@@ -216,9 +214,7 @@ export function AdminSiteContentPage() {
       ...formData,
       footer: {
         ...formData.footer,
-        columns: (formData.footer.columns || []).map((c) =>
-          c.id === colId ? { ...c, title } : c,
-        ),
+        columns: (formData.footer.columns || []).map((c) => (c.id === colId ? { ...c, title } : c)),
       },
     });
   };
@@ -278,9 +274,7 @@ export function AdminSiteContentPage() {
       footer: {
         ...formData.footer,
         columns: formData.footer.columns.map((c) =>
-          c.id === colId
-            ? { ...c, links: c.links.filter((l) => l.id !== linkId) }
-            : c,
+          c.id === colId ? { ...c, links: c.links.filter((l) => l.id !== linkId) } : c,
         ),
       },
     });
@@ -295,7 +289,8 @@ export function AdminSiteContentPage() {
             Site Content & UI Manager
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            Customize branding, announcement banners, navigation, homepage copy, footer links, and SEO in real-time.
+            Customize branding, announcement banners, navigation, homepage copy, footer links, and
+            SEO in real-time.
           </p>
         </div>
 
@@ -653,7 +648,10 @@ export function AdminSiteContentPage() {
                   }
                   className="h-4 w-4 rounded border-border text-brand focus:ring-brand"
                 />
-                <label htmlFor="dismissible-check" className="text-sm font-medium text-foreground cursor-pointer">
+                <label
+                  htmlFor="dismissible-check"
+                  className="text-sm font-medium text-foreground cursor-pointer"
+                >
                   Allow users to dismiss the announcement banner
                 </label>
               </div>
@@ -743,7 +741,10 @@ export function AdminSiteContentPage() {
                   }
                   className="h-4 w-4 rounded border-border text-brand focus:ring-brand"
                 />
-                <label htmlFor="primary-cta-visible" className="text-sm font-medium text-foreground cursor-pointer">
+                <label
+                  htmlFor="primary-cta-visible"
+                  className="text-sm font-medium text-foreground cursor-pointer"
+                >
                   Display Primary CTA Button
                 </label>
               </div>
@@ -774,7 +775,9 @@ export function AdminSiteContentPage() {
                   className="flex flex-col sm:flex-row items-center gap-3 rounded-xl border border-border bg-surface-muted/40 p-3.5"
                 >
                   <div className="w-full sm:w-44">
-                    <label className="text-[11px] font-semibold uppercase text-muted-foreground">Label</label>
+                    <label className="text-[11px] font-semibold uppercase text-muted-foreground">
+                      Label
+                    </label>
                     <Input
                       type="text"
                       value={link.label}
@@ -784,7 +787,9 @@ export function AdminSiteContentPage() {
                   </div>
 
                   <div className="w-full sm:flex-1">
-                    <label className="text-[11px] font-semibold uppercase text-muted-foreground">Path / URL</label>
+                    <label className="text-[11px] font-semibold uppercase text-muted-foreground">
+                      Path / URL
+                    </label>
                     <Input
                       type="text"
                       value={link.path}
@@ -794,11 +799,15 @@ export function AdminSiteContentPage() {
                   </div>
 
                   <div className="w-full sm:w-20">
-                    <label className="text-[11px] font-semibold uppercase text-muted-foreground">Order</label>
+                    <label className="text-[11px] font-semibold uppercase text-muted-foreground">
+                      Order
+                    </label>
                     <Input
                       type="number"
                       value={link.order}
-                      onChange={(e) => handleUpdateNavLink(link.id, { order: Number(e.target.value) })}
+                      onChange={(e) =>
+                        handleUpdateNavLink(link.id, { order: Number(e.target.value) })
+                      }
                       className="mt-1"
                     />
                   </div>
@@ -808,7 +817,9 @@ export function AdminSiteContentPage() {
                       <input
                         type="checkbox"
                         checked={link.visible}
-                        onChange={(e) => handleUpdateNavLink(link.id, { visible: e.target.checked })}
+                        onChange={(e) =>
+                          handleUpdateNavLink(link.id, { visible: e.target.checked })
+                        }
                         className="h-4 w-4 rounded border-border text-brand focus:ring-brand"
                       />
                       Visible
@@ -818,7 +829,9 @@ export function AdminSiteContentPage() {
                       <input
                         type="checkbox"
                         checked={link.isExternal}
-                        onChange={(e) => handleUpdateNavLink(link.id, { isExternal: e.target.checked })}
+                        onChange={(e) =>
+                          handleUpdateNavLink(link.id, { isExternal: e.target.checked })
+                        }
                         className="h-4 w-4 rounded border-border text-brand focus:ring-brand"
                       />
                       External
@@ -994,8 +1007,12 @@ export function AdminSiteContentPage() {
                   }
                   className="h-4 w-4 rounded border-border text-brand focus:ring-brand"
                 />
-                <label htmlFor="live-counter-check" className="text-sm font-medium text-foreground cursor-pointer">
-                  Display live platform statistics counter (Active Jobs, Approved Companies, Job Seekers)
+                <label
+                  htmlFor="live-counter-check"
+                  className="text-sm font-medium text-foreground cursor-pointer"
+                >
+                  Display live platform statistics counter (Active Jobs, Approved Companies, Job
+                  Seekers)
                 </label>
               </div>
             </div>
@@ -1365,14 +1382,18 @@ export function AdminSiteContentPage() {
                         <Input
                           type="text"
                           value={link.label}
-                          onChange={(e) => handleUpdateFooterLink(col.id, link.id, { label: e.target.value })}
+                          onChange={(e) =>
+                            handleUpdateFooterLink(col.id, link.id, { label: e.target.value })
+                          }
                           className="h-7 text-xs flex-1"
                           placeholder="Label"
                         />
                         <Input
                           type="text"
                           value={link.url}
-                          onChange={(e) => handleUpdateFooterLink(col.id, link.id, { url: e.target.value })}
+                          onChange={(e) =>
+                            handleUpdateFooterLink(col.id, link.id, { url: e.target.value })
+                          }
                           className="h-7 text-xs flex-1"
                           placeholder="/path"
                         />
@@ -1490,7 +1511,9 @@ export function AdminSiteContentPage() {
         >
           <div className="space-y-4 pt-2">
             <p className="text-sm text-muted-foreground">
-              Are you sure you want to restore all website content, announcement banners, navigation links, and copy back to their original factory defaults? Any custom modifications will be replaced.
+              Are you sure you want to restore all website content, announcement banners, navigation
+              links, and copy back to their original factory defaults? Any custom modifications will
+              be replaced.
             </p>
 
             <div className="flex justify-end gap-3 pt-4 border-t border-border">

@@ -29,7 +29,8 @@ export function ProfileRedirect() {
   if (isPending) return <Skeleton className="m-10 h-40" />;
   if (!user) return <Navigate to="/login" replace />;
   if (user.roles.includes("admin")) return <Navigate to="/dashboard/admin/profile" replace />;
-  if (user.roles.includes("recruiter")) return <Navigate to="/dashboard/recruiter/profile" replace />;
+  if (user.roles.includes("recruiter"))
+    return <Navigate to="/dashboard/recruiter/profile" replace />;
   return <Navigate to="/dashboard/seeker/settings" replace />;
 }
 
@@ -91,9 +92,7 @@ export function SeekerDashboardPlaceholder() {
               <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400">
                 <Bookmark className="h-5 w-5" aria-hidden="true" />
               </span>
-              <h2 className="font-heading text-lg font-semibold text-foreground">
-                Saved Jobs
-              </h2>
+              <h2 className="font-heading text-lg font-semibold text-foreground">Saved Jobs</h2>
             </div>
             <p className="text-sm text-muted-foreground mb-4">
               Review bookmarked positions and submit your application when you're ready.
@@ -132,7 +131,6 @@ export function SeekerDashboardPlaceholder() {
 }
 
 export function RecruiterDashboardPlaceholder() {
-
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
@@ -167,9 +165,7 @@ export function RecruiterDashboardPlaceholder() {
               <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-brand-soft text-brand-text">
                 <Briefcase className="h-5 w-5" aria-hidden="true" />
               </span>
-              <h2 className="font-heading text-lg font-semibold text-foreground">
-                Job Listings
-              </h2>
+              <h2 className="font-heading text-lg font-semibold text-foreground">Job Listings</h2>
             </div>
             <p className="text-sm text-muted-foreground mb-4">
               Draft, publish, edit, or close job openings. Monitor active listings quota.
@@ -233,7 +229,8 @@ export function AdminDashboardPlaceholder() {
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
       <h1 className="font-heading text-2xl font-bold text-foreground">Admin Moderation</h1>
       <p className="mt-1 text-sm text-muted-foreground">
-        Platform user management and company review workflows. Full dashboard views expand in Phase 6.
+        Platform user management and company review workflows. Full dashboard views expand in Phase
+        6.
       </p>
     </div>
   );

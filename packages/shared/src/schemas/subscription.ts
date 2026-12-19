@@ -1,19 +1,19 @@
 /**
  * Zod schemas for subscription‑related data shared across the monorepo.
  */
-import { z } from 'zod';
+import { z } from "zod";
 
 // Schema for creating a subscription (checkout) – only planId is required from client.
 export const CreateSubscriptionSchema = z.object({
-  planId: z.enum(['free', 'starter', 'pro'] as const),
+  planId: z.enum(["free", "starter", "pro"] as const),
 });
 
 // Schema for a Plan definition (returned from API).
 export const PlanSchema = z.object({
-  id: z.enum(['free', 'starter', 'pro'] as const),
+  id: z.enum(["free", "starter", "pro"] as const),
   name: z.string(),
   priceCents: z.number().int().nonnegative(),
-  interval: z.enum(['monthly', 'yearly'] as const),
+  interval: z.enum(["monthly", "yearly"] as const),
   description: z.string().optional(),
   limits: z.object({
     maxApplicationsPerMonth: z.number().int().nonnegative(),
@@ -26,15 +26,15 @@ export const PlanSchema = z.object({
 export const SubscriptionSchema = z.object({
   id: z.string(),
   userId: z.string(),
-  planId: z.enum(['free', 'starter', 'pro'] as const),
+  planId: z.enum(["free", "starter", "pro"] as const),
   status: z.enum([
-    'active',
-    'canceled',
-    'incomplete',
-    'incomplete_expired',
-    'trialing',
-    'past_due',
-    'unpaid',
+    "active",
+    "canceled",
+    "incomplete",
+    "incomplete_expired",
+    "trialing",
+    "past_due",
+    "unpaid",
   ] as const),
   currentPeriodEnd: z.number().int(),
   stripeSubscriptionId: z.string().optional(),

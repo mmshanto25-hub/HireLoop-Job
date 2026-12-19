@@ -1,12 +1,5 @@
 import { Link } from "react-router-dom";
-import {
-  Users,
-  Eye,
-  Percent,
-  Timer,
-  ArrowLeft,
-  Briefcase,
-} from "lucide-react";
+import { Users, Eye, Percent, Timer, ArrowLeft, Briefcase } from "lucide-react";
 import { useRecruiterAnalytics } from "@/features/dashboard/hooks";
 import { StatCard } from "@/components/ui/StatCard";
 import { Skeleton } from "@/components/ui/Skeleton";
@@ -174,9 +167,7 @@ export function RecruiterAnalyticsPage() {
         <h2 className="font-heading text-lg font-semibold text-foreground mb-1">
           Job Listing Performance Breakdown
         </h2>
-        <p className="text-xs text-muted-foreground mb-4">
-          Detailed metrics per posted position
-        </p>
+        <p className="text-xs text-muted-foreground mb-4">Detailed metrics per posted position</p>
 
         {jobPerformance.length === 0 ? (
           <div className="text-center py-8 text-sm text-muted-foreground">
@@ -213,8 +204,12 @@ export function RecruiterAnalyticsPage() {
                       </Badge>
                     </td>
                     <td className="py-3 text-right text-muted-foreground">{job.views}</td>
-                    <td className="py-3 text-right font-medium text-foreground">{job.applications}</td>
-                    <td className="py-3 text-right text-brand font-semibold">{job.conversionRate}%</td>
+                    <td className="py-3 text-right font-medium text-foreground">
+                      {job.applications}
+                    </td>
+                    <td className="py-3 text-right text-brand font-semibold">
+                      {job.conversionRate}%
+                    </td>
                     <td className="py-3 text-right text-purple-600 dark:text-purple-400 font-medium">
                       {job.shortlisted}
                     </td>
@@ -231,4 +226,3 @@ export function RecruiterAnalyticsPage() {
     </div>
   );
 }
-

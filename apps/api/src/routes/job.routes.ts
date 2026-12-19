@@ -13,7 +13,12 @@ export function createJobRouter(deps: { env: Env; logger?: Logger }): Router {
   const appCtrl = createApplicationController({ env: deps.env, logger });
 
   // Recruiter job operations (must come before /:slugOrId so "recruiter" is not matched as a slug/id)
-  router.get("/recruiter/mine", requireAuth(deps.env), requireRole("recruiter", "admin"), c.listMine);
+  router.get(
+    "/recruiter/mine",
+    requireAuth(deps.env),
+    requireRole("recruiter", "admin"),
+    c.listMine,
+  );
   router.post(
     "/",
     requireAuth(deps.env),
@@ -28,7 +33,12 @@ export function createJobRouter(deps: { env: Env; logger?: Logger }): Router {
     cloudinaryLogoUpload,
     c.update,
   );
-  router.post("/:jobId/publish", requireAuth(deps.env), requireRole("recruiter", "admin"), c.publish);
+  router.post(
+    "/:jobId/publish",
+    requireAuth(deps.env),
+    requireRole("recruiter", "admin"),
+    c.publish,
+  );
   router.post("/:jobId/close", requireAuth(deps.env), requireRole("recruiter", "admin"), c.close);
   router.post("/:jobId/reopen", requireAuth(deps.env), requireRole("recruiter", "admin"), c.reopen);
   router.delete("/:jobId", requireAuth(deps.env), requireRole("recruiter", "admin"), c.deleteJob);

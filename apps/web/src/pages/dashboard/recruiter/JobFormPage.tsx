@@ -16,12 +16,7 @@ import { Input, Textarea, Select } from "@/components/ui/Input";
 import { Checkbox } from "@/components/ui/Checkbox";
 import { FormField } from "@/components/ui/FormField";
 import { Avatar } from "@/components/ui/Avatar";
-import {
-  useCreateJob,
-  useUpdateJob,
-  usePublishJob,
-  useJob,
-} from "@/features/jobs/hooks";
+import { useCreateJob, useUpdateJob, usePublishJob, useJob } from "@/features/jobs/hooks";
 import { useMyCompany } from "@/features/companies/hooks";
 import { ApiClientError } from "@/lib/api";
 
@@ -373,10 +368,7 @@ export function JobFormPage() {
               error={errors.deadline?.message}
               hint="After this date, candidates will not be able to submit new applications."
             >
-              <Input
-                type="date"
-                {...register("deadline")}
-              />
+              <Input type="date" {...register("deadline")} />
             </FormField>
           </div>
         </div>
@@ -453,7 +445,9 @@ export function JobFormPage() {
             type="button"
             size="lg"
             onClick={handleSubmit((data) => handleSave(data, true))}
-            disabled={createMutation.isPending || updateMutation.isPending || publishMutation.isPending}
+            disabled={
+              createMutation.isPending || updateMutation.isPending || publishMutation.isPending
+            }
           >
             {isEditing ? "Save & Publish" : "Publish Job Listing"}
           </Button>

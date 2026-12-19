@@ -56,10 +56,7 @@ export function isValidImageSignature(buffer: Buffer, mimetype: string): boolean
     return true;
   }
   // WebP: RIFF ... WEBP
-  if (
-    buffer.toString("ascii", 0, 4) === "RIFF" &&
-    buffer.toString("ascii", 8, 12) === "WEBP"
-  ) {
+  if (buffer.toString("ascii", 0, 4) === "RIFF" && buffer.toString("ascii", 8, 12) === "WEBP") {
     return true;
   }
   // SVG (XML or svg tag text)
@@ -277,4 +274,3 @@ export async function deletePublicImage(objectKey: string): Promise<void> {
     if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
   }
 }
-

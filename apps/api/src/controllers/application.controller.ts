@@ -1,8 +1,5 @@
 import type { Request, Response } from "express";
-import {
-  createApplicationSchema,
-  updateApplicationStatusSchema,
-} from "@hireloop/shared";
+import { createApplicationSchema, updateApplicationStatusSchema } from "@hireloop/shared";
 import { asyncHandler } from "../utils/asyncHandler.js";
 import { sendSuccess } from "../utils/response.js";
 import { AppError } from "../utils/AppError.js";
@@ -15,11 +12,7 @@ import type { Logger } from "../utils/logger.js";
 export function createApplicationController(deps: { env: Env; logger: Logger }) {
   const notificationService = createNotificationService();
   const emailSender = createEmailSender(deps.env, deps.logger);
-  const service = createApplicationService(
-    notificationService,
-    emailSender,
-    deps.logger,
-  );
+  const service = createApplicationService(notificationService, emailSender, deps.logger);
 
   return {
     apply: asyncHandler(async (req: Request, res: Response) => {
@@ -66,12 +59,7 @@ export function createApplicationController(deps: { env: Env; logger: Logger }) 
       const userRoles = req.auth?.user.roles ?? [];
       const statusFilter = req.query.status ? String(req.query.status) : undefined;
 
-      const result = await service.listJobApplicants(
-        recruiterId,
-        userRoles,
-        jobId,
-        statusFilter,
-      );
+      const result = await service.listJobApplicants(recruiterId, userRoles, jobId, statusFilter);
 
       sendSuccess(res, result);
     }),
@@ -122,4 +110,3 @@ export function createApplicationController(deps: { env: Env; logger: Logger }) 
     }),
   };
 }
-

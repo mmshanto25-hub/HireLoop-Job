@@ -36,4 +36,3 @@ export const companiesApi = {
     return apiUpload<{ logoUrl: string }>(`/companies/${companyId}/logo`, formData);
   },
 };
-

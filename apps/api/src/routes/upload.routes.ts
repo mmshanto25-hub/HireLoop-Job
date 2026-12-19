@@ -18,4 +18,3 @@ export function createUploadRouter(): Router {
 
   return router;
 }
-

@@ -19,6 +19,7 @@ import {
   SavedJobModel,
   SeekerProfileModel,
   AuditLogModel,
+  OpenSourceWorkModel,
 } from "../models/index.js";
 
 vi.mock("../models/index.js", () => ({
@@ -53,6 +54,9 @@ vi.mock("../models/index.js", () => ({
   SeekerProfileModel: {
     findOne: vi.fn(),
   },
+  OpenSourceWorkModel: {
+    countDocuments: vi.fn(),
+  },
   AuditLogModel: {
     create: vi.fn(),
   },
@@ -69,8 +73,11 @@ describe("Phase 6: Dashboard & Analytics Unit Tests", () => {
       vi.mocked(ApplicationModel.countDocuments).mockResolvedValueOnce(3 as any); // applicationsCount
       vi.mocked(ApplicationModel.countDocuments).mockResolvedValueOnce(1 as any); // interviewsCount
       vi.mocked(ApplicationModel.countDocuments).mockResolvedValueOnce(0 as any); // offersCount
+      vi.mocked(OpenSourceWorkModel.countDocuments).mockResolvedValue(2 as any);
       vi.mocked(SeekerProfileModel.findOne).mockReturnValue({
-        lean: vi.fn().mockResolvedValue({ profileCompleteness: 85, skills: ["React", "TypeScript"] }),
+        lean: vi
+          .fn()
+          .mockResolvedValue({ profileCompleteness: 85, skills: ["React", "TypeScript"] }),
       } as any);
       vi.mocked(ApplicationModel.find).mockReturnValue({
         sort: vi.fn().mockReturnValue({
@@ -79,7 +86,14 @@ describe("Phase 6: Dashboard & Analytics Unit Tests", () => {
               lean: vi.fn().mockResolvedValue([
                 {
                   _id: "app1",
-                  jobId: { _id: "job1", title: "Frontend Eng", companyId: "comp1", city: "NY", country: "USA", isRemote: true },
+                  jobId: {
+                    _id: "job1",
+                    title: "Frontend Eng",
+                    companyId: "comp1",
+                    city: "NY",
+                    country: "USA",
+                    isRemote: true,
+                  },
                   status: "applied",
                   interviewAt: null,
                   createdAt: new Date("2026-05-01"),
@@ -89,7 +103,9 @@ describe("Phase 6: Dashboard & Analytics Unit Tests", () => {
           }),
         }),
       } as any);
-      vi.mocked(ApplicationModel.aggregate).mockResolvedValue([{ _id: "applied", count: 3 }] as any);
+      vi.mocked(ApplicationModel.aggregate).mockResolvedValue([
+        { _id: "applied", count: 3 },
+      ] as any);
       vi.mocked(CompanyModel.find).mockReturnValue({
         select: vi.fn().mockReturnValue({
           lean: vi.fn().mockResolvedValue([{ _id: "comp1", name: "TechCorp", slug: "techcorp" }]),
@@ -110,6 +126,11 @@ describe("Phase 6: Dashboard & Analytics Unit Tests", () => {
       expect(res.savedJobsCount).toBe(5);
       expect(res.applicationsCount).toBe(3);
       expect(res.interviewsCount).toBe(1);
+      expect(res.openSourceWorksCount).toBe(2);
+      expect(OpenSourceWorkModel.countDocuments).toHaveBeenCalledWith({
+        creatorId: "seeker123",
+        $or: [{ status: "published" }, { status: { $exists: false } }],
+      });
       expect(res.profileCompleteness).toBe(85);
       expect(res.statusCounts.applied).toBe(3);
       expect(res.recentApplications).toHaveLength(1);
@@ -285,7 +306,9 @@ describe("Phase 6: Dashboard & Analytics Unit Tests", () => {
 
     it("generates CSV format for admin payments export", async () => {
       const csv = await exportAdminPaymentsCsv();
-      expect(csv).toContain("Payment ID,User ID,User Email,Plan Name,Amount,Currency,Status,Created At");
+      expect(csv).toContain(
+        "Payment ID,User ID,User Email,Plan Name,Amount,Currency,Status,Created At",
+      );
     });
   });
 });

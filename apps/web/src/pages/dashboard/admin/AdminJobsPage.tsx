@@ -1,16 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import {
-  Search,
-  Star,
-  Trash2,
-  ArrowLeft,
-} from "lucide-react";
-import {
-  useAdminJobs,
-  useToggleJobFeatured,
-  useDeleteJobAdmin,
-} from "@/features/admin/hooks";
+import { Search, Star, Trash2, ArrowLeft } from "lucide-react";
+import { useAdminJobs, useToggleJobFeatured, useDeleteJobAdmin } from "@/features/admin/hooks";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
@@ -63,7 +54,8 @@ export function AdminJobsPage() {
             </h1>
           </div>
           <p className="text-sm text-muted-foreground">
-            Feature prominent positions, review listings, or administratively close policy-violating roles.
+            Feature prominent positions, review listings, or administratively close policy-violating
+            roles.
           </p>
         </div>
       </div>
@@ -138,7 +130,10 @@ export function AdminJobsPage() {
                   <tr key={job.id} className="hover:bg-surface-muted/40 transition-colors">
                     <td className="py-3 px-4">
                       <div className="font-semibold text-foreground flex items-center gap-2">
-                        <Link to={`/jobs/${job.slug}`} className="hover:text-brand transition-colors">
+                        <Link
+                          to={`/jobs/${job.slug}`}
+                          className="hover:text-brand transition-colors"
+                        >
                           {job.title}
                         </Link>
                         {job.isFeatured && (
@@ -186,7 +181,9 @@ export function AdminJobsPage() {
                           disabled={toggleFeaturedMutation.isPending}
                           title={job.isFeatured ? "Remove featured status" : "Feature listing"}
                         >
-                          <Star className={`h-3.5 w-3.5 mr-1 ${job.isFeatured ? "fill-current" : ""}`} />
+                          <Star
+                            className={`h-3.5 w-3.5 mr-1 ${job.isFeatured ? "fill-current" : ""}`}
+                          />
                           {job.isFeatured ? "Unfeature" : "Feature"}
                         </Button>
 
@@ -273,4 +270,3 @@ export function AdminJobsPage() {
     </div>
   );
 }
-

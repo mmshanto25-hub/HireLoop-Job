@@ -10,7 +10,13 @@ import { apiRequest } from "@/lib/api";
 export const adminApi = {
   getOverview: () => apiRequest<AdminOverviewStats>("/admin/overview"),
 
-  getUsers: (params?: { q?: string; role?: string; status?: string; page?: number; limit?: number }) => {
+  getUsers: (params?: {
+    q?: string;
+    role?: string;
+    status?: string;
+    page?: number;
+    limit?: number;
+  }) => {
     const sp = new URLSearchParams();
     if (params?.q) sp.set("q", params.q);
     if (params?.role && params.role !== "all") sp.set("role", params.role);
@@ -53,7 +59,13 @@ export const adminApi = {
       body: { status, rejectionReason },
     }),
 
-  getJobs: (params?: { q?: string; category?: string; status?: string; page?: number; limit?: number }) => {
+  getJobs: (params?: {
+    q?: string;
+    category?: string;
+    status?: string;
+    page?: number;
+    limit?: number;
+  }) => {
     const sp = new URLSearchParams();
     if (params?.q) sp.set("q", params.q);
     if (params?.category && params.category !== "all") sp.set("category", params.category);
@@ -84,4 +96,3 @@ export const adminApi = {
 
   exportPaymentsCsvUrl: () => "/api/v1/admin/payments/export",
 };
-

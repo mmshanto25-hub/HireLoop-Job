@@ -75,7 +75,8 @@ export function RecruiterOverviewPage() {
             Recruiter Hub
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            Manage your verified organization, published job openings, and candidate hiring pipeline.
+            Manage your verified organization, published job openings, and candidate hiring
+            pipeline.
           </p>
         </div>
         <div className="flex items-center gap-3">
@@ -137,7 +138,9 @@ export function RecruiterOverviewPage() {
                   {overview.company.status}
                 </Badge>
               ) : (
-                <Badge tone="neutral" size="sm">Not Configured</Badge>
+                <Badge tone="neutral" size="sm">
+                  Not Configured
+                </Badge>
               )}
             </div>
 
@@ -156,7 +159,8 @@ export function RecruiterOverviewPage() {
               <div className="space-y-2">
                 <p className="text-sm font-medium text-foreground">No company profile yet</p>
                 <p className="text-xs text-muted-foreground">
-                  You must register an employer profile before published jobs become visible publicly.
+                  You must register an employer profile before published jobs become visible
+                  publicly.
                 </p>
               </div>
             )}
@@ -288,4 +292,3 @@ export function RecruiterOverviewPage() {
     </div>
   );
 }
-

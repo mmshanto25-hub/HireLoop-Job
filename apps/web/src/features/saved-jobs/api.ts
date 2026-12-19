@@ -2,8 +2,7 @@ import type { SavedJobItem, SavedJobUsage } from "@hireloop/shared";
 import { apiRequest } from "@/lib/api";
 
 export const savedJobsApi = {
-  getSavedJobs: () =>
-    apiRequest<{ items: SavedJobItem[]; usage: SavedJobUsage }>("/saved-jobs"),
+  getSavedJobs: () => apiRequest<{ items: SavedJobItem[]; usage: SavedJobUsage }>("/saved-jobs"),
 
   getSavedJobIds: () => apiRequest<string[]>("/saved-jobs/ids"),
 
@@ -17,4 +16,3 @@ export const savedJobsApi = {
       method: "DELETE",
     }),
 };
-

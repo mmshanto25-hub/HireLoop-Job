@@ -450,7 +450,10 @@ export class ApplicationService {
       }
 
       const seekerProfile = await SeekerProfileModel.findOne({ userId: app.seekerId }).lean();
-      if (!seekerProfile?.resumeObjectKey || seekerProfile.resumeObjectKey === app.resumeObjectKey) {
+      if (
+        !seekerProfile?.resumeObjectKey ||
+        seekerProfile.resumeObjectKey === app.resumeObjectKey
+      ) {
         throw error;
       }
 
@@ -471,4 +474,3 @@ export function createApplicationService(
 ): ApplicationService {
   return new ApplicationService(notificationService, emailSender, logger);
 }
-

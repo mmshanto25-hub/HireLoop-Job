@@ -166,7 +166,8 @@ export function PricingPage() {
             Choose the right plan for your ambitions
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-base text-muted-foreground sm:text-lg">
-            Whether you are advancing your individual career or scaling a high-impact team, HireLoop has the right tools for you.
+            Whether you are advancing your individual career or scaling a high-impact team, HireLoop
+            has the right tools for you.
           </p>
 
           {/* Audience Switcher */}
@@ -297,7 +298,10 @@ export function PricingPage() {
                   </p>
                   <ul className="space-y-3">
                     {plan.features.map((feature) => (
-                      <li key={feature} className="flex items-start gap-2.5 text-sm text-foreground">
+                      <li
+                        key={feature}
+                        className="flex items-start gap-2.5 text-sm text-foreground"
+                      >
                         <Check className="h-4 w-4 shrink-0 text-brand mt-0.5" />
                         <span>{feature}</span>
                       </li>
@@ -314,9 +318,12 @@ export function PricingPage() {
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-brand-soft text-brand-text mb-3">
             <Zap className="h-6 w-6" />
           </div>
-          <h3 className="text-lg font-bold text-foreground">Need a custom plan or higher hiring volume?</h3>
+          <h3 className="text-lg font-bold text-foreground">
+            Need a custom plan or higher hiring volume?
+          </h3>
           <p className="mx-auto mt-2 max-w-xl text-sm text-muted-foreground">
-            We partner with enterprises, staffing firms, and high-growth organizations with tailored volume requirements and direct API integrations.
+            We partner with enterprises, staffing firms, and high-growth organizations with tailored
+            volume requirements and direct API integrations.
           </p>
           <div className="mt-4">
             <Link to="/contact">
@@ -368,4 +375,3 @@ export function PricingPage() {
     </div>
   );
 }
-

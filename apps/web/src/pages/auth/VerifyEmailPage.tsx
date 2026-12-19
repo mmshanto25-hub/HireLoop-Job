@@ -78,7 +78,8 @@ export function VerifyEmailPage() {
       >
         <div className="space-y-4">
           <div className="rounded-xl border border-border bg-surface-muted/50 p-4 text-xs text-muted-foreground">
-            Didn't receive the email? Check your spam folder or request a new verification link below.
+            Didn't receive the email? Check your spam folder or request a new verification link
+            below.
           </div>
 
           <div className="flex gap-2">
@@ -109,7 +110,10 @@ export function VerifyEmailPage() {
                   ? "Sending..."
                   : "Resend email"}
             </button>
-            <Link to="/login" className="text-xs font-semibold text-muted-foreground hover:underline">
+            <Link
+              to="/login"
+              className="text-xs font-semibold text-muted-foreground hover:underline"
+            >
               Back to sign in
             </Link>
           </div>

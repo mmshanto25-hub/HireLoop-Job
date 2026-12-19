@@ -24,4 +24,3 @@ export const notificationsApi = {
       method: "POST",
     }),
 };
-

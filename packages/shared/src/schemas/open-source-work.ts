@@ -13,3 +13,16 @@ export const createOpenSourceWorkSchema = z
   .strict();
 
 export type CreateOpenSourceWorkInput = z.infer<typeof createOpenSourceWorkSchema>;
+
+export const requestOpenSourceWorkPermissionSchema = z
+  .object({
+    message: z.string().trim().min(1).max(2000),
+  })
+  .strict();
+
+export const decideOpenSourceWorkPermissionSchema = z
+  .object({
+    requesterId: z.string().regex(/^[a-f\d]{24}$/i),
+    decision: z.enum(["approve", "decline"]),
+  })
+  .strict();

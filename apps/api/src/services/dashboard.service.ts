@@ -4,6 +4,7 @@ import {
   SeekerProfileModel,
   JobModel,
   CompanyModel,
+  OpenSourceWorkModel,
 } from "../models/index.js";
 import type {
   SeekerDashboardOverview,
@@ -26,6 +27,7 @@ export async function getSeekerDashboard(seekerId: string): Promise<SeekerDashbo
     applicationsCount,
     interviewsCount,
     offersCount,
+    openSourceWorksCount,
     profile,
     applications,
     statusGroupResult,
@@ -34,14 +36,24 @@ export async function getSeekerDashboard(seekerId: string): Promise<SeekerDashbo
     ApplicationModel.countDocuments({ seekerId }),
     ApplicationModel.countDocuments({ seekerId, interviewAt: { $ne: null } }),
     ApplicationModel.countDocuments({ seekerId, status: "offered" }),
+    OpenSourceWorkModel.countDocuments({
+      creatorId: seekerId,
+      $or: [{ status: "published" }, { status: { $exists: false } }],
+    }),
     SeekerProfileModel.findOne({ userId: seekerId }).lean(),
     ApplicationModel.find({ seekerId })
       .sort({ createdAt: -1 })
       .limit(5)
-      .populate<{ jobId: { _id: string; title: string; companyId: string; city: string; country: string; isRemote: boolean } }>(
-        "jobId",
-        "title companyId city country isRemote",
-      )
+      .populate<{
+        jobId: {
+          _id: string;
+          title: string;
+          companyId: string;
+          city: string;
+          country: string;
+          isRemote: boolean;
+        };
+      }>("jobId", "title companyId city country isRemote")
       .lean(),
     ApplicationModel.aggregate<{ _id: string; count: number }>([
       { $match: { seekerId } },
@@ -100,10 +112,9 @@ export async function getSeekerDashboard(seekerId: string): Promise<SeekerDashbo
   const rawRecommended = await JobModel.find(query)
     .sort({ isFeatured: -1, publishedAt: -1, createdAt: -1 })
     .limit(4)
-    .populate<{ companyId: { _id: string; name: string; slug: string; logoObjectKey: string | null } }>(
-      "companyId",
-      "name slug logoObjectKey",
-    )
+    .populate<{
+      companyId: { _id: string; name: string; slug: string; logoObjectKey: string | null };
+    }>("companyId", "name slug logoObjectKey")
     .lean();
 
   const recommendedJobs: RecommendedJobItem[] = rawRecommended.map((j) => {
@@ -114,8 +125,11 @@ export async function getSeekerDashboard(seekerId: string): Promise<SeekerDashbo
       slug: j.slug,
       companyName: company?.name ?? "Company",
       companySlug: company?.slug ?? "",
-      companyLogoUrl: company?.logoObjectKey ? `/api/v1/uploads/public/${company.logoObjectKey}` : null,
-      location: [j.city, j.country].filter(Boolean).join(", ") || (j.isRemote ? "Remote" : "Global"),
+      companyLogoUrl: company?.logoObjectKey
+        ? `/api/v1/uploads/public/${company.logoObjectKey}`
+        : null,
+      location:
+        [j.city, j.country].filter(Boolean).join(", ") || (j.isRemote ? "Remote" : "Global"),
       isRemote: j.isRemote,
       jobType: j.jobType,
       category: j.category,
@@ -130,6 +144,7 @@ export async function getSeekerDashboard(seekerId: string): Promise<SeekerDashbo
     applicationsCount,
     interviewsCount,
     offersCount,
+    openSourceWorksCount,
     profileCompleteness: profile?.profileCompleteness ?? 25,
     statusCounts,
     recentApplications,
@@ -140,7 +155,9 @@ export async function getSeekerDashboard(seekerId: string): Promise<SeekerDashbo
 /**
  * Aggregates Recruiter Dashboard overview metrics.
  */
-export async function getRecruiterDashboard(recruiterId: string): Promise<RecruiterDashboardOverview> {
+export async function getRecruiterDashboard(
+  recruiterId: string,
+): Promise<RecruiterDashboardOverview> {
   const [company, jobs] = await Promise.all([
     CompanyModel.findOne({ ownerId: recruiterId }).select("name slug status logoObjectKey").lean(),
     JobModel.find({ recruiterId }).select("_id status title").lean(),
@@ -156,7 +173,10 @@ export async function getRecruiterDashboard(recruiterId: string): Promise<Recrui
     ApplicationModel.find({ jobId: { $in: jobIds } })
       .sort({ createdAt: -1 })
       .limit(5)
-      .populate<{ seekerId: { _id: string; fullName: string; email: string } }>("seekerId", "fullName email")
+      .populate<{ seekerId: { _id: string; fullName: string; email: string } }>(
+        "seekerId",
+        "fullName email",
+      )
       .populate<{ jobId: { _id: string; title: string } }>("jobId", "title")
       .lean(),
     ApplicationModel.aggregate<{ _id: string; count: number }>([
@@ -231,7 +251,9 @@ export async function getRecruiterAnalytics(recruiterId: string): Promise<Recrui
   const jobIds = jobs.map((j) => j._id);
 
   const [applications, rawTrends] = await Promise.all([
-    ApplicationModel.find({ jobId: { $in: jobIds } }).select("jobId status createdAt updatedAt").lean(),
+    ApplicationModel.find({ jobId: { $in: jobIds } })
+      .select("jobId status createdAt updatedAt")
+      .lean(),
     ApplicationModel.aggregate<{ _id: string; count: number }>([
       {
         $match: {
@@ -252,7 +274,8 @@ export async function getRecruiterAnalytics(recruiterId: string): Promise<Recrui
   const totalApplicants = applications.length;
   // Synthetic/proxy view metric based on applications or active days
   const totalViews = Math.max(totalApplicants * 8 + jobs.length * 15, 0);
-  const conversionRate = totalViews > 0 ? Number(((totalApplicants / totalViews) * 100).toFixed(1)) : 0;
+  const conversionRate =
+    totalViews > 0 ? Number(((totalApplicants / totalViews) * 100).toFixed(1)) : 0;
 
   // Average time to hire (days between application creation and offer)
   const offeredApps = applications.filter((a) => a.status === "offered");
@@ -273,13 +296,17 @@ export async function getRecruiterAnalytics(recruiterId: string): Promise<Recrui
     offered: "Offered",
     rejected: "Rejected",
   };
-  const statusFunnel: StatusFunnelItem[] = ["applied", "under_review", "shortlisted", "offered", "rejected"].map(
-    (st) => ({
-      status: st,
-      label: funnelLabels[st] ?? st,
-      count: applications.filter((a) => a.status === st).length,
-    }),
-  );
+  const statusFunnel: StatusFunnelItem[] = [
+    "applied",
+    "under_review",
+    "shortlisted",
+    "offered",
+    "rejected",
+  ].map((st) => ({
+    status: st,
+    label: funnelLabels[st] ?? st,
+    count: applications.filter((a) => a.status === st).length,
+  }));
 
   // Per-job performance
   const appsByJob = new Map<string, typeof applications>();
@@ -331,4 +358,3 @@ export async function getRecruiterAnalytics(recruiterId: string): Promise<Recrui
     timeline,
   };
 }
-

@@ -32,10 +32,7 @@ export class NotificationService {
     }
 
     const [docs, unreadCount] = await Promise.all([
-      NotificationModel.find(filter)
-        .sort({ createdAt: -1 })
-        .limit(Math.min(limit, 50))
-        .lean(),
+      NotificationModel.find(filter).sort({ createdAt: -1 }).limit(Math.min(limit, 50)).lean(),
       NotificationModel.countDocuments({ userId, readAt: null }),
     ]);
 

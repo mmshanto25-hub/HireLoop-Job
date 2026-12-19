@@ -6,13 +6,9 @@ import type {
 import { apiRequest } from "@/lib/api";
 
 export const dashboardApi = {
-  getSeekerOverview: () =>
-    apiRequest<SeekerDashboardOverview>("/dashboard/seeker"),
+  getSeekerOverview: () => apiRequest<SeekerDashboardOverview>("/dashboard/seeker"),
 
-  getRecruiterOverview: () =>
-    apiRequest<RecruiterDashboardOverview>("/dashboard/recruiter"),
+  getRecruiterOverview: () => apiRequest<RecruiterDashboardOverview>("/dashboard/recruiter"),
 
-  getRecruiterAnalytics: () =>
-    apiRequest<RecruiterAnalyticsData>("/dashboard/recruiter/analytics"),
+  getRecruiterAnalytics: () => apiRequest<RecruiterAnalyticsData>("/dashboard/recruiter/analytics"),
 };
-

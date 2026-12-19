@@ -7,14 +7,22 @@ export const generalSettingsSchema = z.object({
   logoUrl: z.string().trim().max(500).nullable().default(null),
   darkLogoUrl: z.string().trim().max(500).nullable().default(null),
   faviconUrl: z.string().trim().max(500).nullable().default(null),
-  primaryBrandColor: z.string().trim().regex(/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/, "Invalid HEX color code").default("#0d9488"),
+  primaryBrandColor: z
+    .string()
+    .trim()
+    .regex(/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/, "Invalid HEX color code")
+    .default("#0d9488"),
   supportEmail: z.string().trim().email("Invalid email address").default("support@hireloop.dev"),
   contactPhone: z.string().trim().max(30).nullable().default(null),
 });
 
 export const announcementSettingsSchema = z.object({
   enabled: z.boolean().default(false),
-  message: z.string().trim().max(300).default("Welcome to HireLoop! Discover thousands of curated jobs."),
+  message: z
+    .string()
+    .trim()
+    .max(300)
+    .default("Welcome to HireLoop! Discover thousands of curated jobs."),
   linkUrl: z.string().trim().max(500).nullable().default("/jobs"),
   linkLabel: z.string().trim().max(50).nullable().default("Explore Now"),
   variant: z.enum(["info", "warning", "success", "danger"]).default("info"),
@@ -23,7 +31,11 @@ export const announcementSettingsSchema = z.object({
 
 export const maintenanceSettingsSchema = z.object({
   enabled: z.boolean().default(false),
-  noticeMessage: z.string().trim().max(500).default("HireLoop is currently undergoing scheduled maintenance. We will be right back."),
+  noticeMessage: z
+    .string()
+    .trim()
+    .max(500)
+    .default("HireLoop is currently undergoing scheduled maintenance. We will be right back."),
   allowedIps: z.array(z.string().trim()).default([]),
 });
 
@@ -64,9 +76,20 @@ export const faqItemSchema = z.object({
 export const homePageSettingsSchema = z.object({
   hero: z.object({
     badgeText: z.string().trim().max(100).default("Modern hiring & job search platform"),
-    headline: z.string().trim().min(1, "Headline is required").max(150).default("Find your next career move with"),
+    headline: z
+      .string()
+      .trim()
+      .min(1, "Headline is required")
+      .max(150)
+      .default("Find your next career move with"),
     highlightedWord: z.string().trim().max(50).default("HireLoop."),
-    subheadline: z.string().trim().max(400).default("Connect with vetted companies, apply with verified credentials, and track your interviews in one real-time workspace."),
+    subheadline: z
+      .string()
+      .trim()
+      .max(400)
+      .default(
+        "Connect with vetted companies, apply with verified credentials, and track your interviews in one real-time workspace.",
+      ),
     primaryCtaText: z.string().trim().max(50).default("Browse jobs"),
     primaryCtaUrl: z.string().trim().max(200).default("/jobs"),
     secondaryCtaText: z.string().trim().max(50).default("Post a job"),
@@ -77,7 +100,11 @@ export const homePageSettingsSchema = z.object({
   featuredCategoriesSection: z.object({
     visible: z.boolean().default(true),
     heading: z.string().trim().max(100).default("Browse by category"),
-    subheading: z.string().trim().max(200).default("Explore opportunities across high-growth engineering, design, and product roles."),
+    subheading: z
+      .string()
+      .trim()
+      .max(200)
+      .default("Explore opportunities across high-growth engineering, design, and product roles."),
   }),
   trustedCompaniesSection: z.object({
     visible: z.boolean().default(true),
@@ -87,24 +114,46 @@ export const homePageSettingsSchema = z.object({
   featuresSection: z.object({
     visible: z.boolean().default(true),
     heading: z.string().trim().max(100).default("Built for serious hiring"),
-    subheading: z.string().trim().max(200).default("Everything you need to discover, manage, and close career opportunities without noise."),
+    subheading: z
+      .string()
+      .trim()
+      .max(200)
+      .default(
+        "Everything you need to discover, manage, and close career opportunities without noise.",
+      ),
   }),
   howItWorksSection: z.object({
     visible: z.boolean().default(true),
     heading: z.string().trim().max(100).default("How HireLoop Works"),
-    subheading: z.string().trim().max(200).default("A modern workflow tailored for both top-tier talent and growing engineering organizations."),
+    subheading: z
+      .string()
+      .trim()
+      .max(200)
+      .default(
+        "A modern workflow tailored for both top-tier talent and growing engineering organizations.",
+      ),
   }),
   ctaBanner: z.object({
     visible: z.boolean().default(true),
     title: z.string().trim().max(150).default("Ready to accelerate your hiring?"),
-    description: z.string().trim().max(400).default("Create your recruiter account in seconds, verify your company, and start publishing active listings today."),
+    description: z
+      .string()
+      .trim()
+      .max(400)
+      .default(
+        "Create your recruiter account in seconds, verify your company, and start publishing active listings today.",
+      ),
     buttonText: z.string().trim().max(50).default("Create an employer account"),
     buttonUrl: z.string().trim().max(200).default("/signup?role=recruiter"),
   }),
   faq: z.object({
     visible: z.boolean().default(true),
     title: z.string().trim().max(100).default("Frequently Asked Questions"),
-    subtitle: z.string().trim().max(200).default("Everything you need to know about navigating opportunities on HireLoop."),
+    subtitle: z
+      .string()
+      .trim()
+      .max(200)
+      .default("Everything you need to know about navigating opportunities on HireLoop."),
     items: z.array(faqItemSchema).default([]),
   }),
 });
@@ -124,9 +173,23 @@ export const footerColumnSchema = z.object({
 });
 
 export const footerSettingsSchema = z.object({
-  description: z.string().trim().max(400).default("HireLoop connects ambitious job seekers with world-class employers through verified credentials, transparent pay, and real-time application tracking."),
-  tagline: z.string().trim().max(150).default("Empowering global career growth with precision and transparency."),
-  copyrightText: z.string().trim().max(200).default("© {year} HireLoop Technologies Inc. All rights reserved."),
+  description: z
+    .string()
+    .trim()
+    .max(400)
+    .default(
+      "HireLoop connects ambitious job seekers with world-class employers through verified credentials, transparent pay, and real-time application tracking.",
+    ),
+  tagline: z
+    .string()
+    .trim()
+    .max(150)
+    .default("Empowering global career growth with precision and transparency."),
+  copyrightText: z
+    .string()
+    .trim()
+    .max(200)
+    .default("© {year} HireLoop Technologies Inc. All rights reserved."),
   showNewsletterSignup: z.boolean().default(true),
   socialLinks: z.object({
     twitter: z.string().trim().max(200).nullable().default("https://twitter.com"),
@@ -139,8 +202,18 @@ export const footerSettingsSchema = z.object({
 });
 
 export const seoSettingsSchema = z.object({
-  metaTitle: z.string().trim().max(100).default("HireLoop — Modern Tech Job Hunting & Hiring Platform"),
-  metaDescription: z.string().trim().max(300).default("Discover thousands of curated software engineering, design, and product jobs. Connect directly with verified employers on HireLoop."),
+  metaTitle: z
+    .string()
+    .trim()
+    .max(100)
+    .default("HireLoop — Modern Tech Job Hunting & Hiring Platform"),
+  metaDescription: z
+    .string()
+    .trim()
+    .max(300)
+    .default(
+      "Discover thousands of curated software engineering, design, and product jobs. Connect directly with verified employers on HireLoop.",
+    ),
   ogImageUrl: z.string().trim().max(500).nullable().default(null),
   googleAnalyticsId: z.string().trim().max(50).nullable().default(null),
 });
@@ -181,7 +254,8 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
   },
   maintenance: {
     enabled: false,
-    noticeMessage: "HireLoop is currently undergoing scheduled maintenance to upgrade system infrastructure. We will be back online shortly.",
+    noticeMessage:
+      "HireLoop is currently undergoing scheduled maintenance to upgrade system infrastructure. We will be back online shortly.",
     allowedIps: [],
   },
   header: {
@@ -190,7 +264,14 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     enablePricingLink: true,
     navLinks: [
       { id: "1", label: "Find jobs", path: "/jobs", isExternal: false, order: 1, visible: true },
-      { id: "2", label: "Companies", path: "/companies", isExternal: false, order: 2, visible: true },
+      {
+        id: "2",
+        label: "Companies",
+        path: "/companies",
+        isExternal: false,
+        order: 2,
+        visible: true,
+      },
       { id: "3", label: "Pricing", path: "/pricing", isExternal: false, order: 3, visible: true },
       { id: "4", label: "About", path: "/about", isExternal: false, order: 4, visible: true },
       { id: "5", label: "Contact", path: "/contact", isExternal: false, order: 5, visible: true },
@@ -206,7 +287,8 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
       badgeText: "Modern hiring & job search platform",
       headline: "Find your next career move with",
       highlightedWord: "HireLoop.",
-      subheadline: "Connect with vetted companies, apply with verified credentials, and track your interviews in one real-time workspace.",
+      subheadline:
+        "Connect with vetted companies, apply with verified credentials, and track your interviews in one real-time workspace.",
       primaryCtaText: "Browse jobs",
       primaryCtaUrl: "/jobs",
       secondaryCtaText: "Post a job",
@@ -217,7 +299,8 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     featuredCategoriesSection: {
       visible: true,
       heading: "Browse by category",
-      subheading: "Explore opportunities across high-growth engineering, design, and product roles.",
+      subheading:
+        "Explore opportunities across high-growth engineering, design, and product roles.",
     },
     trustedCompaniesSection: {
       visible: true,
@@ -227,54 +310,63 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     featuresSection: {
       visible: true,
       heading: "Built for serious hiring",
-      subheading: "Everything you need to discover, manage, and close career opportunities without noise.",
+      subheading:
+        "Everything you need to discover, manage, and close career opportunities without noise.",
     },
     howItWorksSection: {
       visible: true,
       heading: "How HireLoop Works",
-      subheading: "A modern workflow tailored for both top-tier talent and growing engineering organizations.",
+      subheading:
+        "A modern workflow tailored for both top-tier talent and growing engineering organizations.",
     },
     ctaBanner: {
       visible: true,
       title: "Ready to accelerate your hiring?",
-      description: "Create your recruiter account in seconds, verify your company, and start publishing active listings today.",
+      description:
+        "Create your recruiter account in seconds, verify your company, and start publishing active listings today.",
       buttonText: "Create an employer account",
       buttonUrl: "/signup?role=recruiter",
     },
     faq: {
       visible: true,
       title: "Frequently Asked Questions",
-      subtitle: "Everything you need to know about navigating opportunities and hiring on HireLoop.",
+      subtitle:
+        "Everything you need to know about navigating opportunities and hiring on HireLoop.",
       items: [
         {
           id: "faq-1",
           question: "How do I create an account as a job seeker?",
-          answer: "Click 'Get Started' or 'Sign in' in the header. Select 'Job Seeker', provide your name and email, and verify your account. Once registered, you can complete your profile and upload your resume.",
+          answer:
+            "Click 'Get Started' or 'Sign in' in the header. Select 'Job Seeker', provide your name and email, and verify your account. Once registered, you can complete your profile and upload your resume.",
           order: 1,
         },
         {
           id: "faq-2",
           question: "Is HireLoop free for job seekers?",
-          answer: "Yes! Job seekers can search jobs, submit applications, save opportunities, and track interview invitations completely free of charge.",
+          answer:
+            "Yes! Job seekers can search jobs, submit applications, save opportunities, and track interview invitations completely free of charge.",
           order: 2,
         },
         {
           id: "faq-3",
           question: "How do recruiters get their company approved?",
-          answer: "Recruiters register a company profile with official details. Our moderation team reviews employer verification within 24-48 business hours to protect candidate safety before listings go public.",
+          answer:
+            "Recruiters register a company profile with official details. Our moderation team reviews employer verification within 24-48 business hours to protect candidate safety before listings go public.",
           order: 3,
         },
         {
           id: "faq-4",
           question: "Can I manage and track all applications in real time?",
-          answer: "Both candidates and employers have dedicated workspace dashboards with real-time status tracking (Applied, Under Review, Shortlisted, Interview Scheduled, and Offer).",
+          answer:
+            "Both candidates and employers have dedicated workspace dashboards with real-time status tracking (Applied, Under Review, Shortlisted, Interview Scheduled, and Offer).",
           order: 4,
         },
       ],
     },
   },
   footer: {
-    description: "HireLoop connects ambitious job seekers with world-class employers through verified credentials, transparent pay, and real-time application tracking.",
+    description:
+      "HireLoop connects ambitious job seekers with world-class employers through verified credentials, transparent pay, and real-time application tracking.",
     tagline: "Empowering global career growth with precision and transparency.",
     copyrightText: "© {year} HireLoop Technologies Inc. All rights reserved.",
     showNewsletterSignup: true,
@@ -303,7 +395,12 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
         order: 2,
         links: [
           { id: "l-5", label: "Post a job", url: "/signup?role=recruiter", isExternal: false },
-          { id: "l-6", label: "Recruiter workspace", url: "/dashboard/recruiter", isExternal: false },
+          {
+            id: "l-6",
+            label: "Recruiter workspace",
+            url: "/dashboard/recruiter",
+            isExternal: false,
+          },
           { id: "l-7", label: "Pricing plans", url: "/pricing", isExternal: false },
           { id: "l-8", label: "Company moderation", url: "/companies", isExternal: false },
         ],
@@ -323,7 +420,8 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
   },
   seo: {
     metaTitle: "HireLoop — Modern Tech Job Hunting & Hiring Platform",
-    metaDescription: "Discover thousands of curated software engineering, design, and product jobs. Connect directly with verified employers on HireLoop.",
+    metaDescription:
+      "Discover thousands of curated software engineering, design, and product jobs. Connect directly with verified employers on HireLoop.",
     ogImageUrl: null,
     googleAnalyticsId: null,
   },

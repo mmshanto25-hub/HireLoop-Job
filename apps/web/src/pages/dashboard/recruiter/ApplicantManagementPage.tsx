@@ -64,7 +64,9 @@ function toLocalDateTimeValue(date: Date): string {
   return new Date(date.getTime() - date.getTimezoneOffset() * 60_000).toISOString().slice(0, 16);
 }
 
-function getStatusBadgeTone(status: ApplicationStatus): "brand" | "accent" | "success" | "danger" | "neutral" {
+function getStatusBadgeTone(
+  status: ApplicationStatus,
+): "brand" | "accent" | "success" | "danger" | "neutral" {
   switch (status) {
     case "applied":
       return "brand";
@@ -86,10 +88,14 @@ export function ApplicantManagementPage() {
   const { jobId } = useParams<{ jobId: string }>();
   const [selectedStatus, setSelectedStatus] = useState<string>("all");
   const [activeApplicant, setActiveApplicant] = useState<RecruiterApplicantItem | null>(null);
-  const [coverLetterApplicant, setCoverLetterApplicant] = useState<RecruiterApplicantItem | null>(null);
+  const [coverLetterApplicant, setCoverLetterApplicant] = useState<RecruiterApplicantItem | null>(
+    null,
+  );
 
   // Form state for status update modal
-  const [targetStatus, setTargetStatus] = useState<"under_review" | "shortlisted" | "rejected" | "offered">("under_review");
+  const [targetStatus, setTargetStatus] = useState<
+    "under_review" | "shortlisted" | "rejected" | "offered"
+  >("under_review");
   const [interviewDate, setInterviewDate] = useState<string>("");
   const [recruiterNotes, setRecruiterNotes] = useState<string>("");
 
@@ -163,7 +169,8 @@ export function ApplicantManagementPage() {
               Applicants: {jobTitle}
             </h1>
             <p className="mt-1 text-sm text-muted-foreground">
-              Review candidate credentials, download resumes, schedule interviews, and update statuses.
+              Review candidate credentials, download resumes, schedule interviews, and update
+              statuses.
             </p>
           </div>
         </div>
@@ -180,7 +187,9 @@ export function ApplicantManagementPage() {
               <p className="text-2xl font-extrabold text-foreground mt-0.5">{stats.applied}</p>
             </div>
             <div className="rounded-xl border border-border bg-surface p-3.5 shadow-sm">
-              <p className="text-xs font-semibold text-amber-600 dark:text-amber-400">Under Review</p>
+              <p className="text-xs font-semibold text-amber-600 dark:text-amber-400">
+                Under Review
+              </p>
               <p className="text-2xl font-extrabold text-amber-600 dark:text-amber-400 mt-0.5">
                 {stats.underReview}
               </p>
@@ -190,7 +199,9 @@ export function ApplicantManagementPage() {
               <p className="text-2xl font-extrabold text-brand mt-0.5">{stats.shortlisted}</p>
             </div>
             <div className="rounded-xl border border-border bg-surface p-3.5 shadow-sm">
-              <p className="text-xs font-semibold text-emerald-600 dark:text-emerald-400">Offered</p>
+              <p className="text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+                Offered
+              </p>
               <p className="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-0.5">
                 {stats.offered}
               </p>
@@ -446,11 +457,7 @@ export function ApplicantManagementPage() {
               >
                 Cancel
               </Button>
-              <Button
-                type="submit"
-                variant="primary"
-                loading={updateStatusMutation.isPending}
-              >
+              <Button type="submit" variant="primary" loading={updateStatusMutation.isPending}>
                 Save Changes
               </Button>
             </div>

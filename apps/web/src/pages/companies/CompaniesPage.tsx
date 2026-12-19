@@ -31,14 +31,18 @@ export function CompaniesPage() {
               Verified Companies
             </h1>
             <p className="mt-2 text-base text-muted-foreground">
-              Discover top employers vetted by our moderation team. Explore their culture and open positions.
+              Discover top employers vetted by our moderation team. Explore their culture and open
+              positions.
             </p>
           </div>
 
           {/* Search & Filter Bar */}
           <div className="mt-8 flex flex-col sm:flex-row gap-4 max-w-2xl">
             <div className="relative flex-1">
-              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" aria-hidden="true" />
+              <Search
+                className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground"
+                aria-hidden="true"
+              />
               <Input
                 type="text"
                 placeholder="Search by company name..."
@@ -48,10 +52,7 @@ export function CompaniesPage() {
               />
             </div>
             <div className="w-full sm:w-56">
-              <Select
-                value={industry}
-                onChange={(e) => setIndustry(e.target.value)}
-              >
+              <Select value={industry} onChange={(e) => setIndustry(e.target.value)}>
                 <option value="">All Industries</option>
                 {INDUSTRIES.map((ind) => (
                   <option key={ind} value={ind}>
@@ -69,7 +70,10 @@ export function CompaniesPage() {
         {isPending ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {Array.from({ length: 6 }).map((_, i) => (
-              <div key={i} className="h-64 rounded-xl border border-border bg-surface p-6 space-y-4">
+              <div
+                key={i}
+                className="h-64 rounded-xl border border-border bg-surface p-6 space-y-4"
+              >
                 <div className="flex gap-4">
                   <Skeleton className="h-14 w-14 rounded-xl" />
                   <div className="space-y-2 flex-1">
@@ -116,4 +120,3 @@ export function CompaniesPage() {
     </div>
   );
 }
-

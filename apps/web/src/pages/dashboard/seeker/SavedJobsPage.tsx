@@ -10,13 +10,7 @@ import {
   Trash2,
   Sparkles,
 } from "lucide-react";
-import {
-  Badge,
-  Button,
-  EmptyState,
-  ErrorState,
-  Skeleton,
-} from "@/components/ui";
+import { Badge, Button, EmptyState, ErrorState, Skeleton } from "@/components/ui";
 import { useSavedJobs, useToggleSaveJob } from "@/features/saved-jobs/hooks";
 import { ApplyModal } from "@/components/jobs/ApplyModal";
 import type { SavedJobItem } from "@hireloop/shared";
@@ -141,11 +135,17 @@ export function SavedJobsPage() {
                             <ExternalLink className="h-3.5 w-3.5 text-muted-foreground" />
                           </Link>
                           {item.isExpired ? (
-                            <Badge tone="danger" size="sm">Expired</Badge>
+                            <Badge tone="danger" size="sm">
+                              Expired
+                            </Badge>
                           ) : item.status === "closed" ? (
-                            <Badge tone="neutral" size="sm">Closed</Badge>
+                            <Badge tone="neutral" size="sm">
+                              Closed
+                            </Badge>
                           ) : (
-                            <Badge tone="success" size="sm">Active</Badge>
+                            <Badge tone="success" size="sm">
+                              Active
+                            </Badge>
                           )}
                         </div>
 
@@ -160,14 +160,13 @@ export function SavedJobsPage() {
                               {[item.city, item.country].filter(Boolean).join(", ")}
                             </span>
                           )}
-                          {item.isRemote && (
-                            <span className="text-brand font-medium">Remote</span>
-                          )}
+                          {item.isRemote && <span className="text-brand font-medium">Remote</span>}
                           {(item.salaryMin != null || item.salaryMax != null) && (
                             <span className="flex items-center gap-1 font-medium text-foreground">
                               <DollarSign className="h-3.5 w-3.5 text-success" />
                               {item.currency} {item.salaryMin?.toLocaleString()}
-                              {item.salaryMax ? ` - ${item.salaryMax.toLocaleString()}` : ""} /{item.salaryPeriod}
+                              {item.salaryMax ? ` - ${item.salaryMax.toLocaleString()}` : ""} /
+                              {item.salaryPeriod}
                             </span>
                           )}
                         </div>

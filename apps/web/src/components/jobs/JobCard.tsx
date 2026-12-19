@@ -1,14 +1,6 @@
 import { Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import {
-  Bookmark,
-  Briefcase,
-  Building2,
-  Calendar,
-  DollarSign,
-  Globe2,
-  MapPin,
-} from "lucide-react";
+import { Bookmark, Briefcase, Building2, Calendar, DollarSign, Globe2, MapPin } from "lucide-react";
 import type { JobListItem } from "@hireloop/shared";
 import { Badge } from "@/components/ui/Badge";
 import { Avatar } from "@/components/ui/Avatar";
@@ -29,13 +21,7 @@ function formatSalary(
 ): string | null {
   if (min == null && max == null) return null;
   const currSymbol =
-    currency === "USD"
-      ? "$"
-      : currency === "EUR"
-      ? "€"
-      : currency === "GBP"
-      ? "£"
-      : `${currency} `;
+    currency === "USD" ? "$" : currency === "EUR" ? "€" : currency === "GBP" ? "£" : `${currency} `;
   const periodLabel = period === "yearly" ? "/yr" : period === "monthly" ? "/mo" : "/hr";
 
   if (min != null && max != null) {

@@ -1,13 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import {
-  CreditCard,
-  DollarSign,
-  Download,
-  ArrowLeft,
-  Search,
-  CheckCircle2,
-} from "lucide-react";
+import { CreditCard, DollarSign, Download, ArrowLeft, Search, CheckCircle2 } from "lucide-react";
 import { useAdminPayments } from "@/features/admin/hooks";
 import { adminApi } from "@/features/admin/api";
 import { StatCard } from "@/components/ui/StatCard";
@@ -68,7 +61,8 @@ export function AdminPaymentsPage() {
             </h1>
           </div>
           <p className="text-sm text-muted-foreground">
-            Monitor platform subscriptions, gross collected revenue, and download audited transaction reports.
+            Monitor platform subscriptions, gross collected revenue, and download audited
+            transaction reports.
           </p>
         </div>
         <Button variant="outline" size="sm" onClick={handleExportCsv}>
@@ -165,4 +159,3 @@ export function AdminPaymentsPage() {
     </div>
   );
 }
-

@@ -216,7 +216,10 @@ export async function listAdminJobs(options: {
       .sort({ createdAt: -1 })
       .skip(skip)
       .limit(limit)
-      .populate<{ companyId: { _id: string; name: string; slug: string } }>("companyId", "name slug")
+      .populate<{ companyId: { _id: string; name: string; slug: string } }>(
+        "companyId",
+        "name slug",
+      )
       .populate<{ recruiterId: { _id: string; email: string } }>("recruiterId", "email")
       .lean(),
     JobModel.countDocuments(filter),
@@ -319,9 +322,9 @@ export async function getAdminPayments(): Promise<{
 export async function exportAdminPaymentsCsv(): Promise<string> {
   const { payments } = await getAdminPayments();
   const header = "Payment ID,User ID,User Email,Plan Name,Amount,Currency,Status,Created At\n";
-  const rows = payments.map((p) =>
-    `"${p.id}","${p.userId}","${p.userEmail}","${p.planName}",${(p.amountCents / 100).toFixed(2)},"${p.currency}","${p.status}","${p.createdAt}"`
+  const rows = payments.map(
+    (p) =>
+      `"${p.id}","${p.userId}","${p.userEmail}","${p.planName}",${(p.amountCents / 100).toFixed(2)},"${p.currency}","${p.status}","${p.createdAt}"`,
   );
   return header + rows.join("\n");
 }
-

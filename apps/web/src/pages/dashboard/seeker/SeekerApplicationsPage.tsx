@@ -20,10 +20,7 @@ import {
   ConfirmDialog,
   Modal,
 } from "@/components/ui";
-import {
-  useMyApplications,
-  useWithdrawApplication,
-} from "@/features/applications/hooks";
+import { useMyApplications, useWithdrawApplication } from "@/features/applications/hooks";
 import type { ApplicationStatus, SeekerApplicationItem } from "@hireloop/shared";
 import { cn } from "@/lib/cn";
 
@@ -37,7 +34,9 @@ const STATUS_TABS: { label: string; value: string }[] = [
   { label: "Withdrawn", value: "withdrawn" },
 ];
 
-function getStatusBadgeTone(status: ApplicationStatus): "brand" | "accent" | "success" | "danger" | "neutral" {
+function getStatusBadgeTone(
+  status: ApplicationStatus,
+): "brand" | "accent" | "success" | "danger" | "neutral" {
   switch (status) {
     case "applied":
       return "brand";
@@ -110,13 +109,17 @@ export function SeekerApplicationsPage() {
               <p className="text-2xl font-extrabold text-brand mt-0.5">{stats.underReview}</p>
             </div>
             <div className="rounded-xl border border-border bg-surface p-3.5 shadow-sm">
-              <p className="text-xs font-semibold text-purple-600 dark:text-purple-400">Shortlisted</p>
+              <p className="text-xs font-semibold text-purple-600 dark:text-purple-400">
+                Shortlisted
+              </p>
               <p className="text-2xl font-extrabold text-purple-600 dark:text-purple-400 mt-0.5">
                 {stats.shortlisted}
               </p>
             </div>
             <div className="rounded-xl border border-border bg-surface p-3.5 shadow-sm">
-              <p className="text-xs font-semibold text-emerald-600 dark:text-emerald-400">Offered</p>
+              <p className="text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+                Offered
+              </p>
               <p className="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-0.5">
                 {stats.offered}
               </p>
@@ -139,16 +142,16 @@ export function SeekerApplicationsPage() {
               tab.value === "all"
                 ? stats?.total
                 : tab.value === "applied"
-                ? stats?.applied
-                : tab.value === "under_review"
-                ? stats?.underReview
-                : tab.value === "shortlisted"
-                ? stats?.shortlisted
-                : tab.value === "offered"
-                ? stats?.offered
-                : tab.value === "rejected"
-                ? stats?.rejected
-                : stats?.withdrawn;
+                  ? stats?.applied
+                  : tab.value === "under_review"
+                    ? stats?.underReview
+                    : tab.value === "shortlisted"
+                      ? stats?.shortlisted
+                      : tab.value === "offered"
+                        ? stats?.offered
+                        : tab.value === "rejected"
+                          ? stats?.rejected
+                          : stats?.withdrawn;
 
             return (
               <button
@@ -236,14 +239,13 @@ export function SeekerApplicationsPage() {
                               {app.location}
                             </span>
                           )}
-                          {app.isRemote && (
-                            <span className="text-brand font-medium">Remote</span>
-                          )}
+                          {app.isRemote && <span className="text-brand font-medium">Remote</span>}
                           {(app.salaryMin != null || app.salaryMax != null) && (
                             <span className="flex items-center gap-1 font-medium text-foreground">
                               <DollarSign className="h-3.5 w-3.5 text-success" />
                               {app.currency} {app.salaryMin?.toLocaleString()}
-                              {app.salaryMax ? ` - ${app.salaryMax.toLocaleString()}` : ""} /{app.salaryPeriod}
+                              {app.salaryMax ? ` - ${app.salaryMax.toLocaleString()}` : ""} /
+                              {app.salaryPeriod}
                             </span>
                           )}
                         </div>

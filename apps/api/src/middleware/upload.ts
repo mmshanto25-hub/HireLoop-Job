@@ -32,9 +32,7 @@ export const logoUpload: RequestHandler = (req, res, next) => {
     if (error instanceof multer.MulterError) {
       return next(
         AppError.badRequest(
-          error.code === "LIMIT_FILE_SIZE"
-            ? "Logo image size cannot exceed 2 MB"
-            : error.message,
+          error.code === "LIMIT_FILE_SIZE" ? "Logo image size cannot exceed 2 MB" : error.message,
         ),
       );
     }
@@ -53,4 +51,3 @@ export const resumeUpload = multer({
     cb(null, true);
   },
 }).single("resume");
-

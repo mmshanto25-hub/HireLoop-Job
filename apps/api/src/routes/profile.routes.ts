@@ -2,10 +2,7 @@ import { Router } from "express";
 import type { Env } from "../config/env.js";
 import { createProfileController } from "../controllers/profile.controller.js";
 import { requireAuth } from "../middleware/auth.js";
-import {
-  cloudinaryAvatarUpload,
-  cloudinaryResumeUpload,
-} from "../middleware/cloudinaryUpload.js";
+import { cloudinaryAvatarUpload, cloudinaryResumeUpload } from "../middleware/cloudinaryUpload.js";
 
 export function createProfileRouter(deps: { env: Env }): Router {
   const router = Router();
@@ -22,4 +19,3 @@ export function createProfileRouter(deps: { env: Env }): Router {
 
   return router;
 }
-

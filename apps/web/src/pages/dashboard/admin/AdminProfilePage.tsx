@@ -126,7 +126,9 @@ export function AdminProfilePage() {
       <div className="rounded-2xl border border-border bg-surface p-6 sm:p-8 shadow-card">
         <h2 className="font-heading text-lg font-bold text-foreground border-b border-border pb-3 mb-6 flex items-center justify-between">
           <span>Administrator Avatar</span>
-          <span className="text-xs font-normal text-muted-foreground">Visible across admin audit logs & headers</span>
+          <span className="text-xs font-normal text-muted-foreground">
+            Visible across admin audit logs & headers
+          </span>
         </h2>
 
         <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6">
@@ -229,7 +231,8 @@ export function AdminProfilePage() {
         </div>
 
         <p className="text-xs text-muted-foreground">
-          As a system administrator on HireLoop, this profile carries global governance access over the following resources:
+          As a system administrator on HireLoop, this profile carries global governance access over
+          the following resources:
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 pt-2">

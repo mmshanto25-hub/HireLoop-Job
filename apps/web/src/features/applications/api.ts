@@ -41,4 +41,3 @@ export const applicationsApi = {
       body: JSON.stringify(input),
     }),
 };
-

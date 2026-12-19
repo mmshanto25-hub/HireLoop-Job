@@ -66,4 +66,3 @@ export function CompanyCard({ company }: CompanyCardProps) {
     </article>
   );
 }
-

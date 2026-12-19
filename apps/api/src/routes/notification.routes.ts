@@ -16,4 +16,3 @@ export function createNotificationRouter(deps: { env: Env }): Router {
 
   return router;
 }
-

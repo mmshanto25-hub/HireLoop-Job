@@ -91,7 +91,10 @@ export function ManageJobsPage() {
         </div>
 
         <Link to="/dashboard/recruiter/jobs/new">
-          <Button disabled={!isCompanyApproved} title={!isCompanyApproved ? "Company approval required" : undefined}>
+          <Button
+            disabled={!isCompanyApproved}
+            title={!isCompanyApproved ? "Company approval required" : undefined}
+          >
             <Plus className="h-4 w-4 mr-1.5" aria-hidden="true" />
             Post New Job
           </Button>
@@ -102,13 +105,17 @@ export function ManageJobsPage() {
       {!isCompanyApproved && (
         <div className="mt-6 rounded-xl border border-amber-500/20 bg-amber-500/10 p-4">
           <div className="flex items-start gap-3">
-            <AlertCircle className="h-5 w-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" aria-hidden="true" />
+            <AlertCircle
+              className="h-5 w-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5"
+              aria-hidden="true"
+            />
             <div className="text-sm">
               <h3 className="font-semibold text-amber-800 dark:text-amber-300">
                 Company approval required to publish jobs
               </h3>
               <p className="mt-0.5 text-amber-700 dark:text-amber-400">
-                You can create drafts, but your company profile must be approved by an administrator before listings can be published publicly.
+                You can create drafts, but your company profile must be approved by an administrator
+                before listings can be published publicly.
               </p>
               <div className="mt-2">
                 <Link
@@ -150,10 +157,7 @@ export function ManageJobsPage() {
           </div>
         </div>
 
-        <Link
-          to="/pricing"
-          className="text-xs font-semibold text-brand hover:underline"
-        >
+        <Link to="/pricing" className="text-xs font-semibold text-brand hover:underline">
           Upgrade for higher limits &rarr;
         </Link>
       </div>
@@ -183,8 +187,8 @@ export function ManageJobsPage() {
                         job.status === "active"
                           ? "success"
                           : job.status === "closed"
-                          ? "neutral"
-                          : "accent"
+                            ? "neutral"
+                            : "accent"
                       }
                       size="sm"
                     >
@@ -210,9 +214,7 @@ export function ManageJobsPage() {
                     {job.publishedAt && (
                       <>
                         <span>•</span>
-                        <span>
-                          Published {new Date(job.publishedAt).toLocaleDateString()}
-                        </span>
+                        <span>Published {new Date(job.publishedAt).toLocaleDateString()}</span>
                       </>
                     )}
                   </div>

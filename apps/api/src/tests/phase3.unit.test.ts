@@ -129,7 +129,8 @@ describe("Phase 3: Job Schemas", () => {
       city: "Seattle",
       country: "United States",
       isRemote: true,
-      description: "Build robust distributed backend services handling millions of concurrent job search queries.",
+      description:
+        "Build robust distributed backend services handling millions of concurrent job search queries.",
     };
     const result = createJobSchema.safeParse(validJob);
     expect(result.success).toBe(true);
@@ -220,9 +221,7 @@ describe("Direct message schemas", () => {
   });
 
   it("rejects empty message bodies and malformed job IDs", () => {
-    expect(
-      sendMessageSchema.safeParse({ message: "   " }).success,
-    ).toBe(false);
+    expect(sendMessageSchema.safeParse({ message: "   " }).success).toBe(false);
     expect(
       startConversationSchema.safeParse({
         jobId: "not-an-object-id",
@@ -257,4 +256,3 @@ describe("Phase 3: Seeker & Recruiter Profile Schemas", () => {
     expect(updateRecruiterProfileSchema.safeParse(valid).success).toBe(true);
   });
 });
-

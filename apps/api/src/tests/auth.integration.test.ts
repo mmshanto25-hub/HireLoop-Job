@@ -72,7 +72,9 @@ describe.skipIf(!uri)("auth flow (integration, real MongoDB)", () => {
     expect(second.status).toBe(202);
     expect(second.body.data.message).toBeTruthy();
     expect(cookieValue(second, "hl_access")).toBeUndefined();
-    expect(await UserModel.exists({ email: seeker.email, emailVerifiedAt: { $ne: null } })).toBeTruthy();
+    expect(
+      await UserModel.exists({ email: seeker.email, emailVerifiedAt: { $ne: null } }),
+    ).toBeTruthy();
     expect(email.messages).toHaveLength(0);
   });
 

@@ -10,10 +10,9 @@ describe("jobsApi.searchAll", () => {
     const fetchMock = vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
       const url = new URL(String(input), "http://localhost");
       const page = Number(url.searchParams.get("page"));
-      const data = Array.from(
-        { length: page === 1 ? 50 : 1 },
-        (_, index) => ({ id: `${page}-${index}` }),
-      );
+      const data = Array.from({ length: page === 1 ? 50 : 1 }, (_, index) => ({
+        id: `${page}-${index}`,
+      }));
       return new Response(JSON.stringify({ success: true, data }), {
         headers: { "Content-Type": "application/json" },
       });

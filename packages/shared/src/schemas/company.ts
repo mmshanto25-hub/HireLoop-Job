@@ -84,7 +84,9 @@ export const reviewCompanySchema = z
   })
   .strict()
   .refine(
-    (data) => data.status !== "rejected" || (Boolean(data.rejectionReason) && data.rejectionReason!.length > 0),
+    (data) =>
+      data.status !== "rejected" ||
+      (Boolean(data.rejectionReason) && data.rejectionReason!.length > 0),
     { message: "Provide a reason for rejection", path: ["rejectionReason"] },
   );
 export type ReviewCompanyInput = z.infer<typeof reviewCompanySchema>;

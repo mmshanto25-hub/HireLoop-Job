@@ -1,12 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import {
-  Upload,
-  CheckCircle2,
-  AlertCircle,
-  Building2,
-  Bell,
-} from "lucide-react";
+import { Upload, CheckCircle2, AlertCircle, Building2, Bell } from "lucide-react";
 import { useProfile, useUpdateProfile, useUploadAvatar } from "@/features/profiles/hooks";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
@@ -127,7 +121,8 @@ export function RecruiterProfilePage() {
           Recruiter Profile & Settings
         </h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          Manage your personal hiring identity, avatar photo, and contact information visible to candidates.
+          Manage your personal hiring identity, avatar photo, and contact information visible to
+          candidates.
         </p>
       </div>
 
@@ -150,7 +145,9 @@ export function RecruiterProfilePage() {
       <div className="rounded-2xl border border-border bg-surface p-6 sm:p-8 shadow-card">
         <h2 className="font-heading text-lg font-bold text-foreground border-b border-border pb-3 mb-6 flex items-center justify-between">
           <span>Profile Photo</span>
-          <span className="text-xs font-normal text-muted-foreground">Shown to applicants on company job listings</span>
+          <span className="text-xs font-normal text-muted-foreground">
+            Shown to applicants on company job listings
+          </span>
         </h2>
 
         <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6">
@@ -192,7 +189,8 @@ export function RecruiterProfilePage() {
             </div>
 
             <p className="text-xs text-muted-foreground">
-              PNG, JPEG or WebP up to 2 MB. A friendly professional photo increases candidate engagement by 40%.
+              PNG, JPEG or WebP up to 2 MB. A friendly professional photo increases candidate
+              engagement by 40%.
             </p>
           </div>
         </div>
@@ -333,9 +331,12 @@ export function RecruiterProfilePage() {
             <Building2 className="h-5 w-5" />
           </span>
           <div>
-            <p className="text-sm font-semibold text-foreground">Looking to update company branding?</p>
+            <p className="text-sm font-semibold text-foreground">
+              Looking to update company branding?
+            </p>
             <p className="text-xs text-muted-foreground">
-              Company logo, website, headquarters location, and about section can be configured in Company Profile.
+              Company logo, website, headquarters location, and about section can be configured in
+              Company Profile.
             </p>
           </div>
         </div>

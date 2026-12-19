@@ -26,7 +26,8 @@ export function FormField({ label, hint, error, required, className, children }:
   const id = useId();
   const hintId = `${id}-hint`;
   const errorId = `${id}-error`;
-  const errorMessage = typeof error === "string" ? error : error?.message ? String(error.message) : undefined;
+  const errorMessage =
+    typeof error === "string" ? error : error?.message ? String(error.message) : undefined;
   const describedBy =
     [hint ? hintId : null, errorMessage ? errorId : null].filter(Boolean).join(" ") || undefined;
 
@@ -60,7 +61,8 @@ export function FormField({ label, hint, error, required, className, children }:
 
 export function ValidationMessage({ id, message }: { id?: string; message?: any }) {
   if (!message) return null;
-  const text = typeof message === "string" ? message : message?.message ? String(message.message) : null;
+  const text =
+    typeof message === "string" ? message : message?.message ? String(message.message) : null;
   if (!text) return null;
   return (
     <p id={id} role="alert" className="text-sm text-danger">

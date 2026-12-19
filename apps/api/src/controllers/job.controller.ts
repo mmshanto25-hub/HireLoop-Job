@@ -1,9 +1,5 @@
 import type { Request, Response } from "express";
-import {
-  createJobSchema,
-  updateJobSchema,
-  jobSearchSchema,
-} from "@hireloop/shared";
+import { createJobSchema, updateJobSchema, jobSearchSchema } from "@hireloop/shared";
 import { asyncHandler } from "../utils/asyncHandler.js";
 import { sendSuccess } from "../utils/response.js";
 import { AppError } from "../utils/AppError.js";
@@ -21,10 +17,7 @@ function getJobPayload(req: Request): unknown {
   }
 }
 
-async function withJobLogoCleanup<T>(
-  req: Request,
-  operation: () => Promise<T>,
-): Promise<T> {
+async function withJobLogoCleanup<T>(req: Request, operation: () => Promise<T>): Promise<T> {
   try {
     return await operation();
   } catch (error) {
@@ -150,4 +143,3 @@ export function createJobController() {
     }),
   };
 }
-

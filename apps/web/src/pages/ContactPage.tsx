@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Mail, MapPin, Clock,  Send, CheckCircle2 } from "lucide-react";
+import { Mail, MapPin, Clock, Send, CheckCircle2 } from "lucide-react";
 import { Button, Input, FormField, Badge } from "@/components/ui";
 
 export function ContactPage() {
@@ -30,7 +30,8 @@ export function ContactPage() {
             Get in touch with the HireLoop team
           </h1>
           <p className="mt-3 text-base text-muted-foreground">
-            Have questions about subscriptions, reporting an issue, or partnering with us? We'd love to hear from you.
+            Have questions about subscriptions, reporting an issue, or partnering with us? We'd love
+            to hear from you.
           </p>
         </div>
 
@@ -40,7 +41,8 @@ export function ContactPage() {
             <div className="rounded-2xl border border-border bg-surface p-8 shadow-sm">
               <h2 className="text-xl font-bold text-foreground">Support Channels</h2>
               <p className="mt-2 text-sm text-muted-foreground">
-                Our support team typically responds to inquiries within 24 hours during business days.
+                Our support team typically responds to inquiries within 24 hours during business
+                days.
               </p>
 
               <div className="mt-6 space-y-6">
@@ -51,7 +53,9 @@ export function ContactPage() {
                   <div>
                     <h3 className="text-sm font-semibold text-foreground">Email Support</h3>
                     <p className="text-sm text-muted-foreground">support@hireloop.io</p>
-                    <p className="text-xs text-muted-foreground mt-0.5">For general inquiries and candidate questions</p>
+                    <p className="text-xs text-muted-foreground mt-0.5">
+                      For general inquiries and candidate questions
+                    </p>
                   </div>
                 </div>
 
@@ -61,8 +65,12 @@ export function ContactPage() {
                   </div>
                   <div>
                     <h3 className="text-sm font-semibold text-foreground">Business Hours</h3>
-                    <p className="text-sm text-muted-foreground">Monday – Friday, 9:00 AM – 6:00 PM EST</p>
-                    <p className="text-xs text-muted-foreground mt-0.5">Emergency support for Enterprise recruiters available 24/7</p>
+                    <p className="text-sm text-muted-foreground">
+                      Monday – Friday, 9:00 AM – 6:00 PM EST
+                    </p>
+                    <p className="text-xs text-muted-foreground mt-0.5">
+                      Emergency support for Enterprise recruiters available 24/7
+                    </p>
                   </div>
                 </div>
 
@@ -73,8 +81,10 @@ export function ContactPage() {
                   <div>
                     <h3 className="text-sm font-semibold text-foreground">Headquarters</h3>
                     <p className="text-sm text-muted-foreground">
-                      HireLoop Technologies Inc.<br />
-                      500 Tech Square, Suite 400<br />
+                      HireLoop Technologies Inc.
+                      <br />
+                      500 Tech Square, Suite 400
+                      <br />
                       Cambridge, MA 02139
                     </p>
                   </div>
@@ -83,9 +93,13 @@ export function ContactPage() {
             </div>
 
             <div className="rounded-2xl border border-border bg-surface-muted p-6">
-              <h3 className="font-semibold text-foreground">Are you an employer needing an urgent hiring plan?</h3>
+              <h3 className="font-semibold text-foreground">
+                Are you an employer needing an urgent hiring plan?
+              </h3>
               <p className="mt-2 text-xs text-muted-foreground">
-                Email our employer partnerships team directly at <span className="font-medium text-brand">recruiters@hireloop.io</span> for priority onboarding.
+                Email our employer partnerships team directly at{" "}
+                <span className="font-medium text-brand">recruiters@hireloop.io</span> for priority
+                onboarding.
               </p>
             </div>
           </div>
@@ -100,14 +114,23 @@ export function ContactPage() {
                   </div>
                   <h3 className="mt-4 text-xl font-bold text-foreground">Message received!</h3>
                   <p className="mt-2 text-sm text-muted-foreground max-w-md mx-auto">
-                    Thank you for contacting us, <span className="font-semibold text-foreground">{formData.name}</span>. A member of our support team will get back to you shortly at <span className="font-semibold text-foreground">{formData.email}</span>.
+                    Thank you for contacting us,{" "}
+                    <span className="font-semibold text-foreground">{formData.name}</span>. A member
+                    of our support team will get back to you shortly at{" "}
+                    <span className="font-semibold text-foreground">{formData.email}</span>.
                   </p>
                   <Button
                     variant="outline"
                     className="mt-6"
                     onClick={() => {
                       setSubmitted(false);
-                      setFormData({ name: "", email: "", subject: "", category: "general", message: "" });
+                      setFormData({
+                        name: "",
+                        email: "",
+                        subject: "",
+                        category: "general",
+                        message: "",
+                      });
                     }}
                   >
                     Send another message

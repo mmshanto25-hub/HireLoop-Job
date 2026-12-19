@@ -65,10 +65,12 @@ async function rawRequest(path: string, options: RequestOptions) {
       method,
       credentials: "include",
       headers,
-      body: body !== undefined ? (typeof body === "string" ? body : JSON.stringify(body)) : undefined,
+      body:
+        body !== undefined ? (typeof body === "string" ? body : JSON.stringify(body)) : undefined,
       signal,
     });
-    const incomingCsrf = response.headers.get("x-csrf-token") || response.headers.get("X-CSRF-Token");
+    const incomingCsrf =
+      response.headers.get("x-csrf-token") || response.headers.get("X-CSRF-Token");
     if (incomingCsrf && typeof sessionStorage !== "undefined") {
       sessionStorage.setItem("hl_csrf", incomingCsrf);
     }
@@ -130,10 +132,7 @@ export async function apiRequest<T>(path: string, options: RequestOptions = {}):
       }
     }
 
-    const retryable =
-      err instanceof ApiClientError &&
-      err.status === 401 &&
-      !isNoRefresh;
+    const retryable = err instanceof ApiClientError && err.status === 401 && !isNoRefresh;
     if (!retryable) throw err;
     const refreshed = await refreshSession();
     if (!refreshed) throw err;

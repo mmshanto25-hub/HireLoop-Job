@@ -143,17 +143,13 @@ export function NotificationDropdown() {
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-baseline justify-between gap-2">
-                      <p className="text-xs font-semibold text-foreground truncate">
-                        {item.title}
-                      </p>
+                      <p className="text-xs font-semibold text-foreground truncate">{item.title}</p>
                       <span className="text-[10px] text-muted-foreground shrink-0 flex items-center gap-0.5">
                         <Clock className="h-2.5 w-2.5" />
                         {formatRelativeTime(item.createdAt)}
                       </span>
                     </div>
-                    <p className="mt-0.5 text-xs text-muted-foreground line-clamp-2">
-                      {item.body}
-                    </p>
+                    <p className="mt-0.5 text-xs text-muted-foreground line-clamp-2">{item.body}</p>
                   </div>
                   {!item.isRead && (
                     <span className="h-2 w-2 shrink-0 rounded-full bg-brand mt-1.5" />
@@ -167,4 +163,3 @@ export function NotificationDropdown() {
     </DropdownMenu.Root>
   );
 }
-

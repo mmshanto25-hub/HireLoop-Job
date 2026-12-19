@@ -32,6 +32,7 @@ export interface SeekerDashboardOverview {
   applicationsCount: number;
   interviewsCount: number;
   offersCount: number;
+  openSourceWorksCount: number;
   profileCompleteness: number;
   statusCounts: Record<string, number>;
   recentApplications: SeekerRecentApplication[];
@@ -98,4 +99,3 @@ export interface RecruiterAnalyticsData {
   jobPerformance: JobPerformanceItem[];
   timeline: RecruiterApplicantTrend[];
 }
-

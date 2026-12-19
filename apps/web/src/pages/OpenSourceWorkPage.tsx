@@ -1,12 +1,24 @@
 import { useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { ChevronLeft, ChevronRight, ImagePlus, MessageSquare, Plus, Video } from "lucide-react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  ImagePlus,
+  MessageSquare,
+  Plus,
+  UserPlus,
+  Video,
+} from "lucide-react";
 import { OPEN_SOURCE_CURRENCIES, type OpenSourceWorkMedia } from "@hireloop/shared";
 import { Button, Input, Textarea } from "@/components/ui";
 import { Avatar } from "@/components/ui/Avatar";
 import { useCurrentUser } from "@/features/auth/hooks";
 import { useStartOpenSourceWorkConversation } from "@/features/messages/hooks";
-import { useCreateOpenSourceWork, useOpenSourceWork } from "@/features/open-source-work/hooks";
+import {
+  useCreateOpenSourceWork,
+  useOpenSourceWork,
+  useRequestOpenSourceWorkPermission,
+} from "@/features/open-source-work/hooks";
 
 function WorkMediaCarousel({ title, media }: { title: string; media: OpenSourceWorkMedia[] }) {
   const mediaTrackRef = useRef<HTMLDivElement>(null);
@@ -81,6 +93,7 @@ export function OpenSourceWorkPage() {
   const { data: user } = useCurrentUser();
   const workQuery = useOpenSourceWork();
   const createWork = useCreateOpenSourceWork();
+  const requestPermission = useRequestOpenSourceWorkPermission();
   const startConversation = useStartOpenSourceWorkConversation();
   const [formOpen, setFormOpen] = useState(false);
   const [title, setTitle] = useState("");
@@ -91,6 +104,10 @@ export function OpenSourceWorkPage() {
   const [media, setMedia] = useState<File[]>([]);
   const [mediaError, setMediaError] = useState("");
   const [messageByWork, setMessageByWork] = useState<Record<string, string>>({});
+  const [permissionRequestSentByWork, setPermissionRequestSentByWork] = useState<
+    Record<string, boolean>
+  >({});
+  const [createSuccessMessage, setCreateSuccessMessage] = useState("");
 
   async function submitWork(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -117,12 +134,29 @@ export function OpenSourceWorkPage() {
           setMedia([]);
           setMediaError("");
           setFormOpen(false);
+          setCreateSuccessMessage("Your work has been published.");
         },
       },
     );
   }
 
-  function requestToWork(workId: string) {
+  function requestWorkPermission(workId: string) {
+    if (!user) {
+      navigate("/login");
+      return;
+    }
+    const message = (messageByWork[workId] ?? "").trim();
+    if (!message) return;
+    requestPermission.mutate(
+      { workId, message },
+      {
+        onSuccess: () =>
+          setPermissionRequestSentByWork((previous) => ({ ...previous, [workId]: true })),
+      },
+    );
+  }
+
+  function messagePoster(workId: string) {
     if (!user) {
       navigate("/login");
       return;
@@ -154,7 +188,13 @@ export function OpenSourceWorkPage() {
           </p>
         </div>
         {user ? (
-          <Button type="button" onClick={() => setFormOpen((open) => !open)}>
+          <Button
+            type="button"
+            onClick={() => {
+              setFormOpen((open) => !open);
+              setCreateSuccessMessage("");
+            }}
+          >
             <Plus className="mr-2 h-4 w-4" aria-hidden="true" />
             {formOpen ? "Close form" : "Post a project"}
           </Button>
@@ -281,6 +321,18 @@ export function OpenSourceWorkPage() {
         </form>
       )}
 
+      {createSuccessMessage && (
+        <p
+          className="mt-4 rounded-xl border border-success/30 bg-success/10 p-4 text-sm text-success"
+          role="status"
+        >
+          {createSuccessMessage}{" "}
+          <Link to="/dashboard/open-source-work" className="font-semibold underline">
+            View your dashboard
+          </Link>
+        </p>
+      )}
+
       <section className="mt-8 space-y-5" aria-label="Open Source Work posts">
         {workQuery.isPending ? (
           <p className="rounded-xl border border-border bg-surface p-8 text-center text-sm text-muted-foreground">
@@ -309,11 +361,7 @@ export function OpenSourceWorkPage() {
                   <div>
                     <h2 className="font-heading text-xl font-bold text-foreground">{work.title}</h2>
                     <div className="mt-2 flex items-center gap-2">
-                      <Avatar
-                        name={work.creator.fullName}
-                        src={work.creator.avatarUrl}
-                        size="sm"
-                      />
+                      <Avatar name={work.creator.fullName} src={work.creator.avatarUrl} size="sm" />
                       <p className="text-xs text-muted-foreground">
                         Posted by {work.creator.fullName} ·{" "}
                         {new Date(work.createdAt).toLocaleDateString()}
@@ -354,22 +402,51 @@ export function OpenSourceWorkPage() {
                       maxLength={2000}
                       placeholder={
                         work.budget == null
-                          ? "Introduce yourself or propose your price..."
-                          : "Ask permission or negotiate the price..."
+                          ? "Introduce yourself or explain why you want to work on this..."
+                          : "Explain why you want to work on this..."
                       }
-                      aria-label={`Message the poster about ${work.title}`}
+                      aria-label={`Message or request permission for ${work.title}`}
                     />
                     <Button
                       type="button"
                       disabled={!messageByWork[work.id]?.trim() || startConversation.isPending}
                       loading={startConversation.isPending}
-                      onClick={() => requestToWork(work.id)}
+                      onClick={() => messagePoster(work.id)}
                       className="shrink-0"
                     >
                       <MessageSquare className="mr-2 h-4 w-4" aria-hidden="true" />
                       Message to negotiate
                     </Button>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      disabled={
+                        !messageByWork[work.id]?.trim() ||
+                        permissionRequestSentByWork[work.id] ||
+                        requestPermission.isPending
+                      }
+                      loading={requestPermission.isPending}
+                      onClick={() => requestWorkPermission(work.id)}
+                      className="shrink-0"
+                    >
+                      <UserPlus className="mr-2 h-4 w-4" aria-hidden="true" />
+                      {permissionRequestSentByWork[work.id] ? "Request sent" : "Request permission"}
+                    </Button>
                   </div>
+                )}
+                {work.pendingPermissionRequestsCount !== undefined &&
+                  work.pendingPermissionRequestsCount > 0 &&
+                  user?.id !== work.creator.id && (
+                    <p className="mt-2 text-sm text-muted-foreground" role="status">
+                      {work.pendingPermissionRequestsCount} permission request
+                      {work.pendingPermissionRequestsCount === 1 ? "" : "s"} awaiting the owner's
+                      decision.
+                    </p>
+                  )}
+                {requestPermission.isError && (
+                  <p className="mt-2 text-sm text-danger" role="alert">
+                    {requestPermission.error.message}
+                  </p>
                 )}
                 {startConversation.isError && (
                   <p className="mt-2 text-sm text-danger" role="alert">

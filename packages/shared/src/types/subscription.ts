@@ -2,13 +2,13 @@
  * Subscription related types shared across the monorepo.
  */
 
-import type { SubscriptionStatus } from '../constants/domain.js';
+import type { SubscriptionStatus } from "../constants/domain.js";
 
 /** Identifier for a subscription plan. */
-export type PlanId = 'free' | 'starter' | 'pro';
+export type PlanId = "free" | "starter" | "pro";
 
 /** Billing interval options. */
-export type BillingInterval = 'monthly' | 'yearly';
+export type BillingInterval = "monthly" | "yearly";
 
 /** Definition of a product plan. */
 export interface Plan {
@@ -48,4 +48,3 @@ export interface Subscription {
   /** Stripe subscription identifier (optional for free tier). */
   stripeSubscriptionId?: string;
 }
-

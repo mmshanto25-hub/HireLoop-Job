@@ -66,9 +66,12 @@ router.post("/logo", uploadLogo, async (req, res, next) => {
       return res.status(400).json({ success: false, message: "No logo image uploaded" });
     }
     const fileUrl = req.file.path || req.file.secure_url;
-    const targetId = req.body?.companyId || req.auth?.userId || req.body?.userId || req.headers["x-user-id"];
+    const targetId =
+      req.body?.companyId || req.auth?.userId || req.body?.userId || req.headers["x-user-id"];
     if (!targetId) {
-      return res.status(401).json({ success: false, message: "Company ID or authentication required" });
+      return res
+        .status(401)
+        .json({ success: false, message: "Company ID or authentication required" });
     }
 
     const result = await saveCompanyLogo(targetId, fileUrl);

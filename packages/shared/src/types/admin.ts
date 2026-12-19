@@ -66,4 +66,3 @@ export interface AdminPaymentListItem {
   status: string;
   createdAt: string;
 }
-

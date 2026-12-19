@@ -71,7 +71,9 @@ export async function createJob(
     throw AppError.badRequest("You must register a company profile before posting a job");
   }
   if (company.status !== "approved") {
-    throw AppError.forbidden("Your company must be approved by an administrator before publishing jobs");
+    throw AppError.forbidden(
+      "Your company must be approved by an administrator before publishing jobs",
+    );
   }
 
   const slug = await generateUniqueJobSlug(input.title, company.name);
@@ -216,7 +218,11 @@ export async function reopenJob(recruiterId: string, jobId: string): Promise<Job
   return toJobDetail(job, company.name, company.slug, company.logoObjectKey ?? null);
 }
 
-export async function deleteJob(recruiterId: string, jobId: string, isAdmin = false): Promise<void> {
+export async function deleteJob(
+  recruiterId: string,
+  jobId: string,
+  isAdmin = false,
+): Promise<void> {
   const query = isAdmin ? { _id: jobId } : { _id: jobId, recruiterId };
   const deleted = await JobModel.findOneAndDelete(query);
   if (!deleted) throw AppError.notFound("Job not found");
@@ -351,9 +357,7 @@ export async function searchJobs(input: JobSearchInput): Promise<{
   return { jobs: listItems, total, page, limit };
 }
 
-export async function listRecruiterJobs(
-  recruiterId: string,
-): Promise<RecruiterJobItem[]> {
+export async function listRecruiterJobs(recruiterId: string): Promise<RecruiterJobItem[]> {
   const jobs = await JobModel.find({ recruiterId }).sort({ createdAt: -1 });
   const company = await CompanyModel.findOne({ ownerId: recruiterId });
 
@@ -475,9 +479,7 @@ function toJobDetail(
     companyId: String(job.companyId),
     companyName,
     companySlug,
-    companyLogoUrl: companyLogoObjectKey
-      ? `/api/v1/uploads/public/${companyLogoObjectKey}`
-      : null,
+    companyLogoUrl: companyLogoObjectKey ? `/api/v1/uploads/public/${companyLogoObjectKey}` : null,
     jobLogoUrl: getJobLogoUrl(job.logoObjectKey),
     category: job.category,
     skills: job.skills,

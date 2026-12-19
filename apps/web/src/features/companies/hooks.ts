@@ -8,7 +8,9 @@ export const companyKeys = {
   mine: ["companies", "mine"] as const,
 };
 
-export function useApprovedCompanies(params: { q?: string; industry?: string; page?: number; limit?: number } = {}) {
+export function useApprovedCompanies(
+  params: { q?: string; industry?: string; page?: number; limit?: number } = {},
+) {
   return useQuery({
     queryKey: companyKeys.list(params),
     queryFn: () => companiesApi.listPublic(params),
@@ -63,4 +65,3 @@ export function useUploadCompanyLogo() {
     },
   });
 }
-

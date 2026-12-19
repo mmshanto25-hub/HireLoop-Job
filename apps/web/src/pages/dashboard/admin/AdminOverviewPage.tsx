@@ -1,12 +1,5 @@
 import { Link } from "react-router-dom";
-import {
-  Users,
-  Building2,
-  Briefcase,
-  DollarSign,
-  Check,
-  X,
-} from "lucide-react";
+import { Users, Building2, Briefcase, DollarSign, Check, X } from "lucide-react";
 import { useAdminOverview, useReviewCompany } from "@/features/admin/hooks";
 import { StatCard } from "@/components/ui/StatCard";
 import { Skeleton } from "@/components/ui/Skeleton";
@@ -219,7 +212,9 @@ export function AdminOverviewPage() {
                       size="sm"
                       variant="outline"
                       className="text-emerald-600 hover:bg-emerald-500/10 h-8 px-2.5"
-                      onClick={() => reviewMutation.mutate({ companyId: comp.id, status: "approved" })}
+                      onClick={() =>
+                        reviewMutation.mutate({ companyId: comp.id, status: "approved" })
+                      }
                       disabled={reviewMutation.isPending}
                     >
                       <Check className="h-4 w-4 mr-1" />
@@ -229,7 +224,13 @@ export function AdminOverviewPage() {
                       size="sm"
                       variant="outline"
                       className="text-destructive hover:bg-destructive/10 h-8 px-2.5"
-                      onClick={() => reviewMutation.mutate({ companyId: comp.id, status: "rejected", rejectionReason: "Information could not be verified." })}
+                      onClick={() =>
+                        reviewMutation.mutate({
+                          companyId: comp.id,
+                          status: "rejected",
+                          rejectionReason: "Information could not be verified.",
+                        })
+                      }
                       disabled={reviewMutation.isPending}
                     >
                       <X className="h-4 w-4 mr-1" />
@@ -249,9 +250,7 @@ export function AdminOverviewPage() {
               <h2 className="font-heading text-lg font-semibold text-foreground">
                 Recently Registered Users
               </h2>
-              <p className="text-xs text-muted-foreground">
-                Latest signups across all roles
-              </p>
+              <p className="text-xs text-muted-foreground">Latest signups across all roles</p>
             </div>
             <Link to="/dashboard/admin/users">
               <Button variant="outline" size="sm">
@@ -269,11 +268,7 @@ export function AdminOverviewPage() {
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
                   {u.roles.map((r) => (
-                    <Badge
-                      key={r}
-                      tone={getRoleTone(r)}
-                      size="sm"
-                    >
+                    <Badge key={r} tone={getRoleTone(r)} size="sm">
                       {r}
                     </Badge>
                   ))}
@@ -289,4 +284,3 @@ export function AdminOverviewPage() {
     </div>
   );
 }
-

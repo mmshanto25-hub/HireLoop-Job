@@ -40,6 +40,15 @@ export default defineConfig(({ mode }) => {
       sourcemap: true,
       chunkSizeWarningLimit: 600,
       rollupOptions: {
+        onwarn(warning, warn) {
+          if (
+            warning.code === "INVALID_ANNOTATION" &&
+            warning.id?.replaceAll("\\", "/").includes("/node_modules/zod/")
+          ) {
+            return;
+          }
+          warn(warning);
+        },
         output: {
           manualChunks(id) {
             if (!id.includes("/node_modules/")) return;
